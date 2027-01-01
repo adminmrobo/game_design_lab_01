@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
-<title>게임의 경제학 4장 · 손맛에도 값이 있다 — 슬라임 경주장을 경영하라</title><meta name="description" content="응원 버튼의 타이밍과 콤보로 노력, 실력, 보상의 관계를 배웁니다."><meta property="og:title" content="게임의 경제학 4장 · 손맛에도 값이 있다"><meta property="og:description" content="응원 버튼의 타이밍과 콤보로 노력, 실력, 보상의 관계를 배웁니다."><meta property="og:image" content="https://adminmrobo.github.io/game_design_lab_01/assets/slime/bg_track.webp">
+<title>게임의 경제학 4장 · 손맛에도 값이 있다 — 슬라임 경주장을 경영하라</title><meta name="description" content="응원 버튼의 타이밍과 콤보로 노력, 실력, 보상의 관계를 배웁니다."><meta property="og:title" content="게임의 경제학 4장 · 손맛에도 값이 있다"><meta property="og:description" content="응원 버튼의 타이밍과 콤보로 노력, 실력, 보상의 관계를 배웁니다."><meta property="og:image" content="https://adminmrobo.github.io/game_design_lab_01/assets/cover/cover_ch04.webp">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* 밤의 연구실 + 형광 현미경 (ai-lab-explainer 8장). 강조색 하나: 지형 청록 --terrain */
@@ -340,7 +340,7 @@ footer td,footer a{overflow-wrap:anywhere}
 <meta name="dc.language" content="ko">
 <meta name="citation_author" content="안상선">
 </head><body><nav class="top" aria-label="섹션 바로가기"><div class="row"><a class="logo" href="../index.html">게임의 <i>경제학</i> · 4장</a><div class="links"><a href="../index.html">← 목차</a><a href="#ani">움직이는 그림</a><a href="#c1">1 딱 맞춘 순간</a><a href="#c2">2 얼마나 좁게</a><a href="#c3">3 이어지는 기록</a><a href="#c4">4 연습은 언제까지</a><a href=#duel>대결</a><a href="#sum">정리</a><a href="#kg">색인</a></div></div></nav>
-<div class="cover"><div class="frame"><div class="tmpc" id="tmpc"><span class="badge2">임시 표지 · 새 그림 준비 중</span></div><span class="cover-chip">게임의 경제학 · 4장</span></div></div>
+<div class="cover"><div class="frame"><div class="tmpc" id="tmpc"><img class="cvimg" src="../assets/cover/cover_ch04.webp" alt="커다란 응원 버튼을 알맞은 순간에 누르는 손님과 높이 뛰어오르는 분홍 슬라임, 버튼을 손보는 작화선생"></div><span class="cover-chip">게임의 경제학 · 4장</span></div></div>
 <header class="hero" id="top"><div class="wrap"><div class="eyebrow"><a href="../index.html">게임의 경제학 — 슬라임 경주장을 경영하라</a> · 4장</div><h1>손맛에도 값이 있다</h1><p class="question">같은 버튼인데 어떤 때는 짜릿하고 어떤 때는 밋밋합니다. 손맛은 어떻게 설계할까요?</p><p class="lead">작화선생이 슬라임이 뛰어오르는 순간에 맞춰 누르는 응원 버튼을 만들었습니다. 딱 맞추면 쿠키 3개, 비슷하면 1개입니다. 그런데 얼마나 딱 맞아야 "딱"일까요?</p>
 <p class="byline">글 · 안상선 ((주)M-Robo 대표) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a> · 2027-01-02 · 시험판 v0.1</p>
 <div class="three"><b>처음 오신 분께 — 이 페이지를 3줄로</b><ol><li><b>무엇을</b>: 딱 맞춘 순간의 너비와 이어지는 기록의 규칙을 숫자로 정합니다.</li><li><b>왜 중요한가</b>: 너무 쉬우면 실력이 쓸모없고, 너무 어려우면 처음 온 손님이 떠납니다.</li><li><b>업무에서는</b>: 평가 기준, 자격시험, 성과 보상의 난이도를 정할 때 같은 고민을 합니다.</li></ol><p class="calm" style="margin:8px 0 0">코드나 수식을 몰라도 됩니다. 쿠키는 연습용이고 돈은 오가지 않습니다.</p><details class="fold"><summary>낱말 풀이</summary><p><b>ms</b> 밀리초, 1초의 1,000분의 1 · <b>콤보</b> 성공이 끊기지 않고 이어진 횟수 · <b>AI</b> 인공지능</p></details></div>

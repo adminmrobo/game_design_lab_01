@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
-<title>게임의 경제학 23장 · 규칙을 만드는 AI — 슬라임 경주장을 경영하라</title><meta name="description" content="재는 것과 안 재는 것, 목표와 제한, 부딪히는 규칙을 다루며 제도 설계를 배웁니다."><meta property="og:title" content="게임의 경제학 23장 · 규칙을 만드는 AI"><meta property="og:description" content="재는 것과 안 재는 것, 목표와 제한, 부딪히는 규칙을 다루며 제도 설계를 배웁니다."><meta property="og:image" content="https://adminmrobo.github.io/game_design_lab_01/assets/slime/bg_track.webp">
+<title>게임의 경제학 23장 · 규칙을 만드는 AI — 슬라임 경주장을 경영하라</title><meta name="description" content="재는 것과 안 재는 것, 목표와 제한, 부딪히는 규칙을 다루며 제도 설계를 배웁니다."><meta property="og:title" content="게임의 경제학 23장 · 규칙을 만드는 AI"><meta property="og:description" content="재는 것과 안 재는 것, 목표와 제한, 부딪히는 규칙을 다루며 제도 설계를 배웁니다."><meta property="og:image" content="https://adminmrobo.github.io/game_design_lab_01/assets/cover/cover_ch23.webp">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* 밤의 연구실 + 형광 현미경 (ai-lab-explainer 8장). 강조색 하나: 지형 청록 --terrain */
@@ -340,7 +340,7 @@ footer td,footer a{overflow-wrap:anywhere}
 <meta name="dc.language" content="ko">
 <meta name="citation_author" content="안상선">
 </head><body><nav class="top" aria-label="섹션 바로가기"><div class="row"><a class="logo" href="../index.html">게임의 <i>경제학</i> · 23장</a><div class="links"><a href="../index.html">← 목차</a><a href="#ani">움직이는 그림</a><a href="#c1">1 재는 것만 하게 된다</a><a href="#c2">2 무엇을 시킬까</a><a href="#c3">3 부딪히는 규칙</a><a href=#duel>대결</a><a href="#sum">정리</a><a href="#kg">색인</a></div></div></nav>
-<div class="cover"><div class="frame"><div class="tmpc" id="tmpc"><span class="badge2">임시 표지 · 새 그림 준비 중</span></div><span class="cover-chip">게임의 경제학 · 23장</span></div></div>
+<div class="cover"><div class="frame"><div class="tmpc" id="tmpc"><img class="cvimg" src="../assets/cover/cover_ch23.webp" alt="저절로 움직이는 규칙 기계에 목표 카드를 넣는 박사와 넘지 않을 선을 잡고 있는 초파리"></div><span class="cover-chip">게임의 경제학 · 23장</span></div></div>
 <header class="hero" id="top"><div class="wrap"><div class="eyebrow"><a href="../index.html">게임의 경제학 — 슬라임 경주장을 경영하라</a> · 23장</div><h1>규칙을 만드는 AI</h1><p class="question">AI에게 '매출을 가장 크게 해 줘'라고 했습니다. 무엇이 잘못될 수 있을까요?</p><p class="lead">스물두 장 동안 손으로 정하던 규칙을 이제 AI에게 맡겨 봅니다. AI는 수백 가지 규칙을 순식간에 견줍니다. 문제는 무엇을 잘한 것으로 칠지, 우리가 아직 정하지 않았다는 점입니다.</p>
 <p class="byline">글 · 안상선 ((주)M-Robo 대표) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a> · 2027-01-02 · 시험판 v0.1</p>
 <div class="three"><b>처음 오신 분께 — 이 페이지를 3줄로</b><ol><li><b>무엇을</b>: 성과표에 무엇을 적을지, AI에게 어떤 목표와 제한을 줄지, 규칙끼리 부딪히는 곳은 없는지 살핍니다.</li><li><b>왜 중요한가</b>: AI는 시킨 숫자를 키웁니다. 시키지 않은 것은 조용히 나빠집니다.</li><li><b>업무에서는</b>: 성과급, 추천 알고리즘, 자동 가격 조정을 맡기기 전에 물어볼 질문입니다.</li></ol><p class="calm" style="margin:8px 0 0">코드나 수식을 몰라도 됩니다. 쿠키는 연습용이고 돈은 오가지 않습니다.</p><details class="fold"><summary>낱말 풀이</summary><p><b>목표 함수</b> AI가 크게 하려는 숫자 · <b>제한</b> 이것만은 넘지 말라는 선 · <b>주인-대리인</b> 일을 맡긴 쪽과 맡은 쪽의 바람이 다른 상황</p></details></div>

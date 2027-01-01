@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
-<title>게임의 경제학 6장 · 한 통으로 두 가지 — 슬라임 경주장을 경영하라</title><meta name="description" content="연료 하나를 두 곳에 나눠 쓰는 장치로 희소성과 한계가치를 배웁니다."><meta property="og:title" content="게임의 경제학 6장 · 한 통으로 두 가지"><meta property="og:description" content="연료 하나를 두 곳에 나눠 쓰는 장치로 희소성과 한계가치를 배웁니다."><meta property="og:image" content="https://adminmrobo.github.io/game_design_lab_01/assets/slime/bg_track.webp">
+<title>게임의 경제학 6장 · 한 통으로 두 가지 — 슬라임 경주장을 경영하라</title><meta name="description" content="연료 하나를 두 곳에 나눠 쓰는 장치로 희소성과 한계가치를 배웁니다."><meta property="og:title" content="게임의 경제학 6장 · 한 통으로 두 가지"><meta property="og:description" content="연료 하나를 두 곳에 나눠 쓰는 장치로 희소성과 한계가치를 배웁니다."><meta property="og:image" content="https://adminmrobo.github.io/game_design_lab_01/assets/cover/cover_ch06.webp">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* 밤의 연구실 + 형광 현미경 (ai-lab-explainer 8장). 강조색 하나: 지형 청록 --terrain */
@@ -340,7 +340,7 @@ footer td,footer a{overflow-wrap:anywhere}
 <meta name="dc.language" content="ko">
 <meta name="citation_author" content="안상선">
 </head><body><nav class="top" aria-label="섹션 바로가기"><div class="row"><a class="logo" href="../index.html">게임의 <i>경제학</i> · 6장</a><div class="links"><a href="../index.html">← 목차</a><a href="#ani">움직이는 그림</a><a href="#c1">1 어디에 쓸까</a><a href="#c2">2 통의 크기</a><a href="#c3">3 언제 쓸까</a><a href=#duel>대결</a><a href="#sum">정리</a><a href="#kg">색인</a></div></div></nav>
-<div class="cover"><div class="frame"><div class="tmpc" id="tmpc"><span class="badge2">임시 표지 · 새 그림 준비 중</span></div><span class="cover-chip">게임의 경제학 · 6장</span></div></div>
+<div class="cover"><div class="frame"><div class="tmpc" id="tmpc"><img class="cvimg" src="../assets/cover/cover_ch06.webp" alt="연료통 하나를 멘 파란 슬라임과 질주에 쓸지 미끄럼 막기에 쓸지 의견이 갈리는 식구와 손님들"></div><span class="cover-chip">게임의 경제학 · 6장</span></div></div>
 <header class="hero" id="top"><div class="wrap"><div class="eyebrow"><a href="../index.html">게임의 경제학 — 슬라임 경주장을 경영하라</a> · 6장</div><h1>한 통으로 두 가지</h1><p class="question">연료 한 통을 질주에 쓸까요, 미끄럼 막기에 쓸까요?</p><p class="lead">작화선생이 슬라임 등에 작은 연료통을 달았습니다. 연료는 빨리 달리는 데도, 미끄러지지 않는 데도 쓸 수 있습니다. 통은 하나뿐입니다.</p>
 <p class="byline">글 · 안상선 ((주)M-Robo 대표) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a> · 2027-01-02 · 시험판 v0.1</p>
 <div class="three"><b>처음 오신 분께 — 이 페이지를 3줄로</b><ol><li><b>무엇을</b>: 연료 여덟 개를 두 곳에 나누고, 통의 크기와 아껴 둘 때를 정합니다.</li><li><b>왜 중요한가</b>: 모자라야 고민이 생깁니다. 하지만 너무 모자라면 답답하기만 합니다.</li><li><b>업무에서는</b>: 시간, 예산, 사람을 두 일에 나눌 때 마지막 한 개의 값을 견줍니다.</li></ol><p class="calm" style="margin:8px 0 0">코드나 수식을 몰라도 됩니다. 쿠키는 연습용이고 돈은 오가지 않습니다.</p><details class="fold"><summary>낱말 풀이</summary><p><b>희소성</b> 쓰고 싶은 곳보다 가진 것이 적은 상태 · <b>한계가치</b> 하나 더 쓸 때 늘어나는 값 · <b>예산</b> 쓸 수 있는 양의 한도</p></details></div>

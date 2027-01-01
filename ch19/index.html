@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
-<title>게임의 경제학 19장 · 쿠키 값이 왜 떨어지나 — 슬라임 경주장을 경영하라</title><meta name="description" content="경주장 안의 쿠키 총량과 물가를 움직이며 인플레이션과 배수구를 배웁니다."><meta property="og:title" content="게임의 경제학 19장 · 쿠키 값이 왜 떨어지나"><meta property="og:description" content="경주장 안의 쿠키 총량과 물가를 움직이며 인플레이션과 배수구를 배웁니다."><meta property="og:image" content="https://adminmrobo.github.io/game_design_lab_01/assets/slime/bg_track.webp">
+<title>게임의 경제학 19장 · 쿠키 값이 왜 떨어지나 — 슬라임 경주장을 경영하라</title><meta name="description" content="경주장 안의 쿠키 총량과 물가를 움직이며 인플레이션과 배수구를 배웁니다."><meta property="og:title" content="게임의 경제학 19장 · 쿠키 값이 왜 떨어지나"><meta property="og:description" content="경주장 안의 쿠키 총량과 물가를 움직이며 인플레이션과 배수구를 배웁니다."><meta property="og:image" content="https://adminmrobo.github.io/game_design_lab_01/assets/cover/cover_ch19.webp">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* 밤의 연구실 + 형광 현미경 (ai-lab-explainer 8장). 강조색 하나: 지형 청록 --terrain */
@@ -340,7 +340,7 @@ footer td,footer a{overflow-wrap:anywhere}
 <meta name="dc.language" content="ko">
 <meta name="citation_author" content="안상선">
 </head><body><nav class="top" aria-label="섹션 바로가기"><div class="row"><a class="logo" href="../index.html">게임의 <i>경제학</i> · 19장</a><div class="links"><a href="../index.html">← 목차</a><a href="#ani">움직이는 그림</a><a href="#c1">1 쿠키와 물건</a><a href="#c2">2 배수구</a><a href="#c3">3 누가 손해를 보나</a><a href=#duel>대결</a><a href="#sum">정리</a><a href="#kg">색인</a></div></div></nav>
-<div class="cover"><div class="frame"><div class="tmpc" id="tmpc"><span class="badge2">임시 표지 · 새 그림 준비 중</span></div><span class="cover-chip">게임의 경제학 · 19장</span></div></div>
+<div class="cover"><div class="frame"><div class="tmpc" id="tmpc"><img class="cvimg" src="../assets/cover/cover_ch19.webp" alt="쿠키가 넘치는 우물과 수도꼭지를 여는 주판봇, 배수구를 여는 모아, 걱정스러운 손님"></div><span class="cover-chip">게임의 경제학 · 19장</span></div></div>
 <header class="hero" id="top"><div class="wrap"><div class="eyebrow"><a href="../index.html">게임의 경제학 — 슬라임 경주장을 경영하라</a> · 19장</div><h1>쿠키 값이 왜 떨어지나</h1><p class="question">모두에게 쿠키를 넉넉히 주었더니, 왜 아무도 부자가 되지 않았을까요?</p><p class="lead">경주장이 문을 연 지 한 달. 날마다 보상을 넉넉히 주었더니 깃발 하나가 쿠키 10개에서 40개로 올랐습니다. 깃발은 그대로인데 쿠키만 흔해졌습니다.</p>
 <p class="byline">글 · 안상선 ((주)M-Robo 대표) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a> · 2027-01-02 · 시험판 v0.1</p>
 <div class="three"><b>처음 오신 분께 — 이 페이지를 3줄로</b><ol><li><b>무엇을</b>: 쿠키가 들어오는 수도꼭지와 나가는 배수구를 조절해 물가를 다룹니다.</li><li><b>왜 중요한가</b>: 쿠키가 늘어도 살 물건이 그대로면 값만 오릅니다.</li><li><b>업무에서는</b>: 포인트, 마일리지, 상품권을 발행하는 일에 같은 셈이 쓰입니다.</li></ol><p class="calm" style="margin:8px 0 0">코드나 수식을 몰라도 됩니다. 쿠키는 연습용이고 돈은 오가지 않습니다.</p><details class="fold"><summary>낱말 풀이</summary><p><b>물가</b> 물건값의 평균 · <b>인플레이션</b> 물가가 계속 오르는 것 · <b>수도꼭지와 배수구</b> 재화가 생기는 곳과 없어지는 곳</p></details></div>

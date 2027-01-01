@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
-<title>게임의 경제학 13장 · 한 번 팔까, 공짜로 열까 — 슬라임 경주장을 경영하라</title><meta name="description" content="개발비와 한 명당 비용, 결제 비율로 패키지 판매와 부분유료 모델을 견줍니다."><meta property="og:title" content="게임의 경제학 13장 · 한 번 팔까, 공짜로 열까"><meta property="og:description" content="개발비와 한 명당 비용, 결제 비율로 패키지 판매와 부분유료 모델을 견줍니다."><meta property="og:image" content="https://adminmrobo.github.io/game_design_lab_01/assets/slime/bg_track.webp">
+<title>게임의 경제학 13장 · 한 번 팔까, 공짜로 열까 — 슬라임 경주장을 경영하라</title><meta name="description" content="개발비와 한 명당 비용, 결제 비율로 패키지 판매와 부분유료 모델을 견줍니다."><meta property="og:title" content="게임의 경제학 13장 · 한 번 팔까, 공짜로 열까"><meta property="og:description" content="개발비와 한 명당 비용, 결제 비율로 패키지 판매와 부분유료 모델을 견줍니다."><meta property="og:image" content="https://adminmrobo.github.io/game_design_lab_01/assets/cover/cover_ch13.webp">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* 밤의 연구실 + 형광 현미경 (ai-lab-explainer 8장). 강조색 하나: 지형 청록 --terrain */
@@ -340,7 +340,7 @@ footer td,footer a{overflow-wrap:anywhere}
 <meta name="dc.language" content="ko">
 <meta name="citation_author" content="안상선">
 </head><body><nav class="top" aria-label="섹션 바로가기"><div class="row"><a class="logo" href="../index.html">게임의 <i>경제학</i> · 13장</a><div class="links"><a href="../index.html">← 목차</a><a href="#ani">움직이는 그림</a><a href="#c1">1 두 가지 비용</a><a href="#c2">2 값과 손님 수</a><a href="#c3">3 공짜로 열기</a><a href=#duel>대결</a><a href="#sum">정리</a><a href="#kg">색인</a></div></div></nav>
-<div class="cover"><div class="frame"><div class="tmpc" id="tmpc"><span class="badge2">임시 표지 · 새 그림 준비 중</span></div><span class="cover-chip">게임의 경제학 · 13장</span></div></div>
+<div class="cover"><div class="frame"><div class="tmpc" id="tmpc"><img class="cvimg" src="../assets/cover/cover_ch13.webp" alt="돈을 내고 들어가는 문과 활짝 열린 문을 견주는 하루와 주판봇, 서로 다른 문으로 들어가는 손님들"></div><span class="cover-chip">게임의 경제학 · 13장</span></div></div>
 <header class="hero" id="top"><div class="wrap"><div class="eyebrow"><a href="../index.html">게임의 경제학 — 슬라임 경주장을 경영하라</a> · 13장</div><h1>한 번 팔까, 공짜로 열까</h1><p class="question">2만 원에 파는 게임과 공짜로 여는 게임, 어느 쪽이 더 많이 벌까요?</p><p class="lead">경주장이 게임으로 나갑니다. 주판봇은 2만 원에 팔자고 하고, 모아는 공짜로 열자고 합니다. 두 방식은 돈이 들어오는 모양이 전혀 다릅니다.</p>
 <p class="byline">글 · 안상선 ((주)M-Robo 대표) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a> · 2027-01-02 · 시험판 v0.1</p>
 <div class="three"><b>처음 오신 분께 — 이 페이지를 3줄로</b><ol><li><b>무엇을</b>: 만드는 데 드는 돈과 한 명 늘 때 드는 돈을 나눠 보고, 두 판매 방식을 견줍니다.</li><li><b>왜 중요한가</b>: 공짜는 손님을 모으지만, 몇 명이 돈을 내는지에 모든 것이 걸립니다.</li><li><b>업무에서는</b>: 앱, 강의, 소프트웨어의 값을 정할 때 같은 계산을 합니다.</li></ol><p class="calm" style="margin:8px 0 0">코드나 수식을 몰라도 됩니다. 쿠키는 연습용이고 돈은 오가지 않습니다.</p><details class="fold"><summary>낱말 풀이</summary><p><b>패키지</b> 한 번 사면 끝까지 쓰는 방식 · <b>부분유료</b> 공짜로 쓰고 일부만 돈을 내는 방식 · <b>결제 비율</b> 손님 가운데 돈을 내는 사람의 비율</p></details></div>
