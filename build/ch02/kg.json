@@ -1,0 +1,631 @@
+{
+ "version": "1.3",
+ "page": "game_econ_ch02",
+ "nodes": [
+  {
+   "id": "lab:concept/expected-return-per-ticket",
+   "type": "Concept",
+   "label": {
+    "ko": "돌려주는 몫(확률 × 배당)",
+    "en": "Expected return per ticket"
+   },
+   "page": "game_econ_ch02",
+   "anchor": "#c1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "쿠키 1개를 받을 때마다 평균으로 돌려주는 양. 1을 넘으면 회사가 손해다."
+   }
+  },
+  {
+   "id": "lab:concept/mispriced-odds",
+   "type": "Concept",
+   "label": {
+    "ko": "배당표의 구멍",
+    "en": "Mispriced odds"
+   },
+   "page": "game_econ_ch02",
+   "anchor": "#c1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "몫이 1을 넘는 선택지. 계산하는 손님이 몰린다."
+   }
+  },
+  {
+   "id": "lab:concept/arbitrage",
+   "type": "Concept",
+   "label": {
+    "ko": "차익거래",
+    "en": "Arbitrage"
+   },
+   "page": "game_econ_ch02",
+   "anchor": "#c1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "가격이 잘못 매겨진 틈에서 이득을 보는 일. 여기서는 평균 이익까지 넓은 뜻으로 쓴다."
+   }
+  },
+  {
+   "id": "lab:concept/take-rate",
+   "type": "Concept",
+   "label": {
+    "ko": "떼는 비율",
+    "en": "Take rate"
+   },
+   "page": "game_econ_ch02",
+   "anchor": "#c2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "100%에서 돌려주는 몫을 뺀 것. 회사가 평균으로 가져가는 비율."
+   }
+  },
+  {
+   "id": "lab:method/odds-from-return",
+   "type": "Method",
+   "label": {
+    "ko": "몫에서 배당 구하기",
+    "en": "Odds from target return"
+   },
+   "page": "game_econ_ch02",
+   "anchor": "#c2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "배당 = 돌려줄 몫 ÷ 1등 할 확률."
+   }
+  },
+  {
+   "id": "lab:method/simulated-customers",
+   "type": "Method",
+   "label": {
+    "ko": "가상 손님 실험",
+    "en": "Simulated customers"
+   },
+   "page": "game_econ_ch02",
+   "anchor": "#c3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "규칙대로 움직이는 손님을 여러 날 지내게 해 정책을 비교하는 방법."
+   }
+  },
+  {
+   "id": "lab:concept/retention",
+   "type": "Concept",
+   "label": {
+    "ko": "재방문",
+    "en": "Retention"
+   },
+   "page": "game_econ_ch02",
+   "anchor": "#c3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "손님이 다시 오는 비율. 날마다 곱해져 큰 차이가 된다."
+   }
+  },
+  {
+   "id": "lab:concept/evaluation-horizon",
+   "type": "Concept",
+   "label": {
+    "ko": "평가 기간",
+    "en": "Evaluation horizon"
+   },
+   "page": "game_econ_ch02",
+   "anchor": "#c3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "며칠의 결과로 좋고 나쁨을 정하는가. 기간이 바뀌면 1등이 바뀐다."
+   }
+  },
+  {
+   "id": "lab:concept/risk-aversion",
+   "type": "Concept",
+   "label": {
+    "ko": "위험회피",
+    "en": "Risk aversion"
+   },
+   "page": "game_econ_ch02",
+   "anchor": "#c4",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "평균이 같으면 덜 흔들리는 쪽을 좋아하는 성질."
+   }
+  },
+  {
+   "id": "lab:concept/probability-weighting",
+   "type": "Concept",
+   "label": {
+    "ko": "작은 확률을 크게 느끼기",
+    "en": "Probability weighting"
+   },
+   "page": "game_econ_ch02",
+   "anchor": "#c4",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "드문 일의 확률을 실제보다 크게 느끼는 경향."
+   }
+  },
+  {
+   "id": "lab:concept/surprise-reward",
+   "type": "Concept",
+   "label": {
+    "ko": "깜짝 보상",
+    "en": "Surprise reward"
+   },
+   "page": "game_econ_ch02",
+   "anchor": "#c4",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "가끔 크게 주는 보상. 평균을 지키려면 평소 보상을 낮춰야 한다."
+   }
+  },
+  {
+   "id": "lab:concept/comeback-mechanic",
+   "type": "Concept",
+   "label": {
+    "ko": "역전 장치",
+    "en": "Comeback mechanic"
+   },
+   "page": "game_econ_ch02",
+   "anchor": "#c5",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "뒤처진 쪽을 돕는 규칙. 이길 확률을 바꾼다."
+   }
+  },
+  {
+   "id": "lab:limitation/metric-blindness",
+   "type": "Limitation",
+   "label": {
+    "ko": "성적표에 없는 것은 보이지 않는다",
+    "en": "Metric blindness"
+   },
+   "page": "game_econ_ch02",
+   "anchor": "#c3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "매출만 최고로 만들면 떠난 손님이 드러나지 않는다."
+   }
+  },
+  {
+   "id": "lab:analogy/coupon-stacking",
+   "type": "Analogy",
+   "label": {
+    "ko": "쿠폰 겹쳐 쓰기",
+    "en": "coupon stacking"
+   },
+   "page": "game_econ_ch02",
+   "anchor": "#c1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:analogy/model-shop",
+   "type": "Analogy",
+   "label": {
+    "ko": "모형 가게에서 먼저 장사해 보기",
+    "en": "model shop"
+   },
+   "page": "game_econ_ch02",
+   "anchor": "#c3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:analogy/new-recipe-cost",
+   "type": "Analogy",
+   "label": {
+    "ko": "조리법이 바뀌면 원가도 다시",
+    "en": "new recipe cost"
+   },
+   "page": "game_econ_ch02",
+   "anchor": "#c5",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:question/how-much-to-take",
+   "type": "Question",
+   "label": {
+    "ko": "회사는 몇 퍼센트를 가져가야 할까?",
+    "en": "How much should the house take?"
+   },
+   "page": "game_econ_ch02",
+   "anchor": "#top",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:quiz/game-econ-02-c1-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "c1 문제 1",
+    "en": "Quiz c1-1"
+   },
+   "page": "game_econ_ch02",
+   "anchor": "#c1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:quiz/game-econ-02-c2-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "c2 문제 1",
+    "en": "Quiz c2-1"
+   },
+   "page": "game_econ_ch02",
+   "anchor": "#c2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:quiz/game-econ-02-c3-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "c3 문제 1",
+    "en": "Quiz c3-1"
+   },
+   "page": "game_econ_ch02",
+   "anchor": "#c3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:quiz/game-econ-02-c4-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "c4 문제 1",
+    "en": "Quiz c4-1"
+   },
+   "page": "game_econ_ch02",
+   "anchor": "#c4",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:quiz/game-econ-02-c5-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "c5 문제 1",
+    "en": "Quiz c5-1"
+   },
+   "page": "game_econ_ch02",
+   "anchor": "#c5",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:quiz/game-econ-02-duel-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "duel 문제 1",
+    "en": "Quiz duel-1"
+   },
+   "page": "game_econ_ch02",
+   "anchor": "#duel",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": []
+  }
+ ],
+ "edges": [
+  {
+   "s": "lab:concept/expected-return-per-ticket",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/take-rate",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/take-rate",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:method/odds-from-return",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/odds-from-return",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:method/simulated-customers",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/retention",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/evaluation-horizon",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/mispriced-odds",
+   "p": "lab:partOf",
+   "o": "lab:concept/expected-return-per-ticket",
+   "anchor": "#c1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/arbitrage",
+   "p": "lab:partOf",
+   "o": "lab:concept/mispriced-odds",
+   "anchor": "#c1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/simulated-customers",
+   "p": "lab:solves",
+   "o": "lab:concept/take-rate",
+   "anchor": "#c3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/simulated-customers",
+   "p": "lab:hasLimitation",
+   "o": "lab:limitation/metric-blindness",
+   "anchor": "#c3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/risk-aversion",
+   "p": "lab:contrastsWith",
+   "o": "lab:concept/probability-weighting",
+   "anchor": "#c4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/surprise-reward",
+   "p": "lab:partOf",
+   "o": "lab:concept/expected-return-per-ticket",
+   "anchor": "#c4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/comeback-mechanic",
+   "p": "lab:raises",
+   "o": "lab:concept/mispriced-odds",
+   "anchor": "#c5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:analogy/coupon-stacking",
+   "p": "lab:analogyOf",
+   "o": "lab:concept/mispriced-odds",
+   "anchor": "#c1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:analogy/model-shop",
+   "p": "lab:analogyOf",
+   "o": "lab:method/simulated-customers",
+   "anchor": "#c3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:analogy/new-recipe-cost",
+   "p": "lab:analogyOf",
+   "o": "lab:concept/comeback-mechanic",
+   "anchor": "#c5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/take-rate",
+   "p": "lab:raises",
+   "o": "lab:question/how-much-to-take",
+   "anchor": "#top",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/game-econ-02-c1-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/mispriced-odds",
+   "anchor": "#c1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/game-econ-02-c2-1",
+   "p": "lab:assesses",
+   "o": "lab:method/odds-from-return",
+   "anchor": "#c2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/game-econ-02-c3-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/evaluation-horizon",
+   "anchor": "#c3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/game-econ-02-c4-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/surprise-reward",
+   "anchor": "#c4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/game-econ-02-c5-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/comeback-mechanic",
+   "anchor": "#c5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/game-econ-02-duel-1",
+   "p": "lab:assesses",
+   "o": "lab:limitation/metric-blindness",
+   "anchor": "#duel",
+   "confidence": "high"
+  }
+ ]
+}

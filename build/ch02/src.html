@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<title>게임의 경제학 2장 · 배당은 얼마로 하나 — 슬라임 경주장을 경영하라</title>
+<meta name="description" content="슬라임 경주장의 개발회사가 되어 배당표를 만들고, 몇 퍼센트를 떼야 손님과 회사가 모두 오래가는지 가상 손님으로 실험합니다.">
+<meta property="og:title" content="게임의 경제학 2장 · 배당은 얼마로 하나">
+<meta property="og:description" content="첫날 매출 1등과 30일 매출 1등은 다릅니다. 연출 하나를 바꿨더니 배당표에 구멍이 났습니다.">
+<meta property="og:image" content="https://adminmrobo.github.io/game_design_lab_01/assets/slime/bg_track.webp">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<!--@@CSS@@-->
+</head>
+<body>
+<nav class="top" aria-label="섹션 바로가기"><div class="row">
+  <a class="logo" href="../index.html">게임의 <i>경제학</i> · 2장</a>
+  <div class="links"><a href="../index.html">← 목차</a><a href="#c1">1 구멍 난 배당표</a><a href="#c2">2 배당 정하기</a><a href="#c3">3 얼마를 떼나</a><a href="#c4">4 같은 몫, 다른 느낌</a><a href="#c5">5 역전 장치</a><a href="#duel">대결</a><a href="#sum">정리</a><a href="#kg">색인</a></div>
+</div></nav>
+
+<div class="cover" id="cover"><div class="frame"><div class="tmpc" id="tmpc"><span class="badge2">임시 표지 · 새 그림 준비 중</span></div><span class="cover-chip">게임의 경제학 · 2장</span></div></div>
+
+<header class="hero" id="top"><div class="wrap">
+  <div class="eyebrow"><a href="../index.html">게임의 경제학 — 슬라임 경주장을 경영하라</a> · 2장</div>
+  <h1>배당은 얼마로 하나</h1>
+  <p class="question">손님이 맞혔을 때 얼마를 돌려줘야 할까요? 많이 주면 회사가 망하고, 적게 주면 손님이 떠납니다.</p>
+  <p class="lead">「<a href="https://adminmrobo.github.io/ai_game_lab/slime/">AI로 풀어보는 게임 ⑤ 슬라임 레이스</a>」에서는 경주를 응원하는 손님이었습니다. 이번에는 자리를 바꿔 경주장을 만든 <b>개발회사</b>가 됩니다. 앞 편을 보지 않아도 됩니다.</p>
+  <p class="byline">글 · 안상선 ((주)M-Robo 대표) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a> · 2027-01-02 · 시험판 v0.1</p>
+  <div class="three"><b>처음 오신 분께 — 이 페이지를 3줄로</b><ol>
+    <li><b>무엇을</b>: 이길 확률을 보고 배당을 정하고, 회사가 몇 퍼센트를 가져갈지 가상 손님으로 실험합니다.</li>
+    <li><b>왜 중요한가</b>: 첫날 가장 많이 버는 답과 30일 동안 가장 많이 버는 답이 다릅니다. 매출만 보면 떠난 손님이 보이지 않습니다.</li>
+    <li><b>업무에서는</b>: 수수료, 포인트 적립률, 할인율을 정할 때 똑같은 고민을 합니다.</li></ol>
+    <p class="calm" style="margin:8px 0 0">코드나 수식을 몰라도 됩니다. 쿠키는 연습용이고 돈은 오가지 않습니다.</p>
+    <details class="fold"><summary>낱말 풀이</summary><p><b>배당</b> 맞혔을 때 쿠키 1개당 돌려받는 쿠키 수 · <b>돌려주는 몫</b> 쿠키 1개를 받을 때마다 평균으로 돌려주는 양 · <b>떼는 비율</b> 100%에서 돌려주는 몫을 뺀 것 · <b>AI</b> 인공지능</p></details>
+  </div>
+  <div class="kpis" aria-label="숫자 요약">
+    <div class="kpi r"><b>@@OLD_X3@@개</b><span>예전 배당표에서 계산파 손님 한 명이 30일 동안 회사에 남긴 쿠키</span></div>
+    <div class="kpi a"><b>@@B_FIRST@@ 떼기</b><span>첫날 매출이 가장 큰 비율</span></div>
+    <div class="kpi m"><b>@@B_NORM@@ 떼기</b><span>30일 매출이 가장 큰 비율</span></div>
+    <div class="kpi g"><b>@@R50_L@@</b><span>절반을 뗄 때 30일째 남아 있는 손님</span></div>
+  </div>
+  <p class="muted" style="font-size:13px">모두 이 페이지의 모형으로 손님 3만 명을 시뮬레이션한 값입니다. 실제 게임의 통계가 아닙니다.</p>
+</div></header>
+
+<main>
+<section class="sec" id="cast"><div class="wrap">
+  <h2>손님 세 분과 개발회사</h2>
+  <div class="grp">손님 (유저)</div><div class="cast" id="cast-u"></div>
+  <div class="grp">개발회사</div><div class="cast" id="cast-d"></div>
+  <div data-dlg="hero"></div>
+  <div class="grp">이 시리즈의 위치</div>
+  <div class="chain"><span>1장 손님은 왜 오나</span><i>→</i><span><b>2장 배당은 얼마로 하나</b></span><i>→</i><span>3장 멈출까, 더 갈까</span></div>
+</div></section>
+
+<section class="sec" id="c1"><div class="wrap">
+  <h2><span class="hex">1</span>예전 배당표에는 구멍이 있었다</h2>
+  <div class="tags"><span class="tag">방법: 확률 × 배당</span><span class="tag">일상: 할인 쿠폰 겹쳐 쓰기</span></div>
+  <div data-dlg="c1"></div>
+  <p>예전 경주장의 배당은 감으로 정했습니다. 경주를 40만 번 돌려 슬라임마다 1등 할 확률을 세어 보니, 한 마리가 이상했습니다.</p>
+  <div class="tblwrap"><table class="est"><tr><th>슬라임</th><th>1등 할 확률</th><th>예전 배당</th><th>돌려주는 몫</th></tr>
+    <tr><td class="nm"><img class="si" src="../assets/slime/slime_1.webp" alt="">말랑이</td><td>@@P1@@</td><td>2.6배</td><td>@@OLD1@@</td></tr>
+    <tr><td class="nm"><img class="si" src="../assets/slime/slime_2.webp" alt="">퐁당이</td><td>@@P2@@</td><td>3.6배</td><td>@@OLD2@@</td></tr>
+    <tr><td class="nm"><img class="si" src="../assets/slime/slime_3.webp" alt="">몽글이</td><td>@@P3@@</td><td>5.6배</td><td class="hole">@@OLD3@@ ← 구멍</td></tr>
+    <tr><td class="nm"><img class="si" src="../assets/slime/slime_4.webp" alt="">쫀득이</td><td>@@P4@@</td><td>6.2배</td><td>@@OLD4@@</td></tr>
+    <tr><td class="nm"><img class="si" src="../assets/slime/slime_5.webp" alt="">출렁이</td><td>@@P5@@</td><td>8.4배</td><td>@@OLD5@@</td></tr></table></div>
+  <div class="why2">
+    <div class="whyb"><h4>왜 "돌려주는 몫"을 먼저 보나</h4><ol>
+      <li><b>문제 상황</b>: 배당 8.4배가 가장 커 보여서, 회사에 가장 위험한 슬라임도 출렁이 같습니다.</li>
+      <li><b>배당만 볼 때 막히는 곳</b>: 출렁이는 열 번에 한 번만 이깁니다. 배당만으로는 실제로 얼마가 나가는지 알 수 없습니다.</li>
+      <li><b>이렇게 푼다</b>: 이길 확률과 배당을 곱합니다. 1보다 크면 회사가 손해, 작으면 회사가 남습니다.</li></ol>
+      <div class="easy"><b>쉽게 말하면</b> 쿠키 1개를 받을 때마다 평균 몇 개가 나가는지 세는 것입니다.</div></div>
+    <div class="mathb"><h4>수학 수식을 어려워하는 하루가 대신 물어봅니다</h4>
+      <div class="q"><img data-mood="asst_e04" alt=""><p><b>하루</b> 몽글이 배당은 5.6배인데, 8.4배인 출렁이보다 왜 더 위험해요?</p></div>
+      <div class="try"><b>숫자로 한 번 해 보기</b><br>몽글이에 쿠키 1개씩 100번 걸면 약 19번 맞힙니다.<br>돌려주는 쿠키는 19 × 5.6 = 106.4개, 받은 쿠키는 100개입니다.<br>회사가 6.4개 손해입니다.</div>
+      <div class="try">출렁이는 100번 중 약 10번입니다. 10 × 8.4 = 84개를 돌려주니 회사가 16개 남깁니다.</div>
+      <div class="q"><img data-mood="asst_e16" alt=""><p><b>하루</b> 배당이 큰 것보다, 확률에 비해 배당이 큰 것이 문제였군요!</p></div>
+      <details class="fold"><summary>수식으로 쓰면 (몰라도 됩니다)</summary><div class="eqx">돌려주는 몫 = 1등 할 확률 × 배당</div><p style="font-size:14px;margin:0">학교 수학의 <b>기댓값</b>입니다.</p></details></div>
+  </div>
+  <div class="pair"><div><div class="tl">일상으로 치면</div>쿠폰과 적립금을 겹쳐 썼더니 물건값보다 많이 돌려받는 경우입니다. 대부분은 모르고 지나가지만, 찾아낸 사람은 그것만 삽니다.</div>
+    <div><div class="tr">경제학에서는</div>가격이 잘못 매겨진 틈을 골라 이득을 보는 일을 <b>차익거래</b>라고 합니다. 확실한 이익이 아니라 평균 이익이면 넓은 뜻으로 씁니다.</div></div>
+  <div data-dlg="c1b"></div>
+  <div class="panel"><div class="ptitle">손님 한 명이 같은 슬라임에 1,000번 걸면 — 예전 배당표</div>
+    <div class="ctrl"><div class="group"><span class="glabel">슬라임</span><span class="tabs" id="a-pick"></span></div><button class="bt primary" type="button" id="a-go">1,000번 경주</button></div>
+    <canvas class="cv" id="a-cv" aria-label="회사에 쌓인 쿠키 곡선"></canvas><div class="insight" id="a-i" aria-live="polite"></div></div>
+  <div class="explain"><h4>해석</h4><ul><li>계산파 손님은 30일 동안 몽글이에만 걸어 회사에서 한 명당 약 @@OLD_X3_ABS@@개를 가져갔습니다.</li><li>다른 손님에게서 남긴 쿠키로 이 손실을 메운 셈입니다.</li></ul></div>
+  <div class="lim"><b>주의할 점</b> 1,000번으로는 운에 따라 반대 결과도 나옵니다. 몇 번 더 눌러 보세요.</div>
+  <div class="quiz" data-quiz="c1"></div>
+</div></section>
+
+<section class="sec" id="c2"><div class="wrap">
+  <h2><span class="hex">2</span>돌려줄 몫을 먼저 정하면 배당은 저절로 나온다</h2>
+  <div class="tags"><span class="tag">방법: 몫 ÷ 확률</span><span class="tag">설정: 떼는 비율</span></div>
+  <div data-dlg="c2"></div>
+  <p>1단계의 구멍은 슬라임마다 몫이 달라서 생겼습니다. 그러면 순서를 뒤집습니다. 모든 슬라임의 몫을 똑같이 정하고, 거기에 맞는 배당을 거꾸로 구합니다.</p>
+  <div class="why2">
+    <div class="whyb"><h4>왜 몫을 똑같이 맞추나</h4><ol>
+      <li><b>문제 상황</b>: 한 마리만 몫이 커도 계산파가 몰립니다.</li>
+      <li><b>한 마리씩 고칠 때 막히는 곳</b>: 몽글이를 낮추면 다음으로 몫이 큰 쫀득이로 옮겨 갑니다.</li>
+      <li><b>이렇게 푼다</b>: 다섯 마리의 몫을 똑같이 맞추면 옮겨 갈 이유가 없어집니다.</li></ol>
+      <div class="easy"><b>쉽게 말하면</b> 어느 줄에 서도 기다리는 시간이 같게 만드는 것입니다.</div></div>
+    <div class="mathb"><h4>수학 수식을 어려워하는 하루가 대신 물어봅니다</h4>
+      <div class="q"><img data-mood="asst_e09" alt=""><p><b>하루</b> 0.8을 돌려주고 싶으면 출렁이 배당은 얼마예요?</p></div>
+      <div class="try"><b>숫자로 한 번 해 보기</b><br>100번 걸면 쿠키 100개를 받고, 80개를 돌려주려 합니다.<br>출렁이는 약 10번 맞히니 한 번에 80 ÷ 10 = 8개입니다.<br>정확한 확률 @@P5@@로 나누면 @@O8_5@@배입니다.</div>
+      <div class="q"><img data-mood="asst_e01" alt=""><p><b>하루</b> 잘 안 이기는 슬라임일수록 나누는 수가 작아서 배당이 커지네요!</p></div>
+      <details class="fold"><summary>수식으로 쓰면 (몰라도 됩니다)</summary><div class="eqx">배당 = 돌려줄 몫 ÷ 1등 할 확률</div><p style="font-size:14px;margin:0">1단계 식을 배당에 대해 푼 <b>일차방정식</b>입니다.</p></details></div>
+  </div>
+  <div class="panel"><div class="ptitle">배당표 만들기 — 떼는 비율을 정하고 경주를 열어 보세요</div>
+    <div class="ctrl"><div class="group"><span class="glabel">회사가 떼는 비율</span><input type="range" id="b-r" min="0" max="60" step="5" value="20" aria-label="떼는 비율"><span class="val" id="b-v"></span></div><button class="bt primary" type="button" id="b-run">경주 한 번</button><button class="bt" type="button" id="b-1000">손님 1,000명 받기</button></div>
+    <table class="est" id="b-t"></table>
+    <div class="track" style="margin-top:10px"><div id="b-tr"></div></div><div class="insight" id="b-i" aria-live="polite"></div></div>
+  <div class="explain"><h4>해석</h4><ul><li>떼는 비율이 20%면 쿠키 100개를 받을 때 평균 20개가 회사에 남습니다.</li><li>경주 한 번에서는 회사가 크게 잃기도 합니다. 손님이 많이 모일수록 20%에 가까워집니다.</li></ul></div>
+  <div class="lim"><b>주의할 점</b> 배당은 소수 첫째 자리로 반올림해서 몫이 조금씩 어긋납니다. 또 이 경주장은 슬라임의 그날 상태를 손님에게 알리지 않습니다. 상태를 공개하면 배당도 상태에 맞춰 바꿔야 합니다. 누가 무엇을 아느냐의 문제는 17장에서 다룹니다.</div>
+  <div class="quiz" data-quiz="c2"></div>
+</div></section>
+
+<section class="sec" id="c3"><div class="wrap">
+  <h2><span class="hex">3</span>얼마를 뗄까 — 첫날의 답과 30일의 답은 다르다</h2>
+  <div class="tags"><span class="tag">방법: 가상 손님 실험</span><span class="tag">일상: 단골집 가격 올리기</span></div>
+  <div data-dlg="c3"></div>
+  <p>20%가 좋은지 50%가 좋은지는 배당표만 봐서는 모릅니다. 손님이 다시 오는지를 함께 봐야 합니다. 그래서 시아가 <b>가상 손님</b>을 만들었습니다.</p>
+  <div class="rules">
+    <div><b>① 하루</b>쿠키 20개로 시작해 한 번에 1개씩, 많아야 40번 응원합니다. 쿠키가 떨어지면 집에 갑니다.</div>
+    <div><b>② 세 부류</b>꾸준파는 8번 내리 지면 그만둡니다. 한방파는 배당이 가장 큰 곳에만 겁니다. 계산파는 몫이 자기 기준보다 작으면 하지 않습니다.</div>
+    <div><b>③ 다음 날</b>많이 즐긴 손님일수록 다시 옵니다. 40번 다 즐기면 96%, 20번이면 86%입니다.</div>
+  </div>
+  <div class="why2">
+    <div class="whyb"><h4>왜 가상 손님으로 실험하나</h4><ol>
+      <li><b>문제 상황</b>: 떼는 비율을 올리면 한 번에 더 벌지만 손님이 빨리 지칩니다.</li>
+      <li><b>손으로 계산할 때 막히는 곳</b>: 운, 부류, 다시 올 확률이 30일 동안 얽힙니다.</li>
+      <li><b>이렇게 푼다</b>: 규칙대로 움직이는 손님 수천 명을 컴퓨터 안에서 30일 지내게 하고 결과를 셉니다.</li></ol>
+      <div class="easy"><b>쉽게 말하면</b> 진짜 가게를 열기 전에 모형 가게에서 먼저 장사해 보는 것입니다.</div></div>
+    <div class="mathb"><h4>수학 수식을 어려워하는 하루가 대신 물어봅니다</h4>
+      <div class="q"><img data-mood="asst_e09" alt=""><p><b>하루</b> 다시 오는 비율 96%와 86%는 별로 차이 안 나는 것 같은데요?</p></div>
+      <div class="try"><b>숫자로 한 번 해 보기</b><br>손님 100명이 있습니다. 10일 뒤에 남는 손님은<br>96%씩 남으면 약 66명, 86%씩 남으면 약 22명입니다.<br>하루 10%p 차이가 열흘 뒤에는 세 배가 됩니다.</div>
+      <div class="q"><img data-mood="asst_e24" alt=""><p><b>하루</b> 매일 곱해지니까 그렇게 벌어지는군요.</p></div>
+      <details class="fold"><summary>수식으로 쓰면 (몰라도 됩니다)</summary><div class="eqx">10일 뒤 남는 비율 = 0.96<sup>10</sup> ≈ 0.66</div><p style="font-size:14px;margin:0">같은 수를 거듭 곱하는 <b>등비수열</b>입니다.</p></details></div>
+  </div>
+  <div class="panel"><div class="ptitle">시아의 실험실 — 떼는 비율 13가지를 30일씩</div>
+    <div class="ctrl"><div class="group"><span class="glabel">손님의 성격</span><span class="tabs" id="c-s"></span></div><button class="bt primary" type="button" id="c-go">13가지 모두 실험</button></div>
+    <canvas class="cv" id="c-cv" aria-label="떼는 비율별 첫날 매출과 30일 매출"></canvas>
+    <div class="ctrl"><div class="group"><span class="glabel">내가 고른 비율</span><input type="range" id="c-r" min="5" max="80" step="5" value="20" aria-label="내가 고른 비율"><span class="val" id="c-v"></span></div><button class="bt" type="button" id="c-me">내 비율로 30일</button></div>
+    <div id="c-sc"></div><div class="insight" id="c-i" aria-live="polite"></div></div>
+  <div class="tblwrap"><table class="est"><tr><th>떼는 비율</th><th>첫날 매출</th><th>30일 매출</th><th>30일째 남은 손님</th><th>방문 한 번에 즐긴 경주</th></tr>
+    <tr><td>10%</td><td>@@R90_F@@</td><td>@@R90_T@@</td><td class="ok">@@R90_L@@</td><td>@@R90_N@@번</td></tr>
+    <tr><td>20%</td><td>@@R80_F@@</td><td>@@R80_T@@</td><td>@@R80_L@@</td><td>@@R80_N@@번</td></tr>
+    <tr><td>35%</td><td>@@R65_F@@</td><td>@@R65_T@@</td><td>@@R65_L@@</td><td>@@R65_N@@번</td></tr>
+    <tr><td>50%</td><td>@@R50_F@@</td><td class="ok">@@R50_T@@</td><td>@@R50_L@@</td><td>@@R50_N@@번</td></tr>
+    <tr><td>80%</td><td class="ok">@@R20_F@@</td><td>@@R20_T@@</td><td class="hole">@@R20_L@@</td><td>@@R20_N@@번</td></tr></table></div>
+  <p class="calm">매출은 처음 온 손님 한 명당 쿠키 수입니다. 손님 3만 명으로 계산했습니다.</p>
+  <div class="explain"><h4>해석</h4><ul><li>첫날만 보면 @@B_FIRST@@, 30일을 보면 @@B_NORM@@가 매출 1등입니다.</li><li>50% 대신 35%만 떼면 30일 매출은 약 @@CUT@@ 줄고, 남는 손님은 @@KEEP@@배가 됩니다.</li><li>계산파 손님은 절반을 떼는 순간 한 번도 응원하지 않습니다. 매출표에는 이 손님이 보이지 않습니다.</li></ul></div>
+  <div class="aicheck"><h4>AI 판단 코너 — AI가 찾은 50%, 그대로 써도 될까?</h4><div data-dlg="aic"></div>
+    <ol><li><b>무엇을 1등으로 쳤나?</b> 30일 매출만 시켰으니 매출만 봤습니다. 떠난 손님은 점수에 없습니다.</li><li><b>가정이 바뀌면 답도 바뀌나?</b> 위 실험에서 손님의 성격을 바꿔 보세요. 둔감한 손님이면 @@B_DULL@@로 올라가고, 예민한 손님이면 30~55%의 매출이 거의 같아집니다.</li><li><b>진짜 손님에게 확인했나?</b> 다시 올 확률은 이 페이지가 정한 값입니다. 실제로는 기록을 모아 고쳐야 합니다.</li></ol></div>
+  <div class="lim"><b>주의할 점</b> 이 모형에는 새 손님, 입소문, 친구를 데려오는 효과가 없습니다. 넣으면 남은 손님의 가치가 더 커질 수 있습니다.</div>
+  <div class="quiz" data-quiz="c3"></div>
+</div></section>
+
+<section class="sec" id="c4"><div class="wrap">
+  <h2><span class="hex">4</span>같은 20%를 떼도 손님마다 느낌이 다르다</h2>
+  <div class="tags"><span class="tag">방법: 결과의 흩어짐</span><span class="tag">장치: 깜짝 보상</span></div>
+  <div data-dlg="c4"></div>
+  <p>말랑이에 거는 손님과 출렁이에 거는 손님은 평균으로 똑같이 20%를 냅니다. 그런데 하루를 보내는 모습은 전혀 다릅니다.</p>
+  <div class="tblwrap"><table class="est"><tr><th>떼는 비율 20%일 때</th><th>X1 꾸준파 (말랑이)</th><th>X2 한방파 (출렁이)</th></tr>
+    <tr><td class="nm">10번 내리 질 확률</td><td>@@L10_1@@</td><td class="hole">@@L10_5@@</td></tr>
+    <tr><td class="nm">하루에 쿠키를 다 잃는 비율</td><td>@@X1_B@@</td><td class="hole">@@X2_B@@</td></tr>
+    <tr><td class="nm">쿠키를 늘려서 가는 비율</td><td>@@X1_W@@</td><td class="ok">@@X2_W@@</td></tr></table></div>
+  <div class="why2">
+    <div class="whyb"><h4>왜 평균만으로는 부족한가</h4><ol>
+      <li><b>문제 상황</b>: 몫이 같으니 아무 슬라임이나 똑같다고 생각하기 쉽습니다.</li>
+      <li><b>평균만 볼 때 막히는 곳</b>: 계속 져서 떠나는 손님과 한 번 크게 이겨 환호하는 손님이 같은 숫자로 보입니다.</li>
+      <li><b>이렇게 푼다</b>: 평균과 함께 결과가 얼마나 들쭉날쭉한지를 봅니다.</li></ol>
+      <div class="easy"><b>쉽게 말하면</b> 매일 800원을 받는 것과 열흘에 한 번 8,000원을 받는 것은 평균이 같아도 느낌이 다릅니다.</div></div>
+    <div class="mathb"><h4>수학 수식을 어려워하는 하루가 대신 물어봅니다</h4>
+      <div class="q"><img data-mood="asst_e09" alt=""><p><b>하루</b> 깜짝 보상을 넣으면 그만큼 회사가 손해 아니에요?</p></div>
+      <div class="try"><b>숫자로 한 번 해 보기</b><br>20번 중 1번은 배당을 3배로 주는 "황금 경주"로 합니다.<br>평소 몫을 1이라 하면 19번은 1, 1번은 3이니 20번에 22입니다. 평균 1.1이지요.<br>평소 배당을 1.1로 나눠 두면 전체 평균은 그대로입니다.</div>
+      <div class="q"><img data-mood="asst_e19" alt=""><p><b>하루</b> 평소에 조금씩 덜 주고, 가끔 크게 돌려주는 거네요!</p></div>
+      <details class="fold"><summary>수식으로 쓰면 (몰라도 됩니다)</summary><div class="eqx">0.95 × 1 + 0.05 × 3 = 1.1</div><p style="font-size:14px;margin:0">확률을 무게로 준 평균, 곧 <b>기댓값</b>입니다.</p></details></div>
+  </div>
+  <div class="panel"><div class="ptitle">하루가 끝났을 때 손님 주머니 — 2,000명을 받아 보기 (떼는 비율 20%)</div>
+    <div class="ctrl"><div class="group"><span class="glabel">손님</span><span class="tabs" id="d-k"></span></div><div class="group"><span class="glabel">황금 경주</span><span class="tabs" id="d-g"></span></div><button class="bt primary" type="button" id="d-go">2,000명 받기</button></div>
+    <div id="d-b"></div><div class="insight" id="d-i" aria-live="polite"></div></div>
+  <div class="pair"><div><div class="tl">일상으로 치면</div>매번 10% 할인하는 가게와, 가끔 반값 추첨을 하는 가게입니다. 나가는 돈이 같아도 모이는 손님이 다릅니다.</div>
+    <div><div class="tr">경제학에서는</div>같은 평균이면 덜 흔들리는 쪽을 좋아하는 성질을 <b>위험회피</b>라고 합니다. 반대로 사람은 작은 확률을 실제보다 크게 느끼기도 합니다 [1]. 한방파는 이쪽에 가깝습니다.</div></div>
+  <div class="lim"><b>주의할 점</b> 깜짝 보상은 손님이 확률을 알 때 공정합니다. 황금 경주의 확률과 평소 배당이 낮아진 사실을 함께 알리는 것이 좋습니다. 확률을 파는 문제는 17장에서 이어집니다.</div>
+  <div class="quiz" data-quiz="c4"></div>
+</div></section>
+
+<section class="sec" id="c5"><div class="wrap">
+  <h2><span class="hex">5</span>역전 장치를 넣었더니 배당표에 다시 구멍이 났다</h2>
+  <div class="tags"><span class="tag">장치: 역전 바람</span><span class="tag">방법: 확률 다시 세기</span></div>
+  <div data-dlg="c5"></div>
+  <p>작화선생은 경주가 밋밋해서 <b>역전 바람</b>을 넣었습니다. 뒤처진 슬라임일수록 등을 밀어 주는 바람입니다. 끝까지 누가 이길지 모르게 되어 경주는 훨씬 재미있어졌습니다. 그런데 회사의 쿠키가 줄기 시작했습니다.</p>
+  <div class="why2">
+    <div class="whyb"><h4>왜 연출이 매출을 바꾸나</h4><ol>
+      <li><b>문제 상황</b>: 바람이 세면 느린 출렁이도 자주 이깁니다. 1등 할 확률이 @@P5@@에서 @@W2_P5@@로 오릅니다.</li>
+      <li><b>그대로 둘 때 막히는 곳</b>: 배당 @@O8_5@@배는 예전 확률로 만든 값입니다. 이제 출렁이의 몫이 @@W2_E5@@로 1을 넘습니다.</li>
+      <li><b>이렇게 푼다</b>: 규칙이 바뀌면 확률을 다시 세고 배당표를 새로 만듭니다. 출렁이의 새 배당은 @@NEWO5@@배입니다.</li></ol>
+      <div class="easy"><b>쉽게 말하면</b> 조리법이 바뀌면 원가도 다시 계산해야 합니다.</div></div>
+    <div class="mathb"><h4>수학 수식을 어려워하는 하루가 대신 물어봅니다</h4>
+      <div class="q"><img data-mood="asst_e04" alt=""><p><b>하루</b> 확률이 5%p 올랐을 뿐인데 왜 회사가 손해까지 봐요?</p></div>
+      <div class="try"><b>숫자로 한 번 해 보기</b><br>출렁이에 100번 걸 때 예전에는 약 10번, 이제는 약 15번 맞힙니다.<br>배당이 @@O8_5@@배면 나가는 쿠키는 79개에서 약 119개가 됩니다.<br>받은 100개보다 많아졌습니다.</div>
+      <div class="q"><img data-mood="asst_e16" alt=""><p><b>하루</b> 배당이 큰 슬라임은 확률이 조금만 변해도 크게 흔들리네요!</p></div></div>
+  </div>
+  <div class="panel"><div class="ptitle">역전 바람 시험장</div>
+    <div class="ctrl"><div class="group"><span class="glabel">바람</span><span class="tabs" id="e-w"></span></div><div class="group"><span class="glabel">배당표</span><span class="tabs" id="e-o"></span></div><button class="bt primary" type="button" id="e-run">경주 한 번</button><button class="bt" type="button" id="e-30">30일 영업</button></div>
+    <table class="est" id="e-t"></table><div class="track" style="margin-top:10px"><div id="e-tr"></div></div><div class="insight" id="e-i" aria-live="polite"></div></div>
+  <div class="tblwrap"><table class="est"><tr><th>30일 매출 (손님 한 명당)</th><th>바람 없음</th><th>약한 바람</th><th>강한 바람</th></tr>
+    <tr><td class="nm">예전 배당표 그대로</td><td>@@W0@@</td><td>@@W1_OLD@@</td><td class="hole">@@W2_OLD@@</td></tr><tr><td class="nm">배당표를 새로 만들면</td><td>@@W0@@</td><td class="ok">@@W1_NEW@@</td><td class="ok">@@W2_NEW@@</td></tr></table></div>
+  <div class="explain"><h4>해석</h4><ul><li>재미를 위한 장치가 확률을 바꾸고, 확률이 바뀌면 경제가 바뀝니다.</li><li>배당표를 새로 만들면 바람을 넣고도 매출을 거의 지킬 수 있습니다.</li><li>디자이너와 수익 담당이 같은 표를 보며 일해야 하는 이유입니다.</li></ul></div>
+  <div class="lim"><b>주의할 점</b> 바람이 너무 세면 누구나 비슷하게 이겨서 응원할 슬라임을 고르는 재미가 줄어듭니다. 이 모형은 "경주가 재미있어져서 더 오는 효과"는 계산하지 않았습니다.</div>
+  <div class="quiz" data-quiz="c5"></div>
+</div></section>
+
+<section class="sec" id="duel"><div class="wrap">
+  <h2>대결 — 세 사람의 배당표, 30일 영업</h2>
+  <div data-dlg="duel"></div>
+  <div class="panel"><div class="ctrl"><div class="group"><span class="glabel">30일 매출 1등은?</span><span class="tabs" id="g-p"></span></div><button class="bt primary" type="button" id="g-go">30일 영업 시작</button></div>
+    <canvas class="cv" id="g-cv" aria-label="날짜별 누적 매출"></canvas><div class="legend"><span><i style="background:#0b7a86"></i>주판봇 70%</span><span><i style="background:#c93030"></i>초파리 10%</span><span><i style="background:#5a5a6e"></i>시아 50%</span></div><div id="g-r" aria-live="polite"></div></div>
+  <div class="quiz" data-quiz="duel"></div>
+</div></section>
+
+<section class="sec" id="sum"><div class="wrap">
+  <h2>정리 — 배당표 한 장에 담긴 네 가지 결정</h2>
+  <div class="tblwrap"><table class="cmp"><tr><th>결정</th><th>물어볼 것</th><th>오늘 본 결과</th></tr>
+    <tr><td>몫 맞추기</td><td>1을 넘는 곳이 있나?</td><td>구멍 하나로 계산파에게 한 명당 @@OLD_X3_ABS@@개를 내줌</td></tr>
+    <tr><td>떼는 비율</td><td>며칠을 보고 정하나?</td><td>첫날은 @@B_FIRST@@, 30일은 @@B_NORM@@</td></tr>
+    <tr><td>느낌</td><td>얼마나 들쭉날쭉한가?</td><td>같은 20%라도 쿠키를 다 잃는 비율이 @@X1_B@@와 @@X2_B@@</td></tr>
+    <tr><td>장치 바꾸기</td><td>확률을 다시 셌나?</td><td>역전 바람 뒤 @@W2_OLD@@, 표를 고치면 @@W2_NEW@@</td></tr></table></div>
+  <div data-dlg="outro"></div>
+  <div class="review"><b>한 번 더 생각하기</b> 매출, 남은 손님, 즐긴 경주, 지출 쏠림 가운데 하나만 성적표에 남긴다면 무엇을 고르겠습니까? 고른 값에 따라 좋은 배당표가 달라집니다.</div>
+  <div class="next"><a href="../index.html"><b>목차로</b> · 게임의 경제학</a><a href="https://adminmrobo.github.io/ai_game_lab/slime/"><b>손님 편</b> · 슬라임 레이스</a><a href="https://adminmrobo.github.io/micro_economics/v2/11_uncertainty.html"><b>더 깊이</b> · 불확실성과 위험회피</a><a href="https://adminmrobo.github.io/basic_statistics_lab/ch08.html"><b>기초</b> · 기댓값</a></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <h3>참고한 자료</h3>
+  <table><tr><th>번호</th><th>자료</th><th>쓰인 곳</th></tr>
+    <tr><td>[1]</td><td>Tversky, A., Kahneman, D. (1992). Advances in Prospect Theory: Cumulative Representation of Uncertainty. Journal of Risk and Uncertainty, 5, 297–323.</td><td>4단계 — 작은 확률을 크게 느끼는 경향</td></tr>
+    <tr><td>[2]</td><td>Gogna (@gognaa), Game Mechanics That Make Games Fun, X 게시물 (2026-12-29). <a href="https://x.com/gognaa/status/2137959034422776174">원문</a></td><td>깜짝 보상·역전이라는 장치의 이름과 발상만 참고. 글·그림·예시·수치는 새로 만들었습니다.</td></tr>
+    <tr><td>[3]</td><td>안상선 (2026). AI로 풀어보는 게임 시리즈 ⑤ 슬라임 레이스. <a href="https://adminmrobo.github.io/ai_game_lab/slime/">페이지</a></td><td>경주 규칙과 예전 배당표</td></tr></table>
+  <h3>예시값과 모형인 것</h3>
+  <ul><li>손님의 행동 규칙, 다시 올 확률, 쿠키 20개, 배당은 모두 이 페이지가 정한 교육용 값입니다. 경영·투자 권고가 아닙니다.</li><li>본문 숫자는 저장소의 code/check_ch02.js로 다시 계산할 수 있습니다. 화면의 실험은 손님 수가 더 적어 조금 다르게 나옵니다.</li><li>쿠키는 돈으로 바꿀 수 없습니다. 실제로 돈을 걸고 배당하는 일은 법으로 엄격히 제한됩니다.</li></ul>
+  <p>캐릭터 이름·설정·그림은 저작권자 안상선의 허락 없이 사용할 수 없습니다.</p>
+  <p>글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a>) · (주)M-Robo</p>
+</div></footer>
+
+<script>
+/*@@SPRITES@@*/
+/*@@COMMON@@*/
+/*@@ENGINE@@*/
+/*@@SFX@@*/
+/*@@GAMEJS@@*/
+(function(){'use strict';
+var $=U.$,G=GK,PW=@@P_JSON@@,P=PW[0],NM=EC.SL.map(function(s){return s.name;}),OLD=EC.SL.map(function(s){return s.old;});
+var seed=function(){return EC.RNG(1+Math.floor(Math.random()*1e9));},sg=function(x,d){return (x<0?'−':'+')+Math.abs(x).toFixed(d||0);},pc=function(x,d){return (x*100).toFixed(d||0)+'%';};
+var DLG={
+hero:[['asst','asst_e12','경주장을 다시 엽니다! 그런데 배당표를 새로 만들어야 해요.'],['robo','robo_e16','간단하다! 많이 떼면 많이 번다!'],['moa','moa_e09','그러면 손님이 다시 올까요? 오늘은 세 분을 모셨어요.'],['x3','x3_e13','…배당표부터 보여 주세요.']],
+c1:[['x3','x3_e01','저는 늘 몽글이만 응원해요. 이유는… 비밀입니다.'],['sia','sia_e09','이상해요. 이 손님만 올 때마다 쿠키가 늘어서 돌아가요.']],
+c1b:[['robo','robo_e12','몽글이도 다섯 번에 한 번밖에 못 이긴다! 걱정 없다!'],['fly','fly_e09','횟수 말고 나간 쿠키를 세어 봐. 1,000번 돌려 보면 보여.']],
+c2:[['asst','asst_e08','손님 입장에서 생각해 볼게요. 어느 슬라임을 골라도 공평하면 좋겠어요.'],['sia','sia_e07','그럼 돌려줄 몫을 먼저 정하고 배당을 거꾸로 구해요.']],
+c3:[['robo','robo_e01','80%를 뗐더니 첫날 매출이 최고다! 이걸로 확정!'],['moa','moa_e20','어제 온 손님이 오늘은 거의 안 왔어요.'],['sia','sia_e10','첫날만 재서 그래요. 30일을 지내게 해 볼게요.']],
+aic:[['robo','robo_e16','AI가 50%라고 했다! 계산 끝!'],['fly','fly_e03','AI는 시킨 것만 봤어. 계산파 손님은 한 번도 안 왔는데, 그건 누가 셌지?']],
+c4:[['x1','x1_e01','저는 조금씩 자주 맞히는 게 좋아요. 계속 지면 집에 가고 싶거든요.'],['x2','x2_e16','저는 한 방이죠. 아홉 번 져도 한 번 크게 이기면 그게 오늘의 추억이에요.'],['art','art_e07','두 분이 같은 경주를 보고도 다른 경험을 하시네요. 연출도 달라야겠어요.']],
+c5:[['art','art_e08','초반에 앞선 슬라임이 그대로 이기니 밋밋해요. 뒤에서 따라잡는 장면을 넣었습니다.'],['x2','x2_e01','출렁이가 역전했어요! 요즘 자주 이기네요!'],['sia','sia_e24','잠깐만요, 쿠키 창고가 비어 가요.']],
+duel:[['robo','robo_e12','나는 70%를 뗀다! 통 크게!'],['fly','fly_e10','난 10%. 손님이 남아야 장사지.'],['sia','sia_e10','저는 AI가 30일 매출로 찾은 50%로 할게요.']],
+outro:[['art','art_e13','저는 이제 장면을 바꾸기 전에 시아에게 먼저 물어보겠습니다.'],['x3','x3_e03','구멍이 다 막혔네요. 그래도 몫을 알려 주시면 또 올게요.'],['robo','robo_e14','…첫날 매출표는 접어 두겠다.'],['fly','fly_e16','다음 장은 멈출 때야. 이긴 쿠키를 들고 집에 갈까, 한 번 더 걸까?']]};
+U.dialogues(DLG);
+LAB.cards($('#cast-u'),[['x1','e13','X1 · 꾸준파','자주 이기는 슬라임만. 8번 내리 지면 집에 가요.'],['x2','e13','X2 · 한방파','배당이 가장 큰 슬라임만. 쿠키가 떨어질 때까지.'],['x3','e13','X3 · 계산파','돌려받는 몫을 계산해요. 기준보다 작으면 안 해요.']]);
+LAB.cards($('#cast-d'),[['asst','e12','하루 · 기획','모르면 바로 묻는 기획자.'],['art','e13','작화선생 · 디자이너','경주의 장면과 손맛을 만들어요.'],['sia','e13','시아 · 데이터','가상 손님으로 실험해요.'],['moa','e13','모아 · 고객 담당','떠난 손님까지 챙겨요.'],['robo','e13','주판봇 · 수익 담당','매출을 사랑해요.'],['fly','e13','초파리 · 이용자 보호','"세어 봤어?"를 입에 달고 살아요.']]);
+$('#tmpc').insertAdjacentHTML('beforeend',[1,2,3,4,5].map(function(i){return '<img class="s" style="left:'+(14+i*11)+'%;top:'+(19+i*9)+'%" src="../assets/slime/slime_'+i+'.webp" alt="">';}).join(''));
+
+/* 1 */
+var A={i:2};G.tabs($('#a-pick'),NM.map(function(n,i){return [i,n];}),2,function(v){A.i=v;});
+function curve(i){var R=seed(),s=0,ys=[0];for(var k=1;k<=1000;k++){s+=1-(EC.draw(P,R)===i?OLD[i]:0);if(k%10===0)ys.push(s);}return ys;}
+function runA(){var ys=curve(A.i),s=ys[100],ev=1000*(1-P[A.i]*OLD[A.i]);G.lines($('#a-cv'),[{name:NM[A.i],color:s<0?'#c9302c':'#0f7f86',ys:ys}],{zero:true,xlab:'경주 1,000번 · 위로 갈수록 회사 이익'});
+  U.ins($('#a-i'),[[s<0?'r':'g','이번 1,000번에서 회사는 쿠키 <b>'+sg(s)+'개</b>.'],['a','운을 걷어 낸 평균은 '+sg(ev)+'개입니다.']]);}
+$('#a-go').onclick=runA;
+
+/* 2 */
+function tbl(o,p){return '<tr><th>슬라임</th><th>1등 할 확률</th><th>배당</th><th>돌려주는 몫</th></tr>'+NM.map(function(n,i){var e=p[i]*o[i];return '<tr><td class="nm"><img class="si" src="../assets/slime/slime_'+(i+1)+'.webp" alt="">'+n+'</td><td>'+pc(p[i],1)+'</td><td>'+o[i].toFixed(1)+'배</td><td class="'+(e>1.005?'hole':'')+'">'+e.toFixed(2)+(e>1.005?' ← 구멍':'')+'</td></tr>';}).join('');}
+var tB=LAB.track($('#b-tr'),NM),ob;function rB(){var t=+$('#b-r').value;$('#b-v').textContent=t+'%';ob=EC.odds(P,1-t/100);$('#b-t').innerHTML=tbl(ob,P);}
+$('#b-r').oninput=rB;rB();
+function raceBtn(btn,T,wind,odd,out){btn.onclick=function(){btn.disabled=true;var r=EC.race(Math.random,EC.WIND[wind()],true);SFX.play('hop',1);T.run(r.hist,EC.LEN,r.win,function(){btn.disabled=false;var o=odd()[r.win];U.ins(out,[['g','1등은 <b>'+NM[r.win]+'</b>! 쿠키 1개를 건 손님은 '+o.toFixed(1)+'개를 받습니다.']]);});};}
+raceBtn($('#b-run'),tB,function(){return 0;},function(){return ob;},$('#b-i'));
+$('#b-1000').onclick=function(){var R=seed(),s=0;for(var k=0;k<1000;k++){var i=Math.floor(R()*5);s+=1-(EC.draw(P,R)===i?ob[i]:0);}var t=+$('#b-r').value;
+  U.ins($('#b-i'),[[s<0?'r':'g','1,000명이 아무 슬라임에나 1개씩 걸었습니다. 회사에 <b>'+sg(s)+'개</b> 남았습니다.'],['a','정한 비율대로면 약 '+(t*10)+'개입니다. 차이는 운과 배당 반올림 때문입니다.']]);};
+
+/* 3 */
+var RT=[5,10,15,20,25,30,35,40,45,50,60,70,80],C={s:1,res:null};
+G.tabs($('#c-s'),[[2,'예민함'],[1,'보통'],[0,'둔감함']],1,function(v){C.s=v;C.res=null;$('#c-i').innerHTML='';blank();});
+function plotC(){var r=C.res,f=r?r.map(function(x,i){return [RT[i],x.first*10];}):[],t=r?r.map(function(x,i){return [RT[i],x.total];}):[];
+  U.plot($('#c-cv'),{xr:[0,82],yr:[0,170],xt:[0,20,40,60,80],yt:[0,50,100,150],xf:function(v){return v+'%';},xl:'떼는 비율',yl:'손님 한 명당 쿠키',series:r?[{pts:f,color:'#a35c00',dots:3,name:'첫날 매출 ×10',ndy:-14},{pts:t,color:'#0f7f86',dots:3,width:2.6,name:'30일 매출',ndy:15}]:[],aria:'떼는 비율별 매출'});}
+function blank(){plotC();}
+$('#c-go').onclick=function(){var b=this;b.disabled=true;b.textContent='실험 중…';setTimeout(function(){C.res=RT.map(function(t){return EC.month(1-t/100,P,6000,30,EC.RNG(5),null,C.s);});plotC();
+  function mx(k){var j=0;C.res.forEach(function(x,i){if(x[k]>C.res[j][k])j=i;});return j;}var f=mx('first'),t=mx('total'),l=mx('left');
+  U.ins($('#c-i'),[['a','첫날 매출 1등: <b>'+RT[f]+'%</b> 떼기'],['g','30일 매출 1등: <b>'+RT[t]+'%</b> 떼기 (남은 손님 '+pc(C.res[t].left,1)+')'],['m','남은 손님 1등: <b>'+RT[l]+'%</b> 떼기 (남은 손님 '+pc(C.res[l].left,1)+')']]);b.disabled=false;b.textContent='13가지 모두 실험';},30);};
+$('#c-r').oninput=function(){$('#c-v').textContent=this.value+'%';};$('#c-v').textContent='20%';
+function score(el,x){el.innerHTML='<div class="minis"><div class="mini g"><span>30일 매출 (한 명당)</span><b>'+x.total.toFixed(0)+'개</b></div><div class="mini a"><span>30일째 남은 손님</span><b>'+pc(x.left,1)+'</b></div><div class="mini m"><span>방문 한 번에 즐긴 경주</span><b>'+x.races.toFixed(0)+'번</b></div><div class="mini r"><span>지출 상위 10%의 비중</span><b>'+pc(x.top10)+'</b></div></div>';}
+$('#c-me').onclick=function(){score($('#c-sc'),EC.month(1-$('#c-r').value/100,P,6000,30,EC.RNG(5),null,C.s));};
+
+/* 4 */
+var Dk=0,Dg=0;G.tabs($('#d-k'),[[0,'X1 꾸준파'],[1,'X2 한방파']],0,function(v){Dk=v;});G.tabs($('#d-g'),[[0,'없음'],[0.05,'20번에 1번 ×3']],0,function(v){Dg=v;});
+$('#d-go').onclick=function(){var R=seed(),o=P.map(function(q){return .8/q;}),b=[0,0,0,0],n=0,t=0,N=2000;for(var j=0;j<N;j++){var x=EC.day(Dk,P,o,R,Dg,0),c=EC.BUD-x.net;n+=x.n;t+=x.net;b[c<1?0:c<20?1:c<40?2:3]++;}
+  LAB.bars($('#d-b'),[['쿠키를 다 잃음',b[0]/N,pc(b[0]/N),'#c9302c'],['줄었지만 남음',b[1]/N,pc(b[1]/N),'#8a97a3'],['본전~두 배 미만',b[2]/N,pc(b[2]/N),'#0f7f86'],['두 배 이상',b[3]/N,pc(b[3]/N),'#a35c00']],1);
+  U.ins($('#d-i'),[['g','한 명이 평균 '+(n/N).toFixed(0)+'번 즐기고 쿠키 '+(t/N).toFixed(1)+'개를 썼습니다. 경주 한 번당 '+(t/n).toFixed(2)+'개입니다.'],['a',Dg?'황금 경주를 넣어도 경주 한 번당 값은 약 0.2개로 같습니다. 바뀌는 것은 결과의 모양입니다.':'황금 경주를 켜고 막대가 어떻게 달라지는지 비교해 보세요.']]);};
+
+/* 5 */
+var Ew=2,Eo=0,tE=LAB.track($('#e-tr'),NM);function oe(){return EC.odds(PW[Eo?Ew:0],.8);}function rE(){$('#e-t').innerHTML=tbl(oe(),PW[Ew]);$('#e-i').innerHTML='';}
+G.tabs($('#e-w'),[[0,'없음'],[1,'약함'],[2,'강함']],2,function(v){Ew=v;rE();});G.tabs($('#e-o'),[[0,'예전 그대로'],[1,'새로 만들기']],0,function(v){Eo=v;rE();});rE();
+raceBtn($('#e-run'),tE,function(){return Ew;},oe,$('#e-i'));
+$('#e-30').onclick=function(){var x=EC.month(0,PW[Ew],6000,30,EC.RNG(5),oe(),1);U.ins($('#e-i'),[[x.total<0?'r':'g','30일 동안 손님 한 명당 <b>'+sg(x.total)+'개</b>.'],['a','부류별로 꾸준파 '+sg(x.byk[0])+', 한방파 '+sg(x.byk[1])+', 계산파 '+sg(x.byk[2])+'개입니다.']]);};
+
+/* 대결 */
+var Gp=null,T3=[['robo','주판봇 70%',.3,'#0b7a86'],['fly','초파리 10%',.9,'#c93030'],['sia','시아 50%',.5,'#5a5a6e']];G.tabs($('#g-p'),T3.map(function(x){return [x[0],x[1]];}),null,function(v){Gp=v;});
+var Gr=[];function gl(){G.lines($('#g-cv'),Gr.map(function(r,i){return {name:'',color:T3[i][3],ys:[0].concat(r.curve)};}),{zero:true,xlab:'영업일 (30일) · 손님 한 명당 누적 쿠키'});}
+$('#g-go').onclick=function(){Gr=T3.map(function(x){return EC.month(x[2],P,6000,30,EC.RNG(5),null,1);});gl();
+  function w(k){var j=0;Gr.forEach(function(r,i){if(r[k]>Gr[j][k])j=i;});return j;}var a=w('first'),b=w('total'),c=w('left');
+  $('#g-r').innerHTML='<table class="est" style="margin-top:10px"><tr><th></th><th>첫날 매출</th><th>30일 매출</th><th>남은 손님</th><th>상위 10% 비중</th></tr>'+Gr.map(function(r,i){return '<tr><td class="nm">'+T3[i][1]+'</td><td class="'+(a===i?'ok':'')+'">'+r.first.toFixed(1)+'</td><td class="'+(b===i?'ok':'')+'">'+r.total.toFixed(0)+'</td><td class="'+(c===i?'ok':'')+'">'+pc(r.left,1)+'</td><td>'+pc(r.top10)+'</td></tr>';}).join('')+'</table>'+(Gp?'<p class="score"><span>'+(Gp===T3[b][0]?'예상이 맞았습니다!':'30일 매출 1등은 '+T3[b][1]+'였습니다.')+'</span></p>':'')+U.say('asst','asst_e07','첫날은 '+T3[a][1]+', 30일 매출은 '+T3[b][1]+', 남은 손님은 '+T3[c][1]+'가 1등이에요. 누가 이겼는지는 성적표에 무엇을 적느냐에 달렸네요.');};
+
+var QZ={
+c1:[{q:'1등 할 확률 20%, 배당 6배인 슬라임의 몫은?',o:['1.2 — 회사가 손해','0.3 — 회사가 이익','6 — 회사가 큰 손해'],a:0,why:'0.2 × 6 = 1.2입니다. 쿠키 1개를 받을 때마다 평균 1.2개가 나갑니다.',hint:'확률과 배당을 곱해 보세요.'}],
+c2:[{q:'돌려줄 몫이 0.8이고 1등 할 확률이 25%면 배당은?',o:['3.2배','2.0배','4.0배'],a:0,why:'0.8 ÷ 0.25 = 3.2입니다.',hint:'100번 중 25번 맞힐 때 80개를 나눠 준다고 생각해 보세요.'}],
+c3:[{q:'첫날 매출이 가장 큰 비율을 그대로 쓰면 생기기 쉬운 일은?',o:['손님이 빨리 지쳐 30일 매출이 오히려 준다','30일 매출도 늘 가장 크다','계산파 손님이 더 자주 온다'],a:0,why:'80%를 떼면 첫날은 가장 많이 벌지만, 30일 매출은 50%보다 작았습니다.',hint:'다음 날 다시 오는 손님을 생각해 보세요.'}],
+c4:[{q:'깜짝 보상을 넣고도 전체 몫을 그대로 지키려면?',o:['평소 배당을 그만큼 낮추고 알린다','깜짝 보상 확률을 숨긴다','아무것도 바꾸지 않아도 된다'],a:0,why:'가끔 더 주는 만큼 평소에 덜 줘야 평균이 같습니다. 바뀐 규칙을 알려야 손님도 판단할 수 있습니다.',hint:'20번의 합이 22가 되었던 계산을 떠올려 보세요.'}],
+c5:[{q:'경주 연출을 바꿔 이길 확률이 달라졌다면 먼저 할 일은?',o:['확률을 다시 세고 배당표를 새로 만든다','연출을 무조건 되돌린다','매출이 줄 때까지 기다린다'],a:0,why:'표를 새로 만들면 연출도 살리고 매출도 거의 지킬 수 있었습니다.',hint:'배당은 무엇으로 나눠서 만들었나요?'}],
+duel:[{q:'"AI가 찾은 가장 좋은 비율"이라는 말을 들으면 먼저 물어볼 것은?',o:['무엇을 기준으로 가장 좋은가?','어느 회사의 AI인가?','계산이 얼마나 빨랐나?'],a:0,why:'기준을 매출로 두느냐, 남은 손님으로 두느냐에 따라 1등이 달라졌습니다.',hint:'대결표에서 1등이 몇 명이었는지 보세요.'}]};
+U.Study({quiz:QZ});U.fillImgs();SFX.bind();
+function redraw(){if(!C.res)blank();else plotC();if(Gr.length)gl();}
+G.lines($('#a-cv'),[],{zero:true,xlab:'슬라임을 고르고 "1,000번 경주"를 눌러 보세요'});G.lines($('#g-cv'),[],{zero:true,xlab:'예상을 고르고 영업을 시작해 보세요'});blank();
+var rz;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(redraw,150);});
+})();
+</script>
+</body>
+</html>

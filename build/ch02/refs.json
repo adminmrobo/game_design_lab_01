@@ -1,0 +1,128 @@
+[
+ {
+  "id": "tversky1992cpt",
+  "type": "article-journal",
+  "title": "Advances in Prospect Theory: Cumulative Representation of Uncertainty",
+  "author": [
+   {
+    "family": "Tversky",
+    "given": "Amos"
+   },
+   {
+    "family": "Kahneman",
+    "given": "Daniel"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1992
+    ]
+   ]
+  },
+  "container-title": "Journal of Risk and Uncertainty",
+  "volume": "5",
+  "page": "297-323",
+  "accessed": {
+   "date-parts": [
+    [
+     2027,
+     1,
+     2
+    ]
+   ]
+  },
+  "lab": {
+   "work": "lab:work/tversky1992cpt",
+   "role": "background",
+   "supports": [
+    "lab:concept/probability-weighting"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true
+   },
+   "checkedBy": "서지 기억값, 원문 대조 필요"
+  }
+ },
+ {
+  "id": "gognaa2026",
+  "type": "webpage",
+  "title": "Game Mechanics That Make Games Fun",
+  "author": [
+   {
+    "literal": "Gogna (@gognaa)"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "URL": "https://x.com/gognaa/status/2137959034422776174",
+  "accessed": {
+   "date-parts": [
+    [
+     2027,
+     1,
+     2
+    ]
+   ]
+  },
+  "lab": {
+   "work": "lab:work/gognaa2026",
+   "role": "background",
+   "supports": [
+    "lab:concept/surprise-reward",
+    "lab:concept/comeback-mechanic"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true
+   },
+   "checkedBy": "저자 제공 이미지 20장"
+  }
+ },
+ {
+  "id": "ahn2026slime",
+  "type": "webpage",
+  "title": "AI로 풀어보는 게임 시리즈 ⑤ 슬라임 레이스",
+  "author": [
+   {
+    "literal": "안상선"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "URL": "https://adminmrobo.github.io/ai_game_lab/slime/",
+  "accessed": {
+   "date-parts": [
+    [
+     2027,
+     1,
+     2
+    ]
+   ]
+  },
+  "lab": {
+   "work": "lab:work/ahn2026slime",
+   "role": "primary",
+   "supports": [
+    "lab:concept/expected-return-per-ticket"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "url": true
+   },
+   "checkedBy": "저장소 원문"
+  }
+ }
+]

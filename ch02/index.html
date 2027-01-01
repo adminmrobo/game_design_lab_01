@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<title>게임의 경제학 2장 · 배당은 얼마로 하나 — 슬라임 경주장을 경영하라</title>
+<meta name="description" content="슬라임 경주장의 개발회사가 되어 배당표를 만들고, 몇 퍼센트를 떼야 손님과 회사가 모두 오래가는지 가상 손님으로 실험합니다.">
+<meta property="og:title" content="게임의 경제학 2장 · 배당은 얼마로 하나">
+<meta property="og:description" content="첫날 매출 1등과 30일 매출 1등은 다릅니다. 연출 하나를 바꿨더니 배당표에 구멍이 났습니다.">
+<meta property="og:image" content="https://adminmrobo.github.io/game_design_lab_01/assets/slime/bg_track.webp">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* 밤의 연구실 + 형광 현미경 (ai-lab-explainer 8장). 강조색 하나: 지형 청록 --terrain */
+:root{
+  /* ai-lab-explainer v1.14 8-2 "낮의 연구실" 토큰 */
+  --bg:#ffffff; --panel:#f6f8fa; --panel2:#eef2f6; --rule:#d5dbe2;
+  --text:#16212b; --muted:#5b6874; --ink:#16212b; --canvas:#ffffff;
+  --stain:#9b3fb5; --gfp:#13733a; --eye:#c9302c; --amber:#a35c00; --info:#1e55c8;
+  --stain-soft:#f6ecfa; --gfp-soft:#e7f5ec; --eye-soft:#fcebea; --amber-soft:#fdf3e1; --info-soft:#e6eefb;
+  --c-doc:#7a3fd6; --c-asst:#c42a6e; --c-fly:#c93030; --c-robo:#0b7a86; --c-sia:#5a5a6e; --c-moa:#93651a; --c-x:#6a5cc4;
+  /* 8-3 주제 강조색 하나: 최적화 지형 청록 */
+  --terrain:#0f7f86;
+  --font:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.8 var(--font);word-break:keep-all;-webkit-text-size-adjust:100%;overflow-x:hidden}
+a{color:var(--info)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+h1{font-size:clamp(32px,5vw,56px);line-height:1.22;margin:8px 0 12px;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,34px);line-height:1.35;margin:0 0 10px;text-wrap:balance}
+h3{font-size:19px;margin:22px 0 8px}
+p{margin:0 0 12px}
+.muted{color:var(--muted)}
+.tn{font-variant-numeric:tabular-nums}
+#prog{position:fixed;left:0;top:0;height:3px;width:0;background:var(--gfp);z-index:60}
+
+nav.top{position:sticky;top:0;z-index:50;height:54px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+nav.top .row{display:flex;align-items:center;gap:12px;max-width:1080px;margin:0 auto;padding:0 18px;height:54px}
+nav.top .logo{font-weight:700;white-space:nowrap;text-decoration:none;color:var(--text)}
+nav.top .logo i{font-style:normal;color:var(--terrain)}
+nav.top .links{display:flex;gap:2px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none}
+nav.top .links::-webkit-scrollbar{display:none}
+nav.top .links a{white-space:nowrap;text-decoration:none;color:var(--muted);font-size:14px;padding:4px 8px;border-radius:6px}
+nav.top .links a:hover{color:var(--text);background:var(--panel2)}
+
+/* 글 표지 (18-14). 그림이 없으면 CSS 대체 표지 */
+.cover{position:relative;margin:18px auto 0;max-width:1080px;padding:0 18px}
+.cover .frame{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid var(--rule);background:
+  radial-gradient(ellipse at 70% 20%,rgba(15,127,134,.10),transparent 55%),
+  radial-gradient(ellipse at 20% 80%,rgba(155,63,181,.06),transparent 50%),linear-gradient(160deg,#eef2f8,#ffffff)}
+.cover img.art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.cover-chip{position:absolute;left:16px;bottom:14px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.88);border:1px solid var(--rule);color:var(--text);font-size:13px}
+.cover canvas{position:absolute;inset:0;width:100%;height:100%}
+.cover .cast4{position:absolute;left:0;right:0;bottom:4%;display:flex;justify-content:center;gap:2%;align-items:flex-end}
+.cover .cast4 img{width:15%;max-width:150px;image-rendering:auto;filter:drop-shadow(0 6px 10px rgba(22,33,43,.18))}
+.cover .cast4 img.s{width:11%}
+.cover .cap{position:absolute;left:3%;top:5%;font-size:clamp(13px,1.6vw,16px);color:var(--muted);background:rgba(255,255,255,.8);padding:3px 10px;border-radius:999px}
+.cover .badge{position:absolute;right:3%;top:5%;font-size:12px;color:var(--amber);border:1px dashed rgba(163,92,0,.6);padding:2px 8px;border-radius:6px;background:rgba(255,255,255,.8)}
+
+header.hero{position:relative;padding:34px 0 24px;overflow:hidden}
+header.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,rgba(91,95,117,.12) 1.2px,transparent 1.6px);background-size:18px 16px;
+  -webkit-mask-image:radial-gradient(circle at 92% 0%,#000 0,transparent 45%);mask-image:radial-gradient(circle at 92% 0%,#000 0,transparent 45%)}
+.eyebrow{font-size:13px;letter-spacing:.06em;color:var(--muted);font-weight:500}
+.question{font-size:clamp(18px,2.2vw,22px);color:var(--terrain);font-weight:700;margin:6px 0 12px}
+.byline{color:var(--muted);font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+.kpi{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:10px 12px}
+.kpi b{display:block;font-size:24px;font-variant-numeric:tabular-nums;line-height:1.3}
+.kpi span{font-size:13px;color:var(--muted)}
+.kpi.g b{color:var(--gfp)} .kpi.m b{color:var(--stain)} .kpi.r b{color:var(--eye)} .kpi.a b{color:var(--amber)}
+@media(max-width:860px){.kpis{grid-template-columns:repeat(2,1fr)}}
+
+.three{background:var(--panel);border:1px solid var(--rule);border-left:4px solid var(--gfp);border-radius:10px;padding:14px 18px;margin:16px 0}
+.three ol{margin:6px 0 0;padding-left:22px}
+.three li{margin:3px 0}
+
+section.sec{padding:60px 0 34px;border-top:1px solid var(--rule)}
+.hex{display:inline-grid;place-items:center;width:40px;height:44px;background:var(--stain);color:#fff;font-weight:700;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);margin-right:10px;vertical-align:middle;font-size:18px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}
+.tag{font-size:12.5px;border:1px solid var(--rule);border-radius:999px;padding:1px 9px;color:var(--muted)}
+.tag.fly{background:var(--eye-soft);border-color:#efc3c0;color:var(--eye)}
+.tag.nn{background:var(--stain-soft);border-color:#e2c8ee;color:var(--stain)}
+.lead{max-width:70ch}
+
+/* 말풍선 */
+.say{display:flex;gap:12px;align-items:flex-start;margin:10px 0;max-width:780px}
+.say img.who{width:64px;height:64px;flex:none;border-radius:10px;background:var(--panel2);border:2px solid var(--cc,var(--rule))}
+.say>div{background:var(--panel);border:1px solid var(--cc,var(--rule));border-radius:4px 12px 12px 12px;padding:8px 13px;min-width:0}
+.say .name{display:block;font-size:13px;color:var(--cc);font-weight:700}
+.say p{margin:0}
+.say[data-who="doc"]{--cc:var(--c-doc)} .say[data-who="asst"]{--cc:var(--c-asst)} .say[data-who="fly"]{--cc:var(--c-fly)}
+.say[data-who="robo"]{--cc:var(--c-robo)} .say[data-who="sia"]{--cc:var(--c-sia)} .say[data-who="moa"]{--cc:var(--c-moa)} .say[data-who^="x"]{--cc:var(--c-x)}
+.say.right{flex-direction:row-reverse;margin-left:auto}
+.say.right>div{border-radius:12px 4px 12px 12px}
+@media(max-width:520px){.say img.who{width:52px;height:52px}}
+
+.cast{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.castc{background:var(--panel);border:1px solid var(--rule);border-top:3px solid var(--cc);border-radius:10px;padding:12px;display:flex;gap:10px;align-items:flex-start}
+.castc img{width:56px;height:56px;flex:none}
+.castc b{color:var(--cc)}
+.castc p{margin:2px 0 0;font-size:14px;color:var(--muted);line-height:1.6}
+@media(max-width:860px){.cast{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.cast{grid-template-columns:1fr}}
+.secret .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.steps.four{grid-template-columns:repeat(4,1fr)}
+.step{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:12px 14px}
+.step b{display:block;color:var(--gfp);font-size:13.5px;margin-bottom:2px}
+@media(max-width:860px){.steps,.steps.four{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.steps,.steps.four{grid-template-columns:1fr}}
+
+.explain{background:var(--amber-soft);border:1px solid #efd9ad;border-left:4px solid var(--amber);border-radius:10px;padding:14px 18px;margin:14px 0}
+.explain h4{margin:0 0 6px;color:var(--amber);font-size:15px}
+.explain ol,.explain ul{margin:4px 0;padding-left:22px}
+.explain li{margin:4px 0}
+.lim{border-left:3px solid var(--eye);padding:6px 12px;margin:10px 0;color:var(--muted);font-size:15px}
+.bridge{border-radius:10px;padding:12px 16px;margin:14px 0;font-size:15px}
+.bridge.gen{background:var(--info-soft);border:1px solid #c3d3f1}
+.bridge.gen>b{color:var(--info)}
+.bridge.field{background:var(--eye-soft);border:1px solid #efc3c0}
+.bridge.field>b{color:var(--eye)}
+.bridge .lim{margin:8px 0 0}
+.verify{background:var(--gfp-soft);border:1px solid #b9dcc6;border-radius:10px;padding:12px 16px;margin:14px 0;font-size:15px}
+.verify>b{color:var(--gfp)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.pair>div{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:12px 16px;font-size:15px}
+.pair .tl{font-size:12.5px;font-weight:700;color:var(--eye);margin-bottom:4px}
+.pair .tr{font-size:12.5px;font-weight:700;color:var(--stain);margin-bottom:4px}
+@media(max-width:760px){.pair{grid-template-columns:1fr}}
+
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:14px;margin:14px 0}
+.ptitle{font-size:14px;color:var(--info);font-weight:700;margin-bottom:8px}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:8px 0}
+.group{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.glabel{font-size:13px;color:var(--muted);margin-right:2px}
+.bt{font:inherit;font-size:14px;background:#ffffff;color:var(--text);border:1px solid var(--rule);border-radius:7px;padding:4px 10px;cursor:pointer;line-height:1.5}
+.bt:hover{border-color:var(--gfp)}
+.bt[aria-pressed="true"]{background:var(--gfp);color:#fff;border-color:var(--gfp);font-weight:700}
+.bt.primary{background:var(--gfp);color:#fff;border-color:var(--gfp);font-weight:700}
+input[type=range]{accent-color:var(--gfp);width:170px;max-width:46vw}
+.val{font-variant-numeric:tabular-nums;font-weight:700;min-width:3.4em;display:inline-block}
+.cwrap{position:relative;width:100%}
+.cwrap canvas{display:block;width:100%;height:260px;background:var(--canvas);border:1px solid var(--rule);border-radius:8px}
+.cwrap.tall canvas{height:380px}
+.cwrap.t3 canvas{height:420px;touch-action:pan-y;cursor:grab}
+.cwrap .hint{position:absolute;right:10px;bottom:8px;font-size:12px;color:var(--muted);pointer-events:none;background:rgba(255,255,255,.85);padding:1px 8px;border-radius:6px}
+.twin{display:grid;grid-template-columns:1.35fr 1fr;gap:12px}
+@media(max-width:760px){.twin{grid-template-columns:1fr}}
+.insight{margin-top:10px}
+.insight p{margin:6px 0;padding:8px 12px;border-radius:8px;background:var(--panel2);border-left:3px solid var(--muted);font-size:15px}
+.insight p.g{border-left-color:var(--gfp)} .insight p.r{border-left-color:var(--eye)} .insight p.a{border-left-color:var(--amber)} .insight p.m{border-left-color:var(--stain)}
+.eq{font-variant-numeric:tabular-nums;background:var(--panel2);border-radius:8px;padding:8px 12px;margin:8px 0;font-size:15.5px;overflow-x:auto;white-space:nowrap}
+.eq b{color:var(--gfp)} .eq em{color:var(--stain);font-style:normal} .eq i{color:var(--amber);font-style:normal}
+.minis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.mini{background:var(--panel2);border-radius:8px;padding:8px 10px}
+.mini span{display:block;font-size:12.5px;color:var(--muted)}
+.mini b{font-size:20px;font-variant-numeric:tabular-nums}
+.mini.g b{color:var(--gfp)} .mini.r b{color:var(--eye)} .mini.a b{color:var(--amber)} .mini.m b{color:var(--stain)}
+@media(max-width:620px){.minis{grid-template-columns:repeat(2,1fr)}}
+math{font-size:1.05em}
+
+.quiz{background:var(--info-soft);border:1px solid #c3d3f1;border-radius:10px;padding:12px 16px;margin:14px 0}
+.quiz .q{font-weight:700;margin-bottom:8px}
+.quiz .opts{display:flex;flex-wrap:wrap;gap:6px}
+.quiz .fb{margin-top:8px;font-size:15px;min-height:1.6em}
+.quiz .fb.ok{color:var(--gfp)} .quiz .fb.no{color:var(--amber)}
+.quiz button.ok{background:var(--gfp);color:#fff;border-color:var(--gfp)}
+.quiz button.no{background:var(--eye-soft);border-color:var(--eye)}
+
+details.fold{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:10px 14px;margin:14px 0}
+details.fold summary{cursor:pointer;font-weight:700;color:var(--muted)}
+details.fold pre{background:var(--panel2);border-radius:8px;padding:10px 12px;overflow-x:auto;font:13px/1.6 ui-monospace,Menlo,Consolas,monospace;margin:8px 0 0}
+
+.tblwrap{overflow-x:auto}
+.cmp{width:100%;border-collapse:collapse;font-size:14.5px}
+.cmp th,.cmp td{border:1px solid var(--rule);padding:8px 10px;text-align:left;vertical-align:top}
+.cmp th{background:var(--panel2);color:var(--muted)}
+.cmp td.n{text-align:right;font-variant-numeric:tabular-nums}
+.gloss{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.gloss div{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:9px 13px;font-size:15px}
+.gloss b{color:var(--gfp)}
+@media(max-width:760px){.gloss{grid-template-columns:1fr}}
+
+.duel{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:stretch;margin:14px 0}
+.duel .side{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:12px}
+.duel .side.l{border-top:3px solid var(--c-fly)} .duel .side.r{border-top:3px solid var(--c-robo)}
+.duel .head{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+.duel .head img{width:72px;height:72px}
+.duel .side.r .head img{transform:scaleX(-1)}
+.duel .vs{display:grid;place-items:center;font-weight:700;color:var(--amber);font-size:22px}
+@media(max-width:760px){.duel{grid-template-columns:1fr}.duel .vs{padding:2px}}
+.resbars{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+.resbar{background:var(--panel2);border-radius:8px;padding:10px 12px}
+.resbar .bar{height:14px;border-radius:7px;background:#dfe2ea;overflow:hidden;margin:6px 0}
+.resbar .bar i{display:block;height:100%;width:0;transition:width .6s}
+.resbar b{font-size:22px;font-variant-numeric:tabular-nums}
+.verdict{background:var(--panel2);border:1px solid var(--c-doc);border-radius:10px;padding:12px 16px;margin:10px 0}
+.score{display:flex;gap:12px;flex-wrap:wrap;font-weight:700;margin:8px 0}
+.score span{background:var(--panel2);border-radius:8px;padding:4px 12px}
+
+.stamp{display:inline-block;font-size:12px;color:var(--amber);border:1px dashed rgba(163,92,0,.6);border-radius:6px;padding:1px 8px;margin:2px 0}
+.jt{border-bottom:1px dashed var(--amber);cursor:help}
+#tip{position:fixed;z-index:80;max-width:300px;background:#fff;color:var(--text);border:1px solid var(--amber);border-radius:10px;padding:9px 12px;font-size:14px;line-height:1.6;box-shadow:0 2px 8px rgba(22,33,43,.12);display:none}
+#tip b{color:var(--amber);display:block}
+#tip small{color:var(--muted)}
+#study{position:fixed;right:14px;bottom:14px;z-index:70;background:rgba(255,255,255,.96);box-shadow:0 1px 2px rgba(22,33,43,.06);border:1px solid var(--rule);border-radius:999px;padding:6px 8px 6px 14px;font-size:13px;display:flex;gap:8px;align-items:center;color:var(--muted)}
+#study button{font:inherit;font-size:12.5px;background:var(--panel);color:var(--text);border:1px solid var(--rule);border-radius:999px;padding:2px 10px;cursor:pointer}
+@media(max-width:520px){#study{left:8px;right:8px;justify-content:space-between;border-radius:12px}}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.chain span{background:var(--panel2);border:1px solid var(--rule);border-radius:999px;padding:2px 10px;font-size:14px}
+.chain i{font-style:normal;color:var(--muted)}
+.next{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.next a{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:10px 14px;text-decoration:none;color:var(--text)}
+.next a b{color:var(--terrain)}
+footer{border-top:1px solid var(--rule);padding:28px 0 70px;color:var(--muted);font-size:14px}
+footer ul{padding-left:20px}
+footer table{border-collapse:collapse;font-size:13.5px;width:100%}
+footer td,footer th{border:1px solid var(--rule);padding:6px 8px;text-align:left;vertical-align:top}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.resbar .bar i{transition:none}}
+
+.say img.who{background:#fff}
+.cwrap canvas:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.vbtns{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 0}
+.vbtns .bt{font-size:12.5px;padding:2px 9px}
+.start{background:var(--info-soft);border:1px solid #c3d3f1;border-radius:10px;padding:10px 14px;margin:12px 0;font-size:15px}
+.start b{color:var(--info)}
+.gut{font-weight:700;color:var(--terrain)}
+.prac{background:var(--stain-soft);border:1px solid #e2c8ee;border-radius:10px;padding:12px 16px;margin:14px 0;font-size:15px}
+.prac>b{color:var(--c-doc)}
+/* v1.14 kgx.js에 남은 옛 밝은 글자색(#d7d4e6) 보정 — 흰 바탕에서 정의·열린 질문이 안 보임 */
+.kgx .it .df,.kgx .todo li{color:var(--muted)!important}
+
+.hellgate{display:inline-flex;align-items:center;gap:6px;margin-left:10px;padding:2px 10px 2px 3px;border:2px solid #b3261e;border-radius:8px;background:#fff1ef;color:#b3261e;font-size:15px;font-weight:700;vertical-align:middle;letter-spacing:.02em}
+.hellgate img{width:34px;height:34px;border-radius:5px;display:block}
+/* 5.1 미니 게임 (첫걸음 ②) */
+.gtitle{margin:26px 0 6px;font-size:18px;color:var(--c-asst)}
+.panel.game{border:2px solid var(--amber)}
+.gstar{margin-left:auto;font-weight:700;color:var(--amber);font-variant-numeric:tabular-nums}
+.gmis .say{max-width:none;margin:4px 0 10px}
+.glog{margin-top:10px;padding:8px 12px;background:var(--panel2);border-radius:8px;font-size:14px;line-height:1.7;font-variant-numeric:tabular-nums;overflow-x:auto}
+.glbl{display:inline-block;min-width:4.5em;color:var(--muted);font-size:12.5px}
+.bt:disabled{opacity:.45;cursor:not-allowed}
+@media (max-width:640px){.panel.game .minis{grid-template-columns:repeat(2,1fr)}}
+
+.sub{font-size:13px;color:var(--muted);font-weight:500;margin-left:6px}
+.sec{padding-top:88px}
+@media(max-width:760px){.sec{padding-top:64px}}
+p,li{line-height:1.8}
+.playwrap{display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:16px;align-items:start}
+@media(max-width:860px){.playwrap{grid-template-columns:1fr}}
+.pad{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.pad .bt{min-width:44px;font-size:18px;font-weight:700}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.rules>div{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:12px 14px}
+.rules b{display:block;color:var(--terrain);font-size:15px}
+@media(max-width:760px){.rules{grid-template-columns:1fr}}
+.why2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+@media(max-width:860px){.why2{grid-template-columns:1fr}}
+.why2>div{border-radius:12px;padding:20px;border:1px solid var(--rule)}
+.why2 .whyb{background:#f4fbfb;border-color:#b8dfe0}
+.why2 .whyb h4{margin:0 0 8px;color:var(--terrain)}
+.why2 .mathb{background:#fdf2f7;border-color:#f0c3d8}
+.why2 .mathb h4{margin:0 0 8px;color:var(--c-asst)}
+.why2 ol{padding-left:20px;margin:6px 0}
+.why2 .easy{background:#fff;border-radius:8px;padding:8px 12px;margin-top:10px;font-size:14.5px}
+.mathb .q{display:flex;gap:10px;align-items:flex-start;margin:6px 0 10px}
+.mathb .q img{width:48px;height:48px;flex:none;border-radius:8px;background:#fff;border:2px solid var(--c-asst)}
+.mathb table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0;background:#fff}
+.mathb td,.mathb th{border:1px solid #f0c3d8;padding:6px 8px;text-align:left;vertical-align:top}
+.mathb .eqx{background:#fff;border-radius:8px;padding:8px 12px;font-weight:700;text-align:center;margin:8px 0}
+.mathb .try{background:#fff;border-left:3px solid var(--c-asst);padding:8px 12px;margin:8px 0;font-size:14.5px}
+.review{border:1px dashed var(--info);background:var(--info-soft);border-radius:10px;padding:10px 14px;margin:12px 0;font-size:14.5px}
+.review b{color:var(--info)}
+.calm{color:var(--muted);font-size:14px;margin:6px 0}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.cards3>div{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:12px}
+.cards3 svg{width:100%;height:auto;display:block;margin-bottom:6px}
+.cards3 b{display:block}
+@media(max-width:760px){.cards3{grid-template-columns:1fr}}
+.aicheck{border:2px solid var(--c-robo);border-radius:12px;padding:14px;margin:16px 0;background:#f2fafa}
+.aicheck h4{margin:0 0 6px;color:var(--c-robo)}
+.heat{display:grid;grid-template-columns:44px repeat(4,1fr);gap:4px;max-width:420px;font-variant-numeric:tabular-nums}
+.heat div{border-radius:6px;padding:8px 4px;text-align:center;font-size:14px}
+.heat .h{background:none;color:var(--muted);font-size:12.5px;font-weight:700}
+.race{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+@media(max-width:760px){.race{grid-template-columns:1fr}}
+.race .lane{background:#fff;border:1px solid var(--rule);border-top:3px solid var(--cc);border-radius:10px;padding:10px}
+.race .head{display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.race .head img{width:52px;height:52px}
+.race .head b{color:var(--cc)}
+.race .st{font-size:13.5px;margin-top:6px}
+.steps5{counter-reset:s;list-style:none;padding:0;margin:12px 0}
+.steps5 li{counter-increment:s;position:relative;padding:8px 12px 8px 46px;margin:6px 0;background:#fff;border:1px solid var(--rule);border-radius:10px}
+.steps5 li::before{content:counter(s);position:absolute;left:10px;top:8px;width:26px;height:26px;border-radius:50%;background:var(--terrain);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.paper{border-left:4px solid var(--stain);background:var(--stain-soft);border-radius:10px;padding:12px 16px;margin:14px 0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs .bt[aria-pressed="true"]{background:var(--terrain);color:#fff;border-color:var(--terrain)}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:4px}
+/* 게임의 경제학 전용 */
+:root{--c-art:#3a5f8f;--c-x1:#b8457c;--c-x2:#0f7f86;--c-x3:#8a6200;--terrain:#0f7f86}
+.say[data-who="art"]{--cc:var(--c-art)}.say[data-who="x1"]{--cc:var(--c-x1)}.say[data-who="x2"]{--cc:var(--c-x2)}.say[data-who="x3"]{--cc:var(--c-x3)}
+.say img.who,.castc img{object-fit:cover;border-radius:10px}
+.grp{font-size:15px;color:var(--muted);font-weight:700;margin:18px 0 8px}
+.track{position:relative;aspect-ratio:16/9;background:#d9b27a url(../assets/slime/bg_track.webp) center/100% 100% no-repeat;border:2px solid #16212b;border-radius:12px;overflow:hidden}
+.trk{position:absolute;left:0;right:0;height:10.2%}
+.trk .sl{position:absolute;left:2%;top:-8%;height:112%;aspect-ratio:1;transition:left .12s linear}
+.trk .sl img{width:100%;height:100%;display:block}
+.trk .sl.hop{animation:hop .3s infinite}@keyframes hop{50%{transform:translateY(-14%)}}
+.trk.win .sl{filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 4px #ffe36b)}
+@media(prefers-reduced-motion:reduce){.trk .sl.hop{animation:none}.trk .sl{transition:none}}
+.est{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
+.est td,.est th{border:1px solid var(--rule);padding:6px 8px;text-align:center;font-variant-numeric:tabular-nums}
+.est th{background:var(--panel2);color:var(--muted)}
+.est td.nm{text-align:left;white-space:nowrap}.est .hole{background:var(--eye-soft);color:var(--eye);font-weight:700}.est .ok{background:var(--gfp-soft);color:var(--gfp);font-weight:700}
+img.si{width:24px;height:24px;vertical-align:-7px;margin-right:4px}
+.bars{display:grid;gap:8px;margin:12px 0}.bars .r{display:grid;grid-template-columns:150px 1fr 74px;gap:10px;align-items:center;font-size:14px}
+.bars .b{height:16px;background:var(--panel2);border-radius:4px;overflow:hidden}.bars .b i{display:block;height:100%}.bars .r b{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:560px){.bars .r{grid-template-columns:104px 1fr 60px}}
+.cv{width:100%;height:270px;display:block;border:1px solid var(--rule);border-radius:8px;background:#fff}
+.tmpc{position:relative;aspect-ratio:16/9;background:#d9b27a url(../assets/slime/bg_track.webp) center/100% 100%}
+.tmpc .p{position:absolute;bottom:3%;width:11%}.tmpc .s{position:absolute;width:8%}
+.tmpc .badge2{position:absolute;right:12px;top:12px;background:rgba(255,255,255,.92);color:var(--amber);font-size:12px;border-radius:6px;padding:2px 8px}
+.chap{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}@media(max-width:760px){.chap{grid-template-columns:1fr}}
+.chap>*{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:16px;color:var(--text);text-decoration:none;display:block}
+.chap a{border:2px solid var(--terrain)}.chap small{color:var(--muted);display:block}.chap b{font-size:18px}.chap .st{color:var(--terrain);font-weight:700}
+
+</style>
+<meta name="citation_title" content="게임의 경제학 2장 · 배당은 얼마로 하나">
+<meta name="dc.date" content="2027-01-02">
+<meta name="dc.language" content="ko">
+<meta name="citation_author" content="안상선">
+</head>
+<body>
+<nav class="top" aria-label="섹션 바로가기"><div class="row">
+  <a class="logo" href="../index.html">게임의 <i>경제학</i> · 2장</a>
+  <div class="links"><a href="../index.html">← 목차</a><a href="#c1">1 구멍 난 배당표</a><a href="#c2">2 배당 정하기</a><a href="#c3">3 얼마를 떼나</a><a href="#c4">4 같은 몫, 다른 느낌</a><a href="#c5">5 역전 장치</a><a href="#duel">대결</a><a href="#sum">정리</a><a href="#kg">색인</a></div>
+</div></nav>
+
+<div class="cover" id="cover"><div class="frame"><div class="tmpc" id="tmpc"><span class="badge2">임시 표지 · 새 그림 준비 중</span></div><span class="cover-chip">게임의 경제학 · 2장</span></div></div>
+
+<header class="hero" id="top"><div class="wrap">
+  <div class="eyebrow"><a href="../index.html">게임의 경제학 — 슬라임 경주장을 경영하라</a> · 2장</div>
+  <h1>배당은 얼마로 하나</h1>
+  <p class="question">손님이 맞혔을 때 얼마를 돌려줘야 할까요? 많이 주면 회사가 망하고, 적게 주면 손님이 떠납니다.</p>
+  <p class="lead">「<a href="https://adminmrobo.github.io/ai_game_lab/slime/">AI로 풀어보는 게임 ⑤ 슬라임 레이스</a>」에서는 경주를 응원하는 손님이었습니다. 이번에는 자리를 바꿔 경주장을 만든 <b>개발회사</b>가 됩니다. 앞 편을 보지 않아도 됩니다.</p>
+  <p class="byline">글 · 안상선 ((주)M-Robo 대표) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a> · 2027-01-02 · 시험판 v0.1</p>
+  <div class="three"><b>처음 오신 분께 — 이 페이지를 3줄로</b><ol>
+    <li><b>무엇을</b>: 이길 확률을 보고 배당을 정하고, 회사가 몇 퍼센트를 가져갈지 가상 손님으로 실험합니다.</li>
+    <li><b>왜 중요한가</b>: 첫날 가장 많이 버는 답과 30일 동안 가장 많이 버는 답이 다릅니다. 매출만 보면 떠난 손님이 보이지 않습니다.</li>
+    <li><b>업무에서는</b>: 수수료, 포인트 적립률, 할인율을 정할 때 똑같은 고민을 합니다.</li></ol>
+    <p class="calm" style="margin:8px 0 0">코드나 수식을 몰라도 됩니다. 쿠키는 연습용이고 돈은 오가지 않습니다.</p>
+    <details class="fold"><summary>낱말 풀이</summary><p><b>배당</b> 맞혔을 때 쿠키 1개당 돌려받는 쿠키 수 · <b>돌려주는 몫</b> 쿠키 1개를 받을 때마다 평균으로 돌려주는 양 · <b>떼는 비율</b> 100%에서 돌려주는 몫을 뺀 것 · <b>AI</b> 인공지능</p></details>
+  </div>
+  <div class="kpis" aria-label="숫자 요약">
+    <div class="kpi r"><b>−40개</b><span>예전 배당표에서 계산파 손님 한 명이 30일 동안 회사에 남긴 쿠키</span></div>
+    <div class="kpi a"><b>80% 떼기</b><span>첫날 매출이 가장 큰 비율</span></div>
+    <div class="kpi m"><b>50% 떼기</b><span>30일 매출이 가장 큰 비율</span></div>
+    <div class="kpi g"><b>5.1%</b><span>절반을 뗄 때 30일째 남아 있는 손님</span></div>
+  </div>
+  <p class="muted" style="font-size:13px">모두 이 페이지의 모형으로 손님 3만 명을 시뮬레이션한 값입니다. 실제 게임의 통계가 아닙니다.</p>
+</div></header>
+
+<main>
+<section class="sec" id="cast"><div class="wrap">
+  <h2>손님 세 분과 개발회사</h2>
+  <div class="grp">손님 (유저)</div><div class="cast" id="cast-u"></div>
+  <div class="grp">개발회사</div><div class="cast" id="cast-d"></div>
+  <div data-dlg="hero"></div>
+  <div class="grp">이 시리즈의 위치</div>
+  <div class="chain"><span>1장 손님은 왜 오나</span><i>→</i><span><b>2장 배당은 얼마로 하나</b></span><i>→</i><span>3장 멈출까, 더 갈까</span></div>
+</div></section>
+
+<section class="sec" id="c1"><div class="wrap">
+  <h2><span class="hex">1</span>예전 배당표에는 구멍이 있었다</h2>
+  <div class="tags"><span class="tag">방법: 확률 × 배당</span><span class="tag">일상: 할인 쿠폰 겹쳐 쓰기</span></div>
+  <div data-dlg="c1"></div>
+  <p>예전 경주장의 배당은 감으로 정했습니다. 경주를 40만 번 돌려 슬라임마다 1등 할 확률을 세어 보니, 한 마리가 이상했습니다.</p>
+  <div class="tblwrap"><table class="est"><tr><th>슬라임</th><th>1등 할 확률</th><th>예전 배당</th><th>돌려주는 몫</th></tr>
+    <tr><td class="nm"><img class="si" src="../assets/slime/slime_1.webp" alt="">말랑이</td><td>32.2%</td><td>2.6배</td><td>0.84</td></tr>
+    <tr><td class="nm"><img class="si" src="../assets/slime/slime_2.webp" alt="">퐁당이</td><td>24.0%</td><td>3.6배</td><td>0.86</td></tr>
+    <tr><td class="nm"><img class="si" src="../assets/slime/slime_3.webp" alt="">몽글이</td><td>18.9%</td><td>5.6배</td><td class="hole">1.06 ← 구멍</td></tr>
+    <tr><td class="nm"><img class="si" src="../assets/slime/slime_4.webp" alt="">쫀득이</td><td>14.7%</td><td>6.2배</td><td>0.91</td></tr>
+    <tr><td class="nm"><img class="si" src="../assets/slime/slime_5.webp" alt="">출렁이</td><td>10.2%</td><td>8.4배</td><td>0.85</td></tr></table></div>
+  <div class="why2">
+    <div class="whyb"><h4>왜 "돌려주는 몫"을 먼저 보나</h4><ol>
+      <li><b>문제 상황</b>: 배당 8.4배가 가장 커 보여서, 회사에 가장 위험한 슬라임도 출렁이 같습니다.</li>
+      <li><b>배당만 볼 때 막히는 곳</b>: 출렁이는 열 번에 한 번만 이깁니다. 배당만으로는 실제로 얼마가 나가는지 알 수 없습니다.</li>
+      <li><b>이렇게 푼다</b>: 이길 확률과 배당을 곱합니다. 1보다 크면 회사가 손해, 작으면 회사가 남습니다.</li></ol>
+      <div class="easy"><b>쉽게 말하면</b> 쿠키 1개를 받을 때마다 평균 몇 개가 나가는지 세는 것입니다.</div></div>
+    <div class="mathb"><h4>수학 수식을 어려워하는 하루가 대신 물어봅니다</h4>
+      <div class="q"><img data-mood="asst_e04" alt=""><p><b>하루</b> 몽글이 배당은 5.6배인데, 8.4배인 출렁이보다 왜 더 위험해요?</p></div>
+      <div class="try"><b>숫자로 한 번 해 보기</b><br>몽글이에 쿠키 1개씩 100번 걸면 약 19번 맞힙니다.<br>돌려주는 쿠키는 19 × 5.6 = 106.4개, 받은 쿠키는 100개입니다.<br>회사가 6.4개 손해입니다.</div>
+      <div class="try">출렁이는 100번 중 약 10번입니다. 10 × 8.4 = 84개를 돌려주니 회사가 16개 남깁니다.</div>
+      <div class="q"><img data-mood="asst_e16" alt=""><p><b>하루</b> 배당이 큰 것보다, 확률에 비해 배당이 큰 것이 문제였군요!</p></div>
+      <details class="fold"><summary>수식으로 쓰면 (몰라도 됩니다)</summary><div class="eqx">돌려주는 몫 = 1등 할 확률 × 배당</div><p style="font-size:14px;margin:0">학교 수학의 <b>기댓값</b>입니다.</p></details></div>
+  </div>
+  <div class="pair"><div><div class="tl">일상으로 치면</div>쿠폰과 적립금을 겹쳐 썼더니 물건값보다 많이 돌려받는 경우입니다. 대부분은 모르고 지나가지만, 찾아낸 사람은 그것만 삽니다.</div>
+    <div><div class="tr">경제학에서는</div>가격이 잘못 매겨진 틈을 골라 이득을 보는 일을 <b>차익거래</b>라고 합니다. 확실한 이익이 아니라 평균 이익이면 넓은 뜻으로 씁니다.</div></div>
+  <div data-dlg="c1b"></div>
+  <div class="panel"><div class="ptitle">손님 한 명이 같은 슬라임에 1,000번 걸면 — 예전 배당표</div>
+    <div class="ctrl"><div class="group"><span class="glabel">슬라임</span><span class="tabs" id="a-pick"></span></div><button class="bt primary" type="button" id="a-go">1,000번 경주</button></div>
+    <canvas class="cv" id="a-cv" aria-label="회사에 쌓인 쿠키 곡선"></canvas><div class="insight" id="a-i" aria-live="polite"></div></div>
+  <div class="explain"><h4>해석</h4><ul><li>계산파 손님은 30일 동안 몽글이에만 걸어 회사에서 한 명당 약 40개를 가져갔습니다.</li><li>다른 손님에게서 남긴 쿠키로 이 손실을 메운 셈입니다.</li></ul></div>
+  <div class="lim"><b>주의할 점</b> 1,000번으로는 운에 따라 반대 결과도 나옵니다. 몇 번 더 눌러 보세요.</div>
+  <div class="quiz" data-quiz="c1"></div>
+</div></section>
+
+<section class="sec" id="c2"><div class="wrap">
+  <h2><span class="hex">2</span>돌려줄 몫을 먼저 정하면 배당은 저절로 나온다</h2>
+  <div class="tags"><span class="tag">방법: 몫 ÷ 확률</span><span class="tag">설정: 떼는 비율</span></div>
+  <div data-dlg="c2"></div>
+  <p>1단계의 구멍은 슬라임마다 몫이 달라서 생겼습니다. 그러면 순서를 뒤집습니다. 모든 슬라임의 몫을 똑같이 정하고, 거기에 맞는 배당을 거꾸로 구합니다.</p>
+  <div class="why2">
+    <div class="whyb"><h4>왜 몫을 똑같이 맞추나</h4><ol>
+      <li><b>문제 상황</b>: 한 마리만 몫이 커도 계산파가 몰립니다.</li>
+      <li><b>한 마리씩 고칠 때 막히는 곳</b>: 몽글이를 낮추면 다음으로 몫이 큰 쫀득이로 옮겨 갑니다.</li>
+      <li><b>이렇게 푼다</b>: 다섯 마리의 몫을 똑같이 맞추면 옮겨 갈 이유가 없어집니다.</li></ol>
+      <div class="easy"><b>쉽게 말하면</b> 어느 줄에 서도 기다리는 시간이 같게 만드는 것입니다.</div></div>
+    <div class="mathb"><h4>수학 수식을 어려워하는 하루가 대신 물어봅니다</h4>
+      <div class="q"><img data-mood="asst_e09" alt=""><p><b>하루</b> 0.8을 돌려주고 싶으면 출렁이 배당은 얼마예요?</p></div>
+      <div class="try"><b>숫자로 한 번 해 보기</b><br>100번 걸면 쿠키 100개를 받고, 80개를 돌려주려 합니다.<br>출렁이는 약 10번 맞히니 한 번에 80 ÷ 10 = 8개입니다.<br>정확한 확률 10.2%로 나누면 7.9배입니다.</div>
+      <div class="q"><img data-mood="asst_e01" alt=""><p><b>하루</b> 잘 안 이기는 슬라임일수록 나누는 수가 작아서 배당이 커지네요!</p></div>
+      <details class="fold"><summary>수식으로 쓰면 (몰라도 됩니다)</summary><div class="eqx">배당 = 돌려줄 몫 ÷ 1등 할 확률</div><p style="font-size:14px;margin:0">1단계 식을 배당에 대해 푼 <b>일차방정식</b>입니다.</p></details></div>
+  </div>
+  <div class="panel"><div class="ptitle">배당표 만들기 — 떼는 비율을 정하고 경주를 열어 보세요</div>
+    <div class="ctrl"><div class="group"><span class="glabel">회사가 떼는 비율</span><input type="range" id="b-r" min="0" max="60" step="5" value="20" aria-label="떼는 비율"><span class="val" id="b-v"></span></div><button class="bt primary" type="button" id="b-run">경주 한 번</button><button class="bt" type="button" id="b-1000">손님 1,000명 받기</button></div>
+    <table class="est" id="b-t"></table>
+    <div class="track" style="margin-top:10px"><div id="b-tr"></div></div><div class="insight" id="b-i" aria-live="polite"></div></div>
+  <div class="explain"><h4>해석</h4><ul><li>떼는 비율이 20%면 쿠키 100개를 받을 때 평균 20개가 회사에 남습니다.</li><li>경주 한 번에서는 회사가 크게 잃기도 합니다. 손님이 많이 모일수록 20%에 가까워집니다.</li></ul></div>
+  <div class="lim"><b>주의할 점</b> 배당은 소수 첫째 자리로 반올림해서 몫이 조금씩 어긋납니다. 또 이 경주장은 슬라임의 그날 상태를 손님에게 알리지 않습니다. 상태를 공개하면 배당도 상태에 맞춰 바꿔야 합니다. 누가 무엇을 아느냐의 문제는 17장에서 다룹니다.</div>
+  <div class="quiz" data-quiz="c2"></div>
+</div></section>
+
+<section class="sec" id="c3"><div class="wrap">
+  <h2><span class="hex">3</span>얼마를 뗄까 — 첫날의 답과 30일의 답은 다르다</h2>
+  <div class="tags"><span class="tag">방법: 가상 손님 실험</span><span class="tag">일상: 단골집 가격 올리기</span></div>
+  <div data-dlg="c3"></div>
+  <p>20%가 좋은지 50%가 좋은지는 배당표만 봐서는 모릅니다. 손님이 다시 오는지를 함께 봐야 합니다. 그래서 시아가 <b>가상 손님</b>을 만들었습니다.</p>
+  <div class="rules">
+    <div><b>① 하루</b>쿠키 20개로 시작해 한 번에 1개씩, 많아야 40번 응원합니다. 쿠키가 떨어지면 집에 갑니다.</div>
+    <div><b>② 세 부류</b>꾸준파는 8번 내리 지면 그만둡니다. 한방파는 배당이 가장 큰 곳에만 겁니다. 계산파는 몫이 자기 기준보다 작으면 하지 않습니다.</div>
+    <div><b>③ 다음 날</b>많이 즐긴 손님일수록 다시 옵니다. 40번 다 즐기면 96%, 20번이면 86%입니다.</div>
+  </div>
+  <div class="why2">
+    <div class="whyb"><h4>왜 가상 손님으로 실험하나</h4><ol>
+      <li><b>문제 상황</b>: 떼는 비율을 올리면 한 번에 더 벌지만 손님이 빨리 지칩니다.</li>
+      <li><b>손으로 계산할 때 막히는 곳</b>: 운, 부류, 다시 올 확률이 30일 동안 얽힙니다.</li>
+      <li><b>이렇게 푼다</b>: 규칙대로 움직이는 손님 수천 명을 컴퓨터 안에서 30일 지내게 하고 결과를 셉니다.</li></ol>
+      <div class="easy"><b>쉽게 말하면</b> 진짜 가게를 열기 전에 모형 가게에서 먼저 장사해 보는 것입니다.</div></div>
+    <div class="mathb"><h4>수학 수식을 어려워하는 하루가 대신 물어봅니다</h4>
+      <div class="q"><img data-mood="asst_e09" alt=""><p><b>하루</b> 다시 오는 비율 96%와 86%는 별로 차이 안 나는 것 같은데요?</p></div>
+      <div class="try"><b>숫자로 한 번 해 보기</b><br>손님 100명이 있습니다. 10일 뒤에 남는 손님은<br>96%씩 남으면 약 66명, 86%씩 남으면 약 22명입니다.<br>하루 10%p 차이가 열흘 뒤에는 세 배가 됩니다.</div>
+      <div class="q"><img data-mood="asst_e24" alt=""><p><b>하루</b> 매일 곱해지니까 그렇게 벌어지는군요.</p></div>
+      <details class="fold"><summary>수식으로 쓰면 (몰라도 됩니다)</summary><div class="eqx">10일 뒤 남는 비율 = 0.96<sup>10</sup> ≈ 0.66</div><p style="font-size:14px;margin:0">같은 수를 거듭 곱하는 <b>등비수열</b>입니다.</p></details></div>
+  </div>
+  <div class="panel"><div class="ptitle">시아의 실험실 — 떼는 비율 13가지를 30일씩</div>
+    <div class="ctrl"><div class="group"><span class="glabel">손님의 성격</span><span class="tabs" id="c-s"></span></div><button class="bt primary" type="button" id="c-go">13가지 모두 실험</button></div>
+    <canvas class="cv" id="c-cv" aria-label="떼는 비율별 첫날 매출과 30일 매출"></canvas>
+    <div class="ctrl"><div class="group"><span class="glabel">내가 고른 비율</span><input type="range" id="c-r" min="5" max="80" step="5" value="20" aria-label="내가 고른 비율"><span class="val" id="c-v"></span></div><button class="bt" type="button" id="c-me">내 비율로 30일</button></div>
+    <div id="c-sc"></div><div class="insight" id="c-i" aria-live="polite"></div></div>
+  <div class="tblwrap"><table class="est"><tr><th>떼는 비율</th><th>첫날 매출</th><th>30일 매출</th><th>30일째 남은 손님</th><th>방문 한 번에 즐긴 경주</th></tr>
+    <tr><td>10%</td><td>3.4</td><td>49</td><td class="ok">16.0%</td><td>36번</td></tr>
+    <tr><td>20%</td><td>6.0</td><td>83</td><td>12.8%</td><td>35번</td></tr>
+    <tr><td>35%</td><td>8.4</td><td>107</td><td>8.2%</td><td>33번</td></tr>
+    <tr><td>50%</td><td>10.5</td><td class="ok">118</td><td>5.1%</td><td>30번</td></tr>
+    <tr><td>80%</td><td class="ok">12.3</td><td>98</td><td class="hole">1.2%</td><td>22번</td></tr></table></div>
+  <p class="calm">매출은 처음 온 손님 한 명당 쿠키 수입니다. 손님 3만 명으로 계산했습니다.</p>
+  <div class="explain"><h4>해석</h4><ul><li>첫날만 보면 80%, 30일을 보면 50%가 매출 1등입니다.</li><li>50% 대신 35%만 떼면 30일 매출은 약 10% 줄고, 남는 손님은 1.6배가 됩니다.</li><li>계산파 손님은 절반을 떼는 순간 한 번도 응원하지 않습니다. 매출표에는 이 손님이 보이지 않습니다.</li></ul></div>
+  <div class="aicheck"><h4>AI 판단 코너 — AI가 찾은 50%, 그대로 써도 될까?</h4><div data-dlg="aic"></div>
+    <ol><li><b>무엇을 1등으로 쳤나?</b> 30일 매출만 시켰으니 매출만 봤습니다. 떠난 손님은 점수에 없습니다.</li><li><b>가정이 바뀌면 답도 바뀌나?</b> 위 실험에서 손님의 성격을 바꿔 보세요. 둔감한 손님이면 60%로 올라가고, 예민한 손님이면 30~55%의 매출이 거의 같아집니다.</li><li><b>진짜 손님에게 확인했나?</b> 다시 올 확률은 이 페이지가 정한 값입니다. 실제로는 기록을 모아 고쳐야 합니다.</li></ol></div>
+  <div class="lim"><b>주의할 점</b> 이 모형에는 새 손님, 입소문, 친구를 데려오는 효과가 없습니다. 넣으면 남은 손님의 가치가 더 커질 수 있습니다.</div>
+  <div class="quiz" data-quiz="c3"></div>
+</div></section>
+
+<section class="sec" id="c4"><div class="wrap">
+  <h2><span class="hex">4</span>같은 20%를 떼도 손님마다 느낌이 다르다</h2>
+  <div class="tags"><span class="tag">방법: 결과의 흩어짐</span><span class="tag">장치: 깜짝 보상</span></div>
+  <div data-dlg="c4"></div>
+  <p>말랑이에 거는 손님과 출렁이에 거는 손님은 평균으로 똑같이 20%를 냅니다. 그런데 하루를 보내는 모습은 전혀 다릅니다.</p>
+  <div class="tblwrap"><table class="est"><tr><th>떼는 비율 20%일 때</th><th>X1 꾸준파 (말랑이)</th><th>X2 한방파 (출렁이)</th></tr>
+    <tr><td class="nm">10번 내리 질 확률</td><td>2%</td><td class="hole">34%</td></tr>
+    <tr><td class="nm">하루에 쿠키를 다 잃는 비율</td><td>1%</td><td class="hole">34%</td></tr>
+    <tr><td class="nm">쿠키를 늘려서 가는 비율</td><td>11%</td><td class="ok">21%</td></tr></table></div>
+  <div class="why2">
+    <div class="whyb"><h4>왜 평균만으로는 부족한가</h4><ol>
+      <li><b>문제 상황</b>: 몫이 같으니 아무 슬라임이나 똑같다고 생각하기 쉽습니다.</li>
+      <li><b>평균만 볼 때 막히는 곳</b>: 계속 져서 떠나는 손님과 한 번 크게 이겨 환호하는 손님이 같은 숫자로 보입니다.</li>
+      <li><b>이렇게 푼다</b>: 평균과 함께 결과가 얼마나 들쭉날쭉한지를 봅니다.</li></ol>
+      <div class="easy"><b>쉽게 말하면</b> 매일 800원을 받는 것과 열흘에 한 번 8,000원을 받는 것은 평균이 같아도 느낌이 다릅니다.</div></div>
+    <div class="mathb"><h4>수학 수식을 어려워하는 하루가 대신 물어봅니다</h4>
+      <div class="q"><img data-mood="asst_e09" alt=""><p><b>하루</b> 깜짝 보상을 넣으면 그만큼 회사가 손해 아니에요?</p></div>
+      <div class="try"><b>숫자로 한 번 해 보기</b><br>20번 중 1번은 배당을 3배로 주는 "황금 경주"로 합니다.<br>평소 몫을 1이라 하면 19번은 1, 1번은 3이니 20번에 22입니다. 평균 1.1이지요.<br>평소 배당을 1.1로 나눠 두면 전체 평균은 그대로입니다.</div>
+      <div class="q"><img data-mood="asst_e19" alt=""><p><b>하루</b> 평소에 조금씩 덜 주고, 가끔 크게 돌려주는 거네요!</p></div>
+      <details class="fold"><summary>수식으로 쓰면 (몰라도 됩니다)</summary><div class="eqx">0.95 × 1 + 0.05 × 3 = 1.1</div><p style="font-size:14px;margin:0">확률을 무게로 준 평균, 곧 <b>기댓값</b>입니다.</p></details></div>
+  </div>
+  <div class="panel"><div class="ptitle">하루가 끝났을 때 손님 주머니 — 2,000명을 받아 보기 (떼는 비율 20%)</div>
+    <div class="ctrl"><div class="group"><span class="glabel">손님</span><span class="tabs" id="d-k"></span></div><div class="group"><span class="glabel">황금 경주</span><span class="tabs" id="d-g"></span></div><button class="bt primary" type="button" id="d-go">2,000명 받기</button></div>
+    <div id="d-b"></div><div class="insight" id="d-i" aria-live="polite"></div></div>
+  <div class="pair"><div><div class="tl">일상으로 치면</div>매번 10% 할인하는 가게와, 가끔 반값 추첨을 하는 가게입니다. 나가는 돈이 같아도 모이는 손님이 다릅니다.</div>
+    <div><div class="tr">경제학에서는</div>같은 평균이면 덜 흔들리는 쪽을 좋아하는 성질을 <b>위험회피</b>라고 합니다. 반대로 사람은 작은 확률을 실제보다 크게 느끼기도 합니다 [1]. 한방파는 이쪽에 가깝습니다.</div></div>
+  <div class="lim"><b>주의할 점</b> 깜짝 보상은 손님이 확률을 알 때 공정합니다. 황금 경주의 확률과 평소 배당이 낮아진 사실을 함께 알리는 것이 좋습니다. 확률을 파는 문제는 17장에서 이어집니다.</div>
+  <div class="quiz" data-quiz="c4"></div>
+</div></section>
+
+<section class="sec" id="c5"><div class="wrap">
+  <h2><span class="hex">5</span>역전 장치를 넣었더니 배당표에 다시 구멍이 났다</h2>
+  <div class="tags"><span class="tag">장치: 역전 바람</span><span class="tag">방법: 확률 다시 세기</span></div>
+  <div data-dlg="c5"></div>
+  <p>작화선생은 경주가 밋밋해서 <b>역전 바람</b>을 넣었습니다. 뒤처진 슬라임일수록 등을 밀어 주는 바람입니다. 끝까지 누가 이길지 모르게 되어 경주는 훨씬 재미있어졌습니다. 그런데 회사의 쿠키가 줄기 시작했습니다.</p>
+  <div class="why2">
+    <div class="whyb"><h4>왜 연출이 매출을 바꾸나</h4><ol>
+      <li><b>문제 상황</b>: 바람이 세면 느린 출렁이도 자주 이깁니다. 1등 할 확률이 10.2%에서 15.3%로 오릅니다.</li>
+      <li><b>그대로 둘 때 막히는 곳</b>: 배당 7.9배는 예전 확률로 만든 값입니다. 이제 출렁이의 몫이 1.21로 1을 넘습니다.</li>
+      <li><b>이렇게 푼다</b>: 규칙이 바뀌면 확률을 다시 세고 배당표를 새로 만듭니다. 출렁이의 새 배당은 5.2배입니다.</li></ol>
+      <div class="easy"><b>쉽게 말하면</b> 조리법이 바뀌면 원가도 다시 계산해야 합니다.</div></div>
+    <div class="mathb"><h4>수학 수식을 어려워하는 하루가 대신 물어봅니다</h4>
+      <div class="q"><img data-mood="asst_e04" alt=""><p><b>하루</b> 확률이 5%p 올랐을 뿐인데 왜 회사가 손해까지 봐요?</p></div>
+      <div class="try"><b>숫자로 한 번 해 보기</b><br>출렁이에 100번 걸 때 예전에는 약 10번, 이제는 약 15번 맞힙니다.<br>배당이 7.9배면 나가는 쿠키는 79개에서 약 119개가 됩니다.<br>받은 100개보다 많아졌습니다.</div>
+      <div class="q"><img data-mood="asst_e16" alt=""><p><b>하루</b> 배당이 큰 슬라임은 확률이 조금만 변해도 크게 흔들리네요!</p></div></div>
+  </div>
+  <div class="panel"><div class="ptitle">역전 바람 시험장</div>
+    <div class="ctrl"><div class="group"><span class="glabel">바람</span><span class="tabs" id="e-w"></span></div><div class="group"><span class="glabel">배당표</span><span class="tabs" id="e-o"></span></div><button class="bt primary" type="button" id="e-run">경주 한 번</button><button class="bt" type="button" id="e-30">30일 영업</button></div>
+    <table class="est" id="e-t"></table><div class="track" style="margin-top:10px"><div id="e-tr"></div></div><div class="insight" id="e-i" aria-live="polite"></div></div>
+  <div class="tblwrap"><table class="est"><tr><th>30일 매출 (손님 한 명당)</th><th>바람 없음</th><th>약한 바람</th><th>강한 바람</th></tr>
+    <tr><td class="nm">예전 배당표 그대로</td><td>83</td><td>+12</td><td class="hole">−59</td></tr><tr><td class="nm">배당표를 새로 만들면</td><td>83</td><td class="ok">77</td><td class="ok">78</td></tr></table></div>
+  <div class="explain"><h4>해석</h4><ul><li>재미를 위한 장치가 확률을 바꾸고, 확률이 바뀌면 경제가 바뀝니다.</li><li>배당표를 새로 만들면 바람을 넣고도 매출을 거의 지킬 수 있습니다.</li><li>디자이너와 수익 담당이 같은 표를 보며 일해야 하는 이유입니다.</li></ul></div>
+  <div class="lim"><b>주의할 점</b> 바람이 너무 세면 누구나 비슷하게 이겨서 응원할 슬라임을 고르는 재미가 줄어듭니다. 이 모형은 "경주가 재미있어져서 더 오는 효과"는 계산하지 않았습니다.</div>
+  <div class="quiz" data-quiz="c5"></div>
+</div></section>
+
+<section class="sec" id="duel"><div class="wrap">
+  <h2>대결 — 세 사람의 배당표, 30일 영업</h2>
+  <div data-dlg="duel"></div>
+  <div class="panel"><div class="ctrl"><div class="group"><span class="glabel">30일 매출 1등은?</span><span class="tabs" id="g-p"></span></div><button class="bt primary" type="button" id="g-go">30일 영업 시작</button></div>
+    <canvas class="cv" id="g-cv" aria-label="날짜별 누적 매출"></canvas><div class="legend"><span><i style="background:#0b7a86"></i>주판봇 70%</span><span><i style="background:#c93030"></i>초파리 10%</span><span><i style="background:#5a5a6e"></i>시아 50%</span></div><div id="g-r" aria-live="polite"></div></div>
+  <div class="quiz" data-quiz="duel"></div>
+</div></section>
+
+<section class="sec" id="sum"><div class="wrap">
+  <h2>정리 — 배당표 한 장에 담긴 네 가지 결정</h2>
+  <div class="tblwrap"><table class="cmp"><tr><th>결정</th><th>물어볼 것</th><th>오늘 본 결과</th></tr>
+    <tr><td>몫 맞추기</td><td>1을 넘는 곳이 있나?</td><td>구멍 하나로 계산파에게 한 명당 40개를 내줌</td></tr>
+    <tr><td>떼는 비율</td><td>며칠을 보고 정하나?</td><td>첫날은 80%, 30일은 50%</td></tr>
+    <tr><td>느낌</td><td>얼마나 들쭉날쭉한가?</td><td>같은 20%라도 쿠키를 다 잃는 비율이 1%와 34%</td></tr>
+    <tr><td>장치 바꾸기</td><td>확률을 다시 셌나?</td><td>역전 바람 뒤 −59, 표를 고치면 78</td></tr></table></div>
+  <div data-dlg="outro"></div>
+  <div class="review"><b>한 번 더 생각하기</b> 매출, 남은 손님, 즐긴 경주, 지출 쏠림 가운데 하나만 성적표에 남긴다면 무엇을 고르겠습니까? 고른 값에 따라 좋은 배당표가 달라집니다.</div>
+  <div class="next"><a href="../index.html"><b>목차로</b> · 게임의 경제학</a><a href="https://adminmrobo.github.io/ai_game_lab/slime/"><b>손님 편</b> · 슬라임 레이스</a><a href="https://adminmrobo.github.io/micro_economics/v2/11_uncertainty.html"><b>더 깊이</b> · 불확실성과 위험회피</a><a href="https://adminmrobo.github.io/basic_statistics_lab/ch08.html"><b>기초</b> · 기댓값</a></div>
+</div></section>
+</main>
+
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>지식 색인 — 이 페이지에서 찾아보기</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 비유, 열린 질문을 모았습니다. 항목을 누르면 이웃 관계를 보고 본문으로 돌아갈 수 있습니다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>온톨로지·서지 꾸러미 — 이 페이지의 지식을 가져가기</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받습니다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version":"1.3","page":"game_econ_ch02","nodes":[{"id":"lab:concept/expected-return-per-ticket","type":"Concept","label":{"ko":"돌려주는 몫(확률 × 배당)","en":"Expected return per ticket"},"page":"game_econ_ch02","anchor":"#c1","level":1,"status":"known","confidence":"high","coverage":"explained","family":"econ","domain":["econ"],"match":[],"definition":{"ko":"쿠키 1개를 받을 때마다 평균으로 돌려주는 양. 1을 넘으면 회사가 손해다."}},{"id":"lab:concept/mispriced-odds","type":"Concept","label":{"ko":"배당표의 구멍","en":"Mispriced odds"},"page":"game_econ_ch02","anchor":"#c1","level":1,"status":"known","confidence":"high","coverage":"explained","family":"econ","domain":["econ"],"match":[],"definition":{"ko":"몫이 1을 넘는 선택지. 계산하는 손님이 몰린다."}},{"id":"lab:concept/arbitrage","type":"Concept","label":{"ko":"차익거래","en":"Arbitrage"},"page":"game_econ_ch02","anchor":"#c1","level":1,"status":"known","confidence":"high","coverage":"explained","family":"econ","domain":["econ"],"match":[],"definition":{"ko":"가격이 잘못 매겨진 틈에서 이득을 보는 일. 여기서는 평균 이익까지 넓은 뜻으로 쓴다."}},{"id":"lab:concept/take-rate","type":"Concept","label":{"ko":"떼는 비율","en":"Take rate"},"page":"game_econ_ch02","anchor":"#c2","level":1,"status":"known","confidence":"high","coverage":"explained","family":"econ","domain":["econ"],"match":[],"definition":{"ko":"100%에서 돌려주는 몫을 뺀 것. 회사가 평균으로 가져가는 비율."}},{"id":"lab:method/odds-from-return","type":"Method","label":{"ko":"몫에서 배당 구하기","en":"Odds from target return"},"page":"game_econ_ch02","anchor":"#c2","level":1,"status":"known","confidence":"high","coverage":"explained","family":"econ","domain":["econ"],"match":[],"definition":{"ko":"배당 = 돌려줄 몫 ÷ 1등 할 확률."}},{"id":"lab:method/simulated-customers","type":"Method","label":{"ko":"가상 손님 실험","en":"Simulated customers"},"page":"game_econ_ch02","anchor":"#c3","level":1,"status":"known","confidence":"high","coverage":"explained","family":"econ","domain":["econ"],"match":[],"definition":{"ko":"규칙대로 움직이는 손님을 여러 날 지내게 해 정책을 비교하는 방법."}},{"id":"lab:concept/retention","type":"Concept","label":{"ko":"재방문","en":"Retention"},"page":"game_econ_ch02","anchor":"#c3","level":1,"status":"known","confidence":"high","coverage":"explained","family":"econ","domain":["econ"],"match":[],"definition":{"ko":"손님이 다시 오는 비율. 날마다 곱해져 큰 차이가 된다."}},{"id":"lab:concept/evaluation-horizon","type":"Concept","label":{"ko":"평가 기간","en":"Evaluation horizon"},"page":"game_econ_ch02","anchor":"#c3","level":1,"status":"known","confidence":"high","coverage":"explained","family":"econ","domain":["econ"],"match":[],"definition":{"ko":"며칠의 결과로 좋고 나쁨을 정하는가. 기간이 바뀌면 1등이 바뀐다."}},{"id":"lab:concept/risk-aversion","type":"Concept","label":{"ko":"위험회피","en":"Risk aversion"},"page":"game_econ_ch02","anchor":"#c4","level":1,"status":"known","confidence":"high","coverage":"explained","family":"econ","domain":["econ"],"match":[],"definition":{"ko":"평균이 같으면 덜 흔들리는 쪽을 좋아하는 성질."}},{"id":"lab:concept/probability-weighting","type":"Concept","label":{"ko":"작은 확률을 크게 느끼기","en":"Probability weighting"},"page":"game_econ_ch02","anchor":"#c4","level":1,"status":"known","confidence":"high","coverage":"explained","family":"econ","domain":["econ"],"match":[],"definition":{"ko":"드문 일의 확률을 실제보다 크게 느끼는 경향."}},{"id":"lab:concept/surprise-reward","type":"Concept","label":{"ko":"깜짝 보상","en":"Surprise reward"},"page":"game_econ_ch02","anchor":"#c4","level":1,"status":"known","confidence":"high","coverage":"explained","family":"econ","domain":["econ"],"match":[],"definition":{"ko":"가끔 크게 주는 보상. 평균을 지키려면 평소 보상을 낮춰야 한다."}},{"id":"lab:concept/comeback-mechanic","type":"Concept","label":{"ko":"역전 장치","en":"Comeback mechanic"},"page":"game_econ_ch02","anchor":"#c5","level":1,"status":"known","confidence":"high","coverage":"explained","family":"econ","domain":["econ"],"match":[],"definition":{"ko":"뒤처진 쪽을 돕는 규칙. 이길 확률을 바꾼다."}},{"id":"lab:limitation/metric-blindness","type":"Limitation","label":{"ko":"성적표에 없는 것은 보이지 않는다","en":"Metric blindness"},"page":"game_econ_ch02","anchor":"#c3","level":1,"status":"known","confidence":"high","coverage":"explained","family":"econ","domain":["econ"],"match":[],"definition":{"ko":"매출만 최고로 만들면 떠난 손님이 드러나지 않는다."}},{"id":"lab:analogy/coupon-stacking","type":"Analogy","label":{"ko":"쿠폰 겹쳐 쓰기","en":"coupon stacking"},"page":"game_econ_ch02","anchor":"#c1","level":1,"status":"known","confidence":"high","coverage":"explained","family":"econ","domain":["econ"],"match":[]},{"id":"lab:analogy/model-shop","type":"Analogy","label":{"ko":"모형 가게에서 먼저 장사해 보기","en":"model shop"},"page":"game_econ_ch02","anchor":"#c3","level":1,"status":"known","confidence":"high","coverage":"explained","family":"econ","domain":["econ"],"match":[]},{"id":"lab:analogy/new-recipe-cost","type":"Analogy","label":{"ko":"조리법이 바뀌면 원가도 다시","en":"new recipe cost"},"page":"game_econ_ch02","anchor":"#c5","level":1,"status":"known","confidence":"high","coverage":"explained","family":"econ","domain":["econ"],"match":[]},{"id":"lab:question/how-much-to-take","type":"Question","label":{"ko":"회사는 몇 퍼센트를 가져가야 할까?","en":"How much should the house take?"},"page":"game_econ_ch02","anchor":"#top","level":1,"status":"known","confidence":"high","coverage":"explained","family":"econ","domain":["econ"],"match":[]},{"id":"lab:quiz/game-econ-02-c1-1","type":"QuizItem","label":{"ko":"c1 문제 1","en":"Quiz c1-1"},"page":"game_econ_ch02","anchor":"#c1","level":1,"status":"known","confidence":"high","coverage":"explained","family":"econ","domain":["econ"],"match":[]},{"id":"lab:quiz/game-econ-02-c2-1","type":"QuizItem","label":{"ko":"c2 문제 1","en":"Quiz c2-1"},"page":"game_econ_ch02","anchor":"#c2","level":1,"status":"known","confidence":"high","coverage":"explained","family":"econ","domain":["econ"],"match":[]},{"id":"lab:quiz/game-econ-02-c3-1","type":"QuizItem","label":{"ko":"c3 문제 1","en":"Quiz c3-1"},"page":"game_econ_ch02","anchor":"#c3","level":1,"status":"known","confidence":"high","coverage":"explained","family":"econ","domain":["econ"],"match":[]},{"id":"lab:quiz/game-econ-02-c4-1","type":"QuizItem","label":{"ko":"c4 문제 1","en":"Quiz c4-1"},"page":"game_econ_ch02","anchor":"#c4","level":1,"status":"known","confidence":"high","coverage":"explained","family":"econ","domain":["econ"],"match":[]},{"id":"lab:quiz/game-econ-02-c5-1","type":"QuizItem","label":{"ko":"c5 문제 1","en":"Quiz c5-1"},"page":"game_econ_ch02","anchor":"#c5","level":1,"status":"known","confidence":"high","coverage":"explained","family":"econ","domain":["econ"],"match":[]},{"id":"lab:quiz/game-econ-02-duel-1","type":"QuizItem","label":{"ko":"duel 문제 1","en":"Quiz duel-1"},"page":"game_econ_ch02","anchor":"#duel","level":1,"status":"known","confidence":"high","coverage":"explained","family":"econ","domain":["econ"],"match":[]}],"edges":[{"s":"lab:concept/expected-return-per-ticket","p":"lab:prerequisiteOf","o":"lab:concept/take-rate","anchor":"#sum","confidence":"high"},{"s":"lab:concept/take-rate","p":"lab:prerequisiteOf","o":"lab:method/odds-from-return","anchor":"#sum","confidence":"high"},{"s":"lab:method/odds-from-return","p":"lab:prerequisiteOf","o":"lab:method/simulated-customers","anchor":"#sum","confidence":"high"},{"s":"lab:concept/retention","p":"lab:prerequisiteOf","o":"lab:concept/evaluation-horizon","anchor":"#sum","confidence":"high"},{"s":"lab:concept/mispriced-odds","p":"lab:partOf","o":"lab:concept/expected-return-per-ticket","anchor":"#c1","confidence":"high"},{"s":"lab:concept/arbitrage","p":"lab:partOf","o":"lab:concept/mispriced-odds","anchor":"#c1","confidence":"high"},{"s":"lab:method/simulated-customers","p":"lab:solves","o":"lab:concept/take-rate","anchor":"#c3","confidence":"high"},{"s":"lab:method/simulated-customers","p":"lab:hasLimitation","o":"lab:limitation/metric-blindness","anchor":"#c3","confidence":"high"},{"s":"lab:concept/risk-aversion","p":"lab:contrastsWith","o":"lab:concept/probability-weighting","anchor":"#c4","confidence":"high"},{"s":"lab:concept/surprise-reward","p":"lab:partOf","o":"lab:concept/expected-return-per-ticket","anchor":"#c4","confidence":"high"},{"s":"lab:concept/comeback-mechanic","p":"lab:raises","o":"lab:concept/mispriced-odds","anchor":"#c5","confidence":"high"},{"s":"lab:analogy/coupon-stacking","p":"lab:analogyOf","o":"lab:concept/mispriced-odds","anchor":"#c1","confidence":"high"},{"s":"lab:analogy/model-shop","p":"lab:analogyOf","o":"lab:method/simulated-customers","anchor":"#c3","confidence":"high"},{"s":"lab:analogy/new-recipe-cost","p":"lab:analogyOf","o":"lab:concept/comeback-mechanic","anchor":"#c5","confidence":"high"},{"s":"lab:concept/take-rate","p":"lab:raises","o":"lab:question/how-much-to-take","anchor":"#top","confidence":"high"},{"s":"lab:quiz/game-econ-02-c1-1","p":"lab:assesses","o":"lab:concept/mispriced-odds","anchor":"#c1","confidence":"high"},{"s":"lab:quiz/game-econ-02-c2-1","p":"lab:assesses","o":"lab:method/odds-from-return","anchor":"#c2","confidence":"high"},{"s":"lab:quiz/game-econ-02-c3-1","p":"lab:assesses","o":"lab:concept/evaluation-horizon","anchor":"#c3","confidence":"high"},{"s":"lab:quiz/game-econ-02-c4-1","p":"lab:assesses","o":"lab:concept/surprise-reward","anchor":"#c4","confidence":"high"},{"s":"lab:quiz/game-econ-02-c5-1","p":"lab:assesses","o":"lab:concept/comeback-mechanic","anchor":"#c5","confidence":"high"},{"s":"lab:quiz/game-econ-02-duel-1","p":"lab:assesses","o":"lab:limitation/metric-blindness","anchor":"#duel","confidence":"high"}],"topicLabels":{"lab:area/math":"수학 기초","lab:topic/linear-algebra":"선형대수","lab:topic/probability-statistics":"확률·통계","lab:topic/calculus-optimization-math":"미적분과 최적화 수학","lab:topic/information-theory":"정보 이론","lab:area/ml-basics":"머신러닝 기초","lab:topic/supervised-learning":"지도 학습","lab:topic/unsupervised-learning":"비지도 학습 개념","lab:topic/generalization":"일반화·과적합","lab:topic/bias-variance":"편향-분산 균형","lab:topic/data-splitting":"훈련·검증·시험 분리","lab:topic/feature-engineering":"특징 공학","lab:topic/rule-vs-learning":"규칙 기반 vs 학습 기반","lab:area/classical":"고전 모델","lab:topic/linear-regression":"선형 회귀","lab:topic/logistic-regression":"로지스틱 회귀","lab:topic/svm":"서포트 벡터 머신","lab:topic/knn":"k-최근접 이웃","lab:topic/decision-tree":"결정 트리","lab:topic/naive-bayes":"나이브 베이즈","lab:area/ensemble":"앙상블","lab:topic/bagging":"배깅","lab:topic/random-forest":"랜덤 포레스트","lab:topic/boosting":"부스팅","lab:topic/stacking":"스태킹","lab:area/nn-basics":"신경망 기초","lab:topic/weights-and-biases":"가중치와 편향","lab:topic/perceptron":"퍼셉트론","lab:topic/mlp":"다층 퍼셉트론","lab:topic/activation-function":"활성화 함수","lab:topic/loss-function":"손실 함수","lab:topic/backpropagation":"역전파","lab:topic/universal-approximation":"보편 근사 정리","lab:area/optimization":"최적화","lab:topic/gradient-descent":"경사하강법","lab:topic/sgd-minibatch":"확률적 경사하강·미니배치","lab:topic/momentum-adam":"모멘텀·Adam","lab:topic/learning-rate-schedule":"학습률 조정","lab:area/regularization":"정규화·일반화 기법","lab:topic/weight-decay":"가중치 감쇠(L2)","lab:topic/dropout":"드롭아웃","lab:topic/early-stopping":"조기 종료","lab:topic/normalization-layers":"정규화 층","lab:topic/data-augmentation":"데이터 증강","lab:area/vision":"합성곱·시각","lab:topic/convolution":"합성곱·가중치 공유","lab:topic/pooling":"풀링","lab:topic/receptive-field":"수용 영역","lab:topic/residual-connections":"잔차 연결","lab:topic/object-detection":"객체 탐지","lab:topic/segmentation":"분할","lab:area/sequence":"시퀀스 모델","lab:topic/rnn":"순환 신경망","lab:topic/lstm-gru":"LSTM·GRU","lab:topic/seq2seq":"시퀀스-투-시퀀스","lab:topic/time-series":"시계열 예측","lab:area/attention":"어텐션·트랜스포머","lab:topic/attention-mechanism":"어텐션 메커니즘","lab:topic/self-attention":"셀프 어텐션","lab:topic/multi-head-attention":"멀티헤드 어텐션","lab:topic/positional-encoding":"위치 인코딩","lab:topic/transformer":"트랜스포머","lab:area/language":"언어 모델·자연어 처리","lab:topic/tokenization":"토큰화","lab:topic/word-embedding":"단어 임베딩","lab:topic/pretrained-lm":"사전학습 언어 모델","lab:topic/transfer-learning":"전이 학습·파인튜닝","lab:topic/lora":"LoRA·어댑터","lab:topic/prompting":"프롬프팅","lab:topic/rag":"검색 증강 생성","lab:area/generative":"생성 모델","lab:topic/autoencoder":"오토인코더","lab:topic/vae":"변분 오토인코더","lab:topic/gan":"적대적 생성 신경망","lab:topic/diffusion":"확산 모델","lab:topic/autoregressive-generation":"자기회귀 생성","lab:area/representation":"표현 학습","lab:topic/embedding-space":"임베딩 공간","lab:topic/self-supervised":"자기지도 학습","lab:topic/contrastive":"대조 학습","lab:topic/sparse-representation":"희소 표현","lab:topic/random-features":"무작위 특징","lab:topic/multi-task-learning":"멀티태스크 학습","lab:area/rl":"강화 학습","lab:topic/mdp":"마르코프 결정 과정","lab:topic/reward":"보상","lab:topic/value-function":"가치 함수","lab:topic/q-learning":"Q-러닝","lab:topic/policy-gradient":"정책 경사","lab:topic/exploration":"탐험과 활용","lab:topic/reward-prediction-error":"보상 예측 오차","lab:area/unsupervised":"비지도 기법","lab:topic/clustering":"군집화","lab:topic/pca":"주성분 분석","lab:topic/tsne-umap":"t-SNE·UMAP","lab:topic/density-estimation":"밀도 추정","lab:topic/anomaly-detection":"이상 탐지","lab:area/evaluation":"평가","lab:topic/accuracy-metrics":"정확도·손실 지표","lab:topic/precision-recall":"정밀도·재현율","lab:topic/roc-auc":"ROC·AUC","lab:topic/confusion-matrix":"혼동 행렬","lab:topic/data-leakage":"데이터 누수","lab:topic/ablation":"절제 실험","lab:area/graph":"그래프 학습","lab:topic/gnn":"그래프 신경망","lab:topic/message-passing":"메시지 전달","lab:topic/knowledge-graph":"지식 그래프","lab:area/systems":"시스템·MLOps","lab:topic/deployment":"배포","lab:topic/distribution-shift":"분포 이동","lab:topic/monitoring":"모니터링","lab:topic/reproducibility":"재현성","lab:area/responsible":"책임 있는 AI","lab:topic/fairness":"공정성","lab:topic/interpretability":"설명 가능성·해석","lab:topic/ai-safety":"안전성","lab:topic/privacy":"프라이버시","lab:area/neuro":"신경과학과 AI","lab:topic/biological-neuron":"생물 뉴런과 스파이크","lab:topic/synaptic-plasticity":"시냅스 가소성","lab:topic/connectome":"커넥톰","lab:topic/sensory-processing":"감각 처리","lab:topic/learning-memory-circuits":"학습·기억 회로","lab:topic/circuit-methods":"신경 회로 실험 기법"}}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/2","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"게임의 경제학 2장 · 배당은 얼마로 하나","schema:inLanguage":["ko"],"schema:dateCreated":"2027-01-02","schema:version":"0.1","dct:isPartOf":"게임의 경제학 — 슬라임 경주장을 경영하라","schema:about":[{"@id":"lab:concept/expected-return-per-ticket"},{"@id":"lab:concept/take-rate"},{"@id":"lab:concept/comeback-mechanic"}],"schema:educationalLevel":"입문","schema:learningResourceType":"interactive explainer","dct:source":[{"@id":"lab:work/tversky1992cpt"},{"@id":"lab:work/gognaa2026"},{"@id":"lab:work/ahn2026slime"}]},{"@id":"lab:concept/expected-return-per-ticket","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"돌려주는 몫(확률 × 배당)","@language":"ko"},{"@value":"Expected return per ticket","@language":"en"}],"skos:definition":[{"@value":"쿠키 1개를 받을 때마다 평균으로 돌려주는 양. 1을 넘으면 회사가 손해다.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"econ","lab:page":"game_econ_ch02","lab:anchor":"#c1","lab:prerequisiteOf":[{"@id":"lab:concept/take-rate"}]},{"@id":"lab:concept/mispriced-odds","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"배당표의 구멍","@language":"ko"},{"@value":"Mispriced odds","@language":"en"}],"skos:definition":[{"@value":"몫이 1을 넘는 선택지. 계산하는 손님이 몰린다.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"econ","lab:page":"game_econ_ch02","lab:anchor":"#c1","lab:partOf":[{"@id":"lab:concept/expected-return-per-ticket"}]},{"@id":"lab:concept/arbitrage","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"차익거래","@language":"ko"},{"@value":"Arbitrage","@language":"en"}],"skos:definition":[{"@value":"가격이 잘못 매겨진 틈에서 이득을 보는 일. 여기서는 평균 이익까지 넓은 뜻으로 쓴다.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"econ","lab:page":"game_econ_ch02","lab:anchor":"#c1","lab:partOf":[{"@id":"lab:concept/mispriced-odds"}]},{"@id":"lab:concept/take-rate","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"떼는 비율","@language":"ko"},{"@value":"Take rate","@language":"en"}],"skos:definition":[{"@value":"100%에서 돌려주는 몫을 뺀 것. 회사가 평균으로 가져가는 비율.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"econ","lab:page":"game_econ_ch02","lab:anchor":"#c2","lab:prerequisiteOf":[{"@id":"lab:method/odds-from-return"}],"lab:raises":[{"@id":"lab:question/how-much-to-take"}]},{"@id":"lab:method/odds-from-return","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"몫에서 배당 구하기","@language":"ko"},{"@value":"Odds from target return","@language":"en"}],"skos:definition":[{"@value":"배당 = 돌려줄 몫 ÷ 1등 할 확률.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"econ","lab:page":"game_econ_ch02","lab:anchor":"#c2","lab:prerequisiteOf":[{"@id":"lab:method/simulated-customers"}]},{"@id":"lab:method/simulated-customers","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"가상 손님 실험","@language":"ko"},{"@value":"Simulated customers","@language":"en"}],"skos:definition":[{"@value":"규칙대로 움직이는 손님을 여러 날 지내게 해 정책을 비교하는 방법.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"econ","lab:page":"game_econ_ch02","lab:anchor":"#c3","lab:solves":[{"@id":"lab:concept/take-rate"}],"lab:hasLimitation":[{"@id":"lab:limitation/metric-blindness"}]},{"@id":"lab:concept/retention","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"재방문","@language":"ko"},{"@value":"Retention","@language":"en"}],"skos:definition":[{"@value":"손님이 다시 오는 비율. 날마다 곱해져 큰 차이가 된다.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"econ","lab:page":"game_econ_ch02","lab:anchor":"#c3","lab:prerequisiteOf":[{"@id":"lab:concept/evaluation-horizon"}]},{"@id":"lab:concept/evaluation-horizon","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평가 기간","@language":"ko"},{"@value":"Evaluation horizon","@language":"en"}],"skos:definition":[{"@value":"며칠의 결과로 좋고 나쁨을 정하는가. 기간이 바뀌면 1등이 바뀐다.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"econ","lab:page":"game_econ_ch02","lab:anchor":"#c3"},{"@id":"lab:concept/risk-aversion","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"위험회피","@language":"ko"},{"@value":"Risk aversion","@language":"en"}],"skos:definition":[{"@value":"평균이 같으면 덜 흔들리는 쪽을 좋아하는 성질.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"econ","lab:page":"game_econ_ch02","lab:anchor":"#c4","lab:contrastsWith":[{"@id":"lab:concept/probability-weighting"}]},{"@id":"lab:concept/probability-weighting","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"작은 확률을 크게 느끼기","@language":"ko"},{"@value":"Probability weighting","@language":"en"}],"skos:definition":[{"@value":"드문 일의 확률을 실제보다 크게 느끼는 경향.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"econ","lab:page":"game_econ_ch02","lab:anchor":"#c4"},{"@id":"lab:concept/surprise-reward","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"깜짝 보상","@language":"ko"},{"@value":"Surprise reward","@language":"en"}],"skos:definition":[{"@value":"가끔 크게 주는 보상. 평균을 지키려면 평소 보상을 낮춰야 한다.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"econ","lab:page":"game_econ_ch02","lab:anchor":"#c4","lab:partOf":[{"@id":"lab:concept/expected-return-per-ticket"}]},{"@id":"lab:concept/comeback-mechanic","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"역전 장치","@language":"ko"},{"@value":"Comeback mechanic","@language":"en"}],"skos:definition":[{"@value":"뒤처진 쪽을 돕는 규칙. 이길 확률을 바꾼다.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"econ","lab:page":"game_econ_ch02","lab:anchor":"#c5","lab:raises":[{"@id":"lab:concept/mispriced-odds"}]},{"@id":"lab:limitation/metric-blindness","@type":["lab:Limitation","skos:Concept"],"skos:prefLabel":[{"@value":"성적표에 없는 것은 보이지 않는다","@language":"ko"},{"@value":"Metric blindness","@language":"en"}],"skos:definition":[{"@value":"매출만 최고로 만들면 떠난 손님이 드러나지 않는다.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"econ","lab:page":"game_econ_ch02","lab:anchor":"#c3"},{"@id":"lab:analogy/coupon-stacking","@type":["lab:Analogy"],"skos:prefLabel":[{"@value":"쿠폰 겹쳐 쓰기","@language":"ko"},{"@value":"coupon stacking","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"econ","lab:page":"game_econ_ch02","lab:anchor":"#c1","lab:analogyOf":[{"@id":"lab:concept/mispriced-odds"}]},{"@id":"lab:analogy/model-shop","@type":["lab:Analogy"],"skos:prefLabel":[{"@value":"모형 가게에서 먼저 장사해 보기","@language":"ko"},{"@value":"model shop","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"econ","lab:page":"game_econ_ch02","lab:anchor":"#c3","lab:analogyOf":[{"@id":"lab:method/simulated-customers"}]},{"@id":"lab:analogy/new-recipe-cost","@type":["lab:Analogy"],"skos:prefLabel":[{"@value":"조리법이 바뀌면 원가도 다시","@language":"ko"},{"@value":"new recipe cost","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"econ","lab:page":"game_econ_ch02","lab:anchor":"#c5","lab:analogyOf":[{"@id":"lab:concept/comeback-mechanic"}]},{"@id":"lab:question/how-much-to-take","@type":["lab:Question","schema:Question"],"skos:prefLabel":[{"@value":"회사는 몇 퍼센트를 가져가야 할까?","@language":"ko"},{"@value":"How much should the house take?","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"econ","lab:page":"game_econ_ch02","lab:anchor":"#top"},{"@id":"lab:quiz/game-econ-02-c1-1","@type":["lab:QuizItem","schema:Question"],"skos:prefLabel":[{"@value":"c1 문제 1","@language":"ko"},{"@value":"Quiz c1-1","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"econ","lab:page":"game_econ_ch02","lab:anchor":"#c1","lab:assesses":[{"@id":"lab:concept/mispriced-odds"}]},{"@id":"lab:quiz/game-econ-02-c2-1","@type":["lab:QuizItem","schema:Question"],"skos:prefLabel":[{"@value":"c2 문제 1","@language":"ko"},{"@value":"Quiz c2-1","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"econ","lab:page":"game_econ_ch02","lab:anchor":"#c2","lab:assesses":[{"@id":"lab:method/odds-from-return"}]},{"@id":"lab:quiz/game-econ-02-c3-1","@type":["lab:QuizItem","schema:Question"],"skos:prefLabel":[{"@value":"c3 문제 1","@language":"ko"},{"@value":"Quiz c3-1","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"econ","lab:page":"game_econ_ch02","lab:anchor":"#c3","lab:assesses":[{"@id":"lab:concept/evaluation-horizon"}]},{"@id":"lab:quiz/game-econ-02-c4-1","@type":["lab:QuizItem","schema:Question"],"skos:prefLabel":[{"@value":"c4 문제 1","@language":"ko"},{"@value":"Quiz c4-1","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"econ","lab:page":"game_econ_ch02","lab:anchor":"#c4","lab:assesses":[{"@id":"lab:concept/surprise-reward"}]},{"@id":"lab:quiz/game-econ-02-c5-1","@type":["lab:QuizItem","schema:Question"],"skos:prefLabel":[{"@value":"c5 문제 1","@language":"ko"},{"@value":"Quiz c5-1","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"econ","lab:page":"game_econ_ch02","lab:anchor":"#c5","lab:assesses":[{"@id":"lab:concept/comeback-mechanic"}]},{"@id":"lab:quiz/game-econ-02-duel-1","@type":["lab:QuizItem","schema:Question"],"skos:prefLabel":[{"@value":"duel 문제 1","@language":"ko"},{"@value":"Quiz duel-1","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"econ","lab:page":"game_econ_ch02","lab:anchor":"#duel","lab:assesses":[{"@id":"lab:limitation/metric-blindness"}]}]}</script>
+<script type="application/json" id="refs-csl">[{"id":"tversky1992cpt","type":"article-journal","title":"Advances in Prospect Theory: Cumulative Representation of Uncertainty","author":[{"family":"Tversky","given":"Amos"},{"family":"Kahneman","given":"Daniel"}],"issued":{"date-parts":[[1992]]},"container-title":"Journal of Risk and Uncertainty","volume":"5","page":"297-323","accessed":{"date-parts":[[2027,1,2]]},"lab":{"work":"lab:work/tversky1992cpt","role":"background","supports":["lab:concept/probability-weighting"],"locs":[],"verified":{"title":true},"checkedBy":"서지 기억값, 원문 대조 필요"}},{"id":"gognaa2026","type":"webpage","title":"Game Mechanics That Make Games Fun","author":[{"literal":"Gogna (@gognaa)"}],"issued":{"date-parts":[[2026]]},"URL":"https://x.com/gognaa/status/2137959034422776174","accessed":{"date-parts":[[2027,1,2]]},"lab":{"work":"lab:work/gognaa2026","role":"background","supports":["lab:concept/surprise-reward","lab:concept/comeback-mechanic"],"locs":[],"verified":{"title":true},"checkedBy":"저자 제공 이미지 20장"}},{"id":"ahn2026slime","type":"webpage","title":"AI로 풀어보는 게임 시리즈 ⑤ 슬라임 레이스","author":[{"literal":"안상선"}],"issued":{"date-parts":[[2026]]},"URL":"https://adminmrobo.github.io/ai_game_lab/slime/","accessed":{"date-parts":[[2027,1,2]]},"lab":{"work":"lab:work/ahn2026slime","role":"primary","supports":["lab:concept/expected-return-per-ticket"],"locs":[],"verified":{"title":true,"url":true},"checkedBy":"저장소 원문"}}]</script>
+<script type="application/json" id="page-meta">{"title":"게임의 경제학 2장 · 배당은 얼마로 하나","series":"게임의 경제학 — 슬라임 경주장을 경영하라","number":"2","creator":[{"name":"안상선","role":"author","affiliation":"(주)M-Robo"}],"date":"2027-01-02","version":"0.1","language":["ko"],"license":"","url":"https://adminmrobo.github.io/game_design_lab_01/ch02/","about":["lab:concept/expected-return-per-ticket","lab:concept/take-rate","lab:concept/comeback-mechanic"],"basedOn":["tversky1992cpt","gognaa2026","ahn2026slime"],"educationalLevel":"입문","learningResourceType":"interactive explainer","suggestedCitation":"안상선 (2027). 게임의 경제학 2장 · 배당은 얼마로 하나 v0.1."}</script>
+<footer><div class="wrap">
+  <h3>참고한 자료</h3>
+  <table><tr><th>번호</th><th>자료</th><th>쓰인 곳</th></tr>
+    <tr><td>[1]</td><td>Tversky, A., Kahneman, D. (1992). Advances in Prospect Theory: Cumulative Representation of Uncertainty. Journal of Risk and Uncertainty, 5, 297–323.</td><td>4단계 — 작은 확률을 크게 느끼는 경향</td></tr>
+    <tr><td>[2]</td><td>Gogna (@gognaa), Game Mechanics That Make Games Fun, X 게시물 (2026-12-29). <a href="https://x.com/gognaa/status/2137959034422776174">원문</a></td><td>깜짝 보상·역전이라는 장치의 이름과 발상만 참고. 글·그림·예시·수치는 새로 만들었습니다.</td></tr>
+    <tr><td>[3]</td><td>안상선 (2026). AI로 풀어보는 게임 시리즈 ⑤ 슬라임 레이스. <a href="https://adminmrobo.github.io/ai_game_lab/slime/">페이지</a></td><td>경주 규칙과 예전 배당표</td></tr></table>
+  <h3>예시값과 모형인 것</h3>
+  <ul><li>손님의 행동 규칙, 다시 올 확률, 쿠키 20개, 배당은 모두 이 페이지가 정한 교육용 값입니다. 경영·투자 권고가 아닙니다.</li><li>본문 숫자는 저장소의 code/check_ch02.js로 다시 계산할 수 있습니다. 화면의 실험은 손님 수가 더 적어 조금 다르게 나옵니다.</li><li>쿠키는 돈으로 바꿀 수 없습니다. 실제로 돈을 걸고 배당하는 일은 법으로 엄격히 제한됩니다.</li></ul>
+  <p>캐릭터 이름·설정·그림은 저작권자 안상선의 허락 없이 사용할 수 없습니다.</p>
+  <p>글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a>) · (주)M-Robo</p>
+</div></footer>
+
+<script>
+window.SPRITE={"art_e01":"../assets/char/art_e01.webp","art_e03":"../assets/char/art_e03.webp","art_e04":"../assets/char/art_e04.webp","art_e07":"../assets/char/art_e07.webp","art_e08":"../assets/char/art_e08.webp","art_e09":"../assets/char/art_e09.webp","art_e10":"../assets/char/art_e10.webp","art_e12":"../assets/char/art_e12.webp","art_e13":"../assets/char/art_e13.webp","art_e14":"../assets/char/art_e14.webp","art_e15":"../assets/char/art_e15.webp","art_e16":"../assets/char/art_e16.webp","art_e19":"../assets/char/art_e19.webp","art_e20":"../assets/char/art_e20.webp","art_e24":"../assets/char/art_e24.webp","asst_e01":"../assets/char/asst_e01.webp","asst_e03":"../assets/char/asst_e03.webp","asst_e04":"../assets/char/asst_e04.webp","asst_e07":"../assets/char/asst_e07.webp","asst_e08":"../assets/char/asst_e08.webp","asst_e09":"../assets/char/asst_e09.webp","asst_e10":"../assets/char/asst_e10.webp","asst_e12":"../assets/char/asst_e12.webp","asst_e13":"../assets/char/asst_e13.webp","asst_e14":"../assets/char/asst_e14.webp","asst_e15":"../assets/char/asst_e15.webp","asst_e16":"../assets/char/asst_e16.webp","asst_e19":"../assets/char/asst_e19.webp","asst_e20":"../assets/char/asst_e20.webp","asst_e24":"../assets/char/asst_e24.webp","fly_e01":"../assets/char/fly_e01.webp","fly_e03":"../assets/char/fly_e03.webp","fly_e04":"../assets/char/fly_e04.webp","fly_e07":"../assets/char/fly_e07.webp","fly_e08":"../assets/char/fly_e08.webp","fly_e09":"../assets/char/fly_e09.webp","fly_e10":"../assets/char/fly_e10.webp","fly_e12":"../assets/char/fly_e12.webp","fly_e13":"../assets/char/fly_e13.webp","fly_e14":"../assets/char/fly_e14.webp","fly_e15":"../assets/char/fly_e15.webp","fly_e16":"../assets/char/fly_e16.webp","fly_e19":"../assets/char/fly_e19.webp","fly_e20":"../assets/char/fly_e20.webp","fly_e24":"../assets/char/fly_e24.webp","moa_e01":"../assets/char/moa_e01.webp","moa_e03":"../assets/char/moa_e03.webp","moa_e04":"../assets/char/moa_e04.webp","moa_e07":"../assets/char/moa_e07.webp","moa_e08":"../assets/char/moa_e08.webp","moa_e09":"../assets/char/moa_e09.webp","moa_e10":"../assets/char/moa_e10.webp","moa_e12":"../assets/char/moa_e12.webp","moa_e13":"../assets/char/moa_e13.webp","moa_e14":"../assets/char/moa_e14.webp","moa_e15":"../assets/char/moa_e15.webp","moa_e16":"../assets/char/moa_e16.webp","moa_e19":"../assets/char/moa_e19.webp","moa_e20":"../assets/char/moa_e20.webp","moa_e24":"../assets/char/moa_e24.webp","robo_e01":"../assets/char/robo_e01.webp","robo_e03":"../assets/char/robo_e03.webp","robo_e04":"../assets/char/robo_e04.webp","robo_e07":"../assets/char/robo_e07.webp","robo_e08":"../assets/char/robo_e08.webp","robo_e09":"../assets/char/robo_e09.webp","robo_e10":"../assets/char/robo_e10.webp","robo_e12":"../assets/char/robo_e12.webp","robo_e13":"../assets/char/robo_e13.webp","robo_e14":"../assets/char/robo_e14.webp","robo_e15":"../assets/char/robo_e15.webp","robo_e16":"../assets/char/robo_e16.webp","robo_e19":"../assets/char/robo_e19.webp","robo_e20":"../assets/char/robo_e20.webp","robo_e24":"../assets/char/robo_e24.webp","sia_e01":"../assets/char/sia_e01.webp","sia_e03":"../assets/char/sia_e03.webp","sia_e04":"../assets/char/sia_e04.webp","sia_e07":"../assets/char/sia_e07.webp","sia_e08":"../assets/char/sia_e08.webp","sia_e09":"../assets/char/sia_e09.webp","sia_e10":"../assets/char/sia_e10.webp","sia_e12":"../assets/char/sia_e12.webp","sia_e13":"../assets/char/sia_e13.webp","sia_e14":"../assets/char/sia_e14.webp","sia_e15":"../assets/char/sia_e15.webp","sia_e16":"../assets/char/sia_e16.webp","sia_e19":"../assets/char/sia_e19.webp","sia_e20":"../assets/char/sia_e20.webp","sia_e24":"../assets/char/sia_e24.webp","x1_e01":"../assets/char/x1_e01.webp","x1_e03":"../assets/char/x1_e03.webp","x1_e04":"../assets/char/x1_e04.webp","x1_e09":"../assets/char/x1_e09.webp","x1_e13":"../assets/char/x1_e13.webp","x1_e15":"../assets/char/x1_e15.webp","x1_e16":"../assets/char/x1_e16.webp","x1_e24":"../assets/char/x1_e24.webp","x2_e01":"../assets/char/x2_e01.webp","x2_e03":"../assets/char/x2_e03.webp","x2_e04":"../assets/char/x2_e04.webp","x2_e09":"../assets/char/x2_e09.webp","x2_e13":"../assets/char/x2_e13.webp","x2_e15":"../assets/char/x2_e15.webp","x2_e16":"../assets/char/x2_e16.webp","x2_e24":"../assets/char/x2_e24.webp","x3_e01":"../assets/char/x3_e01.webp","x3_e03":"../assets/char/x3_e03.webp","x3_e04":"../assets/char/x3_e04.webp","x3_e09":"../assets/char/x3_e09.webp","x3_e13":"../assets/char/x3_e13.webp","x3_e15":"../assets/char/x3_e15.webp","x3_e16":"../assets/char/x3_e16.webp","x3_e24":"../assets/char/x3_e24.webp"};window.SPRITE_ALIAS={asst_smile:"asst_e13",fly_clip:"fly_e13",robo_smile:"robo_e13",sia_smile:"sia_e13",moa_smile:"moa_e13",x1_hint:"x1_e13",x2_hint:"x2_e13",x3_hint:"x3_e13"};
+/* common.js — 두 편이 함께 쓰는 공용 모듈 (ai-lab-explainer 12-3 대응)
+   도우미 → 캐릭터(Cast) → 루프(보이는 캔버스만) → 도장 → 용어(Gloss) → 학습 도우미(Study) → 3D 지형(Surf3D) → 2D 그래프(plot) */
+var U=(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s);}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function cssv(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim();}
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function fmt(x,d){if(x==null||!isFinite(x))return '—';return Number(x).toFixed(d==null?3:d);}
+function clamp(x,a,b){return Math.max(a,Math.min(b,x));}
+
+/* ── 캐릭터 ── */
+var BASE={doc:'doc_front',asst:'asst_smile',fly:'fly_clip',robo:'robo_smile',sia:'sia_smile',moa:'moa_smile',x1:'x1_hint',x2:'x2_hint',x3:'x3_hint'};
+function spr(k){var A=window.SPRITE_ALIAS||{},S=window.SPRITE||{};var a=A[k]||k;if(S[a])return S[a];var who=k.split('_')[0];var b=A[BASE[who]]||BASE[who];return S[b]||'';}
+var NAMES={doc:'박사',asst:'조수 하루',fly:'초파리 연구원',robo:'주판봇',sia:'인턴 시아',moa:'인턴 모아',x1:'미공개',x2:'미공개',x3:'미공개'};
+function say(who,key,text,right){return '<div class="say'+(right?' right':'')+'" data-who="'+who+'"><img class="who" data-who="'+who+'" data-mood="'+key+'" src="'+spr(key)+'" alt="" aria-hidden="true"><div><b class="name">'+NAMES[who]+'</b><p>'+text+'</p></div></div>';}
+function dialogues(DLG){$$('[data-dlg]').forEach(function(el){var d=DLG[el.dataset.dlg];if(!d)return;el.innerHTML=d.map(function(x,i){return say(x[0],x[1],x[2],i%2===1);}).join('');});}
+function fillImgs(){$$('img[data-mood]').forEach(function(im){if(!im.getAttribute('src'))im.src=spr(im.dataset.mood);});}
+function setMood(img,key){if(!img)return;if(reduce){img.src=spr(key);img.dataset.mood=key;return;}img.style.transition='opacity .2s';img.style.opacity=0;setTimeout(function(){img.src=spr(key);img.dataset.mood=key;img.style.opacity=1;},200);}
+
+/* ── 루프: requestAnimationFrame 하나, 보이는 캔버스만 ── */
+var items=[],last=0;
+function reg(el,fn){var it={el:el,fn:fn,vis:true};items.push(it);if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){it.vis=e.isIntersecting;});},{rootMargin:'120px'}).observe(el);}return it;}
+function tick(t){var dt=Math.min(0.05,(t-last)/1000||0);last=t;for(var i=0;i<items.length;i++){var it=items[i];if(it.vis)it.fn(dt);}requestAnimationFrame(tick);}
+function drawAll(){items.forEach(function(it){it.fn(0);});}
+function start(){drawAll();requestAnimationFrame(tick);var to;window.addEventListener('resize',function(){clearTimeout(to);to=setTimeout(drawAll,120);});}
+
+function setup(cv){var r=cv.getBoundingClientRect();var dpr=Math.min(2,window.devicePixelRatio||1);var w=Math.max(260,r.width||cv.parentNode.clientWidth||600),h=r.height||260;
+  if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);}
+  var g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);return {g:g,w:w,h:h};}
+function grid24(g,w,h){g.strokeStyle='rgba(22,33,43,.05)';g.lineWidth=1;g.beginPath();for(var x=0;x<w;x+=24){g.moveTo(x+.5,0);g.lineTo(x+.5,h);}for(var y=0;y<h;y+=24){g.moveTo(0,y+.5);g.lineTo(w,y+.5);}g.stroke();}
+function stamp(g,w,text){g.save();g.font='600 11px '+cssv('--font');var tw=g.measureText(text).width+12;g.fillStyle='rgba(163,92,0,.08)';g.fillRect(w-tw-8,8,tw,18);g.strokeStyle='rgba(163,92,0,.7)';g.setLineDash([3,2]);g.strokeRect(w-tw-8+.5,8.5,tw-1,17);g.setLineDash([]);g.fillStyle=cssv('--amber');g.textAlign='left';g.textBaseline='middle';g.fillText(text,w-tw-2,17);g.restore();}
+function label(g,x,y,t,col,align){g.save();g.font='600 12px '+cssv('--font');g.textAlign=align||'left';g.textBaseline='middle';var tw=g.measureText(t).width;var x0=align==='center'?x-tw/2:align==='right'?x-tw:x;g.fillStyle='rgba(255,255,255,.88)';g.fillRect(x0-4,y-9,tw+8,18);g.fillStyle=col;g.fillText(t,x,y);g.restore();}
+function arrow2(g,x0,y0,x1,y1,col,w){var a=Math.atan2(y1-y0,x1-x0),L=Math.hypot(x1-x0,y1-y0);if(L<1)return;var hw=Math.min(9,L*.4);g.strokeStyle=col;g.fillStyle=col;g.lineWidth=w||2;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1-Math.cos(a)*hw*.7,y1-Math.sin(a)*hw*.7);g.stroke();g.beginPath();g.moveTo(x1,y1);g.lineTo(x1-Math.cos(a-.42)*hw,y1-Math.sin(a-.42)*hw);g.lineTo(x1-Math.cos(a+.42)*hw,y1-Math.sin(a+.42)*hw);g.closePath();g.fill();}
+
+/* ── 버튼 묶음 ── */
+function btns(host,list,cur,on){host.innerHTML='';list.forEach(function(v){var b=document.createElement('button');b.className='bt';b.type='button';b.textContent=v[1];b.setAttribute('aria-pressed',String(v[0]===cur));b.onclick=function(){$$('.bt',host).forEach(function(x){x.setAttribute('aria-pressed','false');});b.setAttribute('aria-pressed','true');on(v[0]);};host.appendChild(b);});}
+function ins(el,items){el.innerHTML=items.map(function(x){return '<p class="'+x[0]+'">'+x[1]+'</p>';}).join('');}
+
+/* ── 용어 말풍선 (11-2): 범위마다 첫 등장만 밑줄. 핵심 → 전체 → 끄기 ── */
+var GL={},CORE=[],glMode='core',tip;
+function Gloss(dict,core){GL=dict;CORE=core||[];tip=document.createElement('div');tip.id='tip';tip.setAttribute('role','tooltip');document.body.appendChild(tip);mark();
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')hide();});window.addEventListener('scroll',hide,{passive:true});}
+function hide(){if(tip)tip.style.display='none';}
+function show(el){var d=GL[el.dataset.t];if(!d)return;tip.innerHTML='<b>'+esc(d[0])+'</b><small>'+esc(d[1])+'</small><div>'+d[2]+'</div>';tip.style.display='block';var r=el.getBoundingClientRect();var x=clamp(r.left,8,window.innerWidth-316),y=r.bottom+8;if(y+140>window.innerHeight)y=Math.max(8,r.top-150);tip.style.left=x+'px';tip.style.top=y+'px';}
+function unmark(){$$('span.jt[data-gl]').forEach(function(s){s.replaceWith(document.createTextNode(s.textContent));});document.body.normalize();}
+function mark(){unmark();if(glMode==='off')return;var keys=(glMode==='core'?CORE:Object.keys(GL)).slice().sort(function(a,b){return b.length-a.length;});
+  $$('section.sec, header.hero').forEach(function(scope){var used={};
+    $$('p, li, td, .say p',scope).forEach(function(p){if(p.closest('.quiz, .ctrl, nav, .kpis, .minis, .insight, .eq, #kg, #export, button, #tb1'))return;
+      var walker=document.createTreeWalker(p,NodeFilter.SHOW_TEXT,null),nodes=[],n;while((n=walker.nextNode()))nodes.push(n);
+      nodes.forEach(function(tn){if(tn.parentNode.closest('.jt, a, b.name, math'))return;var s=tn.nodeValue;
+        for(var i=0;i<keys.length;i++){var k=keys[i];if(used[k])continue;var at=s.indexOf(k);if(at<0)continue;used[k]=1;
+          var span=document.createElement('span');span.className='jt';span.dataset.gl='1';span.dataset.t=k;span.tabIndex=0;span.textContent=k;
+          var after=tn.splitText(at);after.nodeValue=after.nodeValue.slice(k.length);tn.parentNode.insertBefore(span,after);
+          span.addEventListener('pointerenter',function(){show(this);});span.addEventListener('pointerleave',hide);span.addEventListener('focus',function(){show(this);});span.addEventListener('blur',hide);
+          span.addEventListener('click',function(e){e.stopPropagation();tip.style.display==='block'?hide():show(this);});break;}});});});}
+
+/* ── 학습 도우미 (11-3, 11-4) ── */
+var Q={},got={},nQ=0;
+function Study(o){Q=o.quiz||{};nQ=0;Object.keys(Q).forEach(function(k){nQ+=Q[k].length;});
+  var qn=0;Object.keys(Q).forEach(function(k){Q[k]=Q[k].map(function(it){var n=it.o.length,tgt=(qn++*2+1)%n,r=(tgt-it.a+n)%n,o=new Array(n);it.o.forEach(function(x,i){o[(i+r)%n]=x;});return {q:it.q,o:o,a:tgt,why:it.why,hint:it.hint};});});
+  $$('.quiz[data-quiz]').forEach(function(host){var list=Q[host.dataset.quiz]||[];host.innerHTML='';list.forEach(function(it,qi){var box=document.createElement('div');box.style.marginBottom='10px';
+    box.innerHTML='<div class="q">Q. '+it.q+'</div><div class="opts"></div><div class="fb" aria-live="polite"></div>';var ops=$('.opts',box),fb=$('.fb',box),id=host.dataset.quiz+qi;
+    it.o.forEach(function(t,oi){var b=document.createElement('button');b.className='bt';b.type='button';b.innerHTML=t;b.onclick=function(){$$('button',ops).forEach(function(x){x.classList.remove('ok','no');});
+      if(oi===it.a){b.classList.add('ok');fb.className='fb ok';fb.innerHTML='맞았어요. '+it.why;got[id]=1;}else{b.classList.add('no');fb.className='fb no';fb.innerHTML='힌트: '+it.hint;}upd();};ops.appendChild(b);});host.appendChild(box);});});
+  var st=document.createElement('div');st.id='study';st.innerHTML='<span id="st-t"></span><button type="button" id="st-g">밑줄: 핵심</button>';document.body.appendChild(st);
+  $('#st-g').onclick=function(){glMode=glMode==='core'?'all':glMode==='all'?'off':'core';this.textContent='밑줄: '+{core:'핵심',all:'전체',off:'끄기'}[glMode];mark();};
+  var pr=document.createElement('div');pr.id='prog';document.body.appendChild(pr);
+  function upd(){var h=document.documentElement,p=h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight);pr.style.width=(p*100).toFixed(1)+'%';$('#st-t').textContent='읽은 곳 '+Math.round(p*100)+'% · 퀴즈 '+Object.keys(got).length+'/'+nQ;}
+  window.addEventListener('scroll',upd,{passive:true});upd();}
+
+/* ── 색: 낮은 곳 남청 → 청록 → 연두 → 노랑 → 빨강 ── */
+var STOPS=[[0,[29,59,107]],[.25,[47,143,166]],[.45,[79,195,201]],[.65,[155,226,176]],[.82,[241,182,70]],[1,[240,96,77]]];
+function cmap(t,a){t=clamp(t,0,1);for(var i=1;i<STOPS.length;i++){if(t<=STOPS[i][0]){var s0=STOPS[i-1],s1=STOPS[i],u=(t-s0[0])/(s1[0]-s0[0]);var c=s0[1].map(function(v,j){return Math.round(v+(s1[1][j]-v)*u);});return 'rgba('+c[0]+','+c[1]+','+c[2]+','+(a==null?1:a)+')';}}return 'rgb(240,96,77)';}
+
+/* ── 3D 지형 (Canvas 2D, 외부 라이브러리 없음) ──
+   좌표: 가로축 x(=w₁), 세로축 y(=w₂), 높이 z(=오차). 화면은 끌어서 돌린다. */
+function Surf3D(cv,o){var S=this;S.cv=cv;S.o=o;S.yaw=o.yaw==null?-0.75:o.yaw;S.pitch=o.pitch==null?0.62:o.pitch;S.ov=[];S.dirty=true;S.sel=null;
+  S.setF(o.f,o.xr,o.yr,o.zr);
+  var drag=null;cv.addEventListener('pointerdown',function(e){drag={x:e.clientX,y:e.clientY,yaw:S.yaw,pitch:S.pitch,moved:false};cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing';});
+  cv.addEventListener('pointermove',function(e){if(!drag)return;var dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>3)drag.moved=true;S.yaw=drag.yaw+dx*0.008;S.pitch=clamp(drag.pitch+dy*0.006,0.08,1.5);S.dirty=true;});
+  function up(e){if(drag&&!drag.moved&&S.o.onPick){var r=cv.getBoundingClientRect();S.o.onPick(S.pick(e.clientX-r.left,e.clientY-r.top));}drag=null;cv.style.cursor='grab';}
+  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',function(){drag=null;});
+  cv.setAttribute('role','img');cv.tabIndex=0;
+  cv.addEventListener('keydown',function(e){var k=e.key,d=0.12;if(k==='ArrowLeft')S.yaw-=d;else if(k==='ArrowRight')S.yaw+=d;else if(k==='ArrowUp')S.pitch=clamp(S.pitch+d,0.08,1.5);else if(k==='ArrowDown')S.pitch=clamp(S.pitch-d,0.08,1.5);else return;e.preventDefault();S.dirty=true;});
+  if(o.views!==false&&cv.parentNode){var vb=document.createElement('div');vb.className='vbtns';vb.setAttribute('role','group');vb.setAttribute('aria-label','3D 시점 바꾸기');
+    [['비스듬히',-0.75,0.62],['하늘에서',0,1.5],['낮게',-0.9,0.22],['왼쪽으로 돌리기','L'],['오른쪽으로 돌리기','R']].forEach(function(v){var b=document.createElement('button');b.type='button';b.className='bt';b.textContent=v[0];
+      b.onclick=function(){if(v[1]==='L')S.yaw-=0.35;else if(v[1]==='R')S.yaw+=0.35;else{S.yaw=v[1];S.pitch=v[2];}S.dirty=true;};vb.appendChild(b);});
+    var tip=document.createElement('span');tip.className='glabel';tip.style.alignSelf='center';tip.textContent='· 그림을 누른 뒤 화살표 키로도 돌릴 수 있어요';vb.appendChild(tip);
+    var host=cv.parentNode.closest('.twin')||cv.parentNode;if(host.nextElementSibling&&host.nextElementSibling.classList.contains('vbtns-wrap'))host=host.nextElementSibling;var w=document.createElement('div');w.className='vbtns-wrap';w.appendChild(vb);host.insertAdjacentElement('afterend',w);}
+  reg(cv,function(dt){if(S.o.onTick)S.o.onTick(dt);if(S.dirty||dt===0){S.draw();S.dirty=false;}});}
+Surf3D.prototype.setF=function(f,xr,yr,zr){var S=this,n=S.o.n||30;S.f=f;S.xr=xr||S.xr;S.yr=yr||S.yr;S.n=n;var Z=[],mn=Infinity,mx=-Infinity;
+  for(var j=0;j<=n;j++){var row=[];for(var i=0;i<=n;i++){var x=S.xr[0]+(S.xr[1]-S.xr[0])*i/n,y=S.yr[0]+(S.yr[1]-S.yr[0])*j/n,z=f(x,y);if(!isFinite(z))z=NaN;row.push(z);if(isFinite(z)){mn=Math.min(mn,z);mx=Math.max(mx,z);}}Z.push(row);}
+  S.Z=Z;S.zr=zr||[mn,mx];if(S.zr[1]-S.zr[0]<1e-9)S.zr=[S.zr[0]-1,S.zr[1]+1];S.dirty=true;};
+Surf3D.prototype.nz=function(z){var r=this.zr;return clamp((z-r[0])/(r[1]-r[0]),-0.05,1.15);};
+Surf3D.prototype.P=function(x,y,z){var S=this,X=(x-S.xr[0])/(S.xr[1]-S.xr[0])*2-1,Y=(y-S.yr[0])/(S.yr[1]-S.yr[0])*2-1,Zh=(S.nz(z)-0.5)*(S.o.zs||1.1);
+  var c=Math.cos(S.yaw),s=Math.sin(S.yaw),rx=X*c-Y*s,ry=X*s+Y*c;var cp=Math.cos(S.pitch),sp=Math.sin(S.pitch);
+  /* 화면 y: 높을수록 위, 멀수록 위 · 깊이: 멀고 낮을수록 큼 */
+  return [S.cx+rx*S.sc,S.cy+(-Zh*cp-ry*sp)*S.sc,ry*cp-Zh*sp];};
+Surf3D.prototype.P0=function(x,y){return this.P(x,y,this.zr[0]-(this.zr[1]-this.zr[0])*0.0);};
+Surf3D.prototype.draw=function(){var S=this,R=setup(S.cv),g=R.g,w=R.w,h=R.h;S.w=w;S.h=h;S.cx=w/2;S.cy=h*0.53;S.sc=Math.min(w*0.34,h*0.40)*(S.o.zoom||1);grid24(g,w,h);
+  var n=S.n,Z=S.Z,pts=[],i,j;for(j=0;j<=n;j++){var row=[];for(i=0;i<=n;i++){var x=S.xr[0]+(S.xr[1]-S.xr[0])*i/n,y=S.yr[0]+(S.yr[1]-S.yr[0])*j/n;row.push(isFinite(Z[j][i])?S.P(x,y,Math.min(Z[j][i],S.zr[1]+(S.zr[1]-S.zr[0])*.15)):null);}pts.push(row);}
+  /* 바닥: 등고선 지도(그림자) */
+  var fl=S.o.floor!==false;if(fl){for(j=0;j<n;j++)for(i=0;i<n;i++){var zz=(Z[j][i]+Z[j][i+1]+Z[j+1][i]+Z[j+1][i+1])/4;if(!isFinite(zz))continue;var x0=S.xr[0]+(S.xr[1]-S.xr[0])*i/n,x1=S.xr[0]+(S.xr[1]-S.xr[0])*(i+1)/n,y0=S.yr[0]+(S.yr[1]-S.yr[0])*j/n,y1=S.yr[0]+(S.yr[1]-S.yr[0])*(j+1)/n;
+      var a=S.P(x0,y0,S.zr[0]),b=S.P(x1,y0,S.zr[0]),c=S.P(x1,y1,S.zr[0]),d=S.P(x0,y1,S.zr[0]);var lv=S.nz(zz);g.fillStyle=cmap(lv,0.28);g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.lineTo(c[0],c[1]);g.lineTo(d[0],d[1]);g.closePath();g.fill();}
+    if(S.o.contours!==false){var levels=S.o.levels||12;g.lineWidth=1;for(var L=1;L<levels;L++){var zl=S.zr[0]+(S.zr[1]-S.zr[0])*Math.pow(L/levels,S.o.cpow||1.6);g.strokeStyle=cmap(L/levels,0.55);g.beginPath();
+      for(j=0;j<n;j++)for(i=0;i<n;i++){var q=[Z[j][i],Z[j][i+1],Z[j+1][i+1],Z[j+1][i]],P2=[[i,j],[i+1,j],[i+1,j+1],[i,j+1]],seg=[];for(var e=0;e<4;e++){var za=q[e],zb=q[(e+1)%4];if((za-zl)*(zb-zl)<0){var u=(zl-za)/(zb-za),pa=P2[e],pb=P2[(e+1)%4];seg.push([pa[0]+(pb[0]-pa[0])*u,pa[1]+(pb[1]-pa[1])*u]);}}
+        if(seg.length>=2){var s0=S.P(S.xr[0]+(S.xr[1]-S.xr[0])*seg[0][0]/n,S.yr[0]+(S.yr[1]-S.yr[0])*seg[0][1]/n,S.zr[0]),s1=S.P(S.xr[0]+(S.xr[1]-S.xr[0])*seg[1][0]/n,S.yr[0]+(S.yr[1]-S.yr[0])*seg[1][1]/n,S.zr[0]);g.moveTo(s0[0],s0[1]);g.lineTo(s1[0],s1[1]);}}g.stroke();}}}
+  /* 축 */
+  var ax=S.o.axes||['w₁','w₂','오차'],o0=S.P(S.xr[0],S.yr[0],S.zr[0]),ex=S.P(S.xr[1],S.yr[0],S.zr[0]),ey=S.P(S.xr[0],S.yr[1],S.zr[0]),ez=S.P(S.xr[0],S.yr[0],S.zr[1]);
+  arrow2(g,o0[0],o0[1],ex[0],ex[1],cssv('--eye'),1.5);arrow2(g,o0[0],o0[1],ey[0],ey[1],cssv('--terrain'),1.5);arrow2(g,o0[0],o0[1],ez[0],ez[1],'rgba(22,33,43,.6)',1.5);
+  /* 곡면: 먼 조각부터 */
+  if(S.o.surface!==false){var quads=[];for(j=0;j<n;j++)for(i=0;i<n;i++){var A=pts[j][i],B=pts[j][i+1],C=pts[j+1][i+1],D=pts[j+1][i];if(!A||!B||!C||!D)continue;var z4=(Z[j][i]+Z[j][i+1]+Z[j+1][i+1]+Z[j+1][i])/4;quads.push([(A[2]+B[2]+C[2]+D[2])/4,A,B,C,D,z4]);}
+    quads.sort(function(a,b){return b[0]-a[0];});var al=S.o.alpha==null?0.86:S.o.alpha;g.lineWidth=0.6;
+    quads.forEach(function(q){g.beginPath();g.moveTo(q[1][0],q[1][1]);g.lineTo(q[2][0],q[2][1]);g.lineTo(q[3][0],q[3][1]);g.lineTo(q[4][0],q[4][1]);g.closePath();g.fillStyle=cmap(S.nz(q[5]),al);g.fill();g.strokeStyle='rgba(22,33,43,.22)';g.stroke();});}
+  label(g,ex[0]+6,ex[1],ax[0],cssv('--eye'));label(g,ey[0]+6,ey[1],ax[1],cssv('--terrain'));label(g,ez[0]+6,ez[1]-4,ax[2],cssv('--text'));
+  /* 덧그림 */
+  S.ov.forEach(function(fn){fn(g,S);});
+  if(S.o.stamp)stamp(g,w,S.o.stamp);
+  if(S.o.aria)S.cv.setAttribute('aria-label',S.o.aria);};
+Surf3D.prototype.line3=function(g,pts,col,wd,dash){var S=this;g.strokeStyle=col;g.lineWidth=wd||2;g.setLineDash(dash||[]);g.beginPath();pts.forEach(function(p,k){var q=S.P(p[0],p[1],p[2]);k?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]);});g.stroke();g.setLineDash([]);};
+Surf3D.prototype.dot3=function(g,x,y,z,col,r,ring){var q=this.P(x,y,z);g.beginPath();g.arc(q[0],q[1],r||5,0,7);g.fillStyle=col;g.fill();if(ring!==false){g.lineWidth=1.8;g.strokeStyle='#ffffff';g.stroke();}return q;};
+Surf3D.prototype.arrow3=function(g,a,b,col,wd){var p=this.P(a[0],a[1],a[2]),q=this.P(b[0],b[1],b[2]);arrow2(g,p[0],p[1],q[0],q[1],col,wd||2.4);return q;};
+/* 화면 좌표 → 바닥 위 (x,y) 근사: 바닥 격자에서 가장 가까운 점 */
+Surf3D.prototype.pick=function(px,py){var S=this,best=null,bd=1e9,n=40;for(var j=0;j<=n;j++)for(var i=0;i<=n;i++){var x=S.xr[0]+(S.xr[1]-S.xr[0])*i/n,y=S.yr[0]+(S.yr[1]-S.yr[0])*j/n,z=S.f(x,y);var q=S.P(x,y,isFinite(z)?Math.min(z,S.zr[1]):S.zr[0]);var d=(q[0]-px)*(q[0]-px)+(q[1]-py)*(q[1]-py);if(d<bd){bd=d;best=[x,y];}}return best;};
+Surf3D.prototype.view=function(yaw,pitch){this.yaw=yaw;this.pitch=pitch;this.dirty=true;};
+
+/* ── 2D 선 그래프 ──
+   o={xr,yr,logx,logy,series:[{pts:[[x,y]],color,width,dash,dots}],vlines:[{x,color,label,dash}],hlines:[...],xl,yl,stamp,xt:[...],yt:[...]} */
+function plot(cv,o){var R=setup(cv),g=R.g,w=R.w,h=R.h,Lm=46,Rm=14,T=20,B=34,W=w-Lm-Rm,H=h-T-B;grid24(g,w,h);
+  var tx=function(v){return o.logx?Math.log10(Math.max(v,1e-12)):v;},ty=function(v){return o.logy?Math.log10(Math.max(v,1e-12)):v;};
+  var x0=tx(o.xr[0]),x1=tx(o.xr[1]),y0=ty(o.yr[0]),y1=ty(o.yr[1]);
+  var X=function(v){return Lm+(tx(v)-x0)/(x1-x0)*W;},Y=function(v){return T+H-(clamp(ty(v),y0-.02*(y1-y0),y1+.02*(y1-y0))-y0)/(y1-y0)*H;};
+  g.strokeStyle=cssv('--rule');g.lineWidth=1;g.beginPath();g.moveTo(Lm,T);g.lineTo(Lm,T+H);g.lineTo(Lm+W,T+H);g.stroke();
+  g.fillStyle=cssv('--muted');g.font='11.5px '+cssv('--font');g.textAlign='center';(o.xt||[]).forEach(function(t){var px=X(t);g.fillRect(px,T+H,1,4);g.fillText(o.xf?o.xf(t):String(t),px,T+H+16);});
+  g.textAlign='right';g.textBaseline='middle';(o.yt||[]).forEach(function(t){var py=Y(t);g.fillRect(Lm-4,py,4,1);g.fillText(o.yf?o.yf(t):String(t),Lm-7,py);});g.textBaseline='alphabetic';
+  if(o.xl){g.textAlign='right';g.fillText(o.xl,Lm+W,h-4);} if(o.yl){g.textAlign='left';g.fillText(o.yl,4,12);}
+  (o.hlines||[]).forEach(function(l){var py=Y(l.y);g.strokeStyle=l.color;g.setLineDash(l.dash||[4,4]);g.beginPath();g.moveTo(Lm,py);g.lineTo(Lm+W,py);g.stroke();g.setLineDash([]);if(l.label){if(l.left)label(g,Lm+8,py-11,l.label,l.color,'left');else label(g,Lm+W-4,py-11,l.label,l.color,'right');}});
+  (o.vlines||[]).forEach(function(l){var px=X(l.x);g.strokeStyle=l.color;g.setLineDash(l.dash||[4,4]);g.beginPath();g.moveTo(px,T);g.lineTo(px,T+H);g.stroke();g.setLineDash([]);if(l.label){if(px>Lm+W*0.72)label(g,px-6,T+10+(l.dy||0),l.label,l.color,'right');else label(g,px+6,T+10+(l.dy||0),l.label,l.color);}});
+  (o.series||[]).forEach(function(s){g.strokeStyle=s.color;g.lineWidth=s.width||2;g.setLineDash(s.dash||[]);g.beginPath();var st=false;s.pts.forEach(function(p){if(!isFinite(p[1])){st=false;return;}var px=X(p[0]),py=Y(p[1]);st?g.lineTo(px,py):g.moveTo(px,py);st=true;});g.stroke();g.setLineDash([]);
+    if(s.dots)s.pts.forEach(function(p){if(!isFinite(p[1]))return;g.beginPath();g.arc(X(p[0]),Y(p[1]),s.dots,0,7);g.fillStyle=s.color;g.fill();});
+    if(s.name){var lp=s.pts[s.pts.length-1];if(lp&&isFinite(lp[1]))label(g,clamp(X(lp[0])-4,Lm+40,Lm+W-4),clamp(Y(lp[1])+(s.ndy||-12),T+8,T+H-8),s.name,s.color,'right');}});
+  if(o.stamp)stamp(g,w,o.stamp);if(o.aria)cv.setAttribute('aria-label',o.aria);return {X:X,Y:Y,g:g,w:w,h:h};}
+
+/* ── 대결 (6-2): 결과 보기 전에는 승패를 짐작할 수 없는 표정만 ── */
+function Duel(o){var host=$(o.el),pred=null;
+  $$('[data-pred]',host).forEach(function(b){b.onclick=function(){pred=b.dataset.pred;$$('[data-pred]',host).forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});};});
+  var res=$('.duel-res',host),go=$('[data-go]',host),close=$('[data-close]',host);
+  go.onclick=function(){var r=o.run();res.hidden=false;o.show(r,pred);go.hidden=true;close.hidden=false;};
+  close.onclick=function(){res.hidden=true;go.hidden=false;close.hidden=true;o.reset&&o.reset();};}
+
+/* ── 3D 공간 (3편): x·y·z 세 축이 모두 공간 축인 상자. 화살표 밭·점·선을 그린다 ──
+   o={L:축 반길이, axes:['x','y','z'], yaw, pitch, zoom, stamp, aria, onTick, views, ticks} · S.ov에 덧그림 함수를 넣는다 */
+function Space3D(cv,o){var S=this;S.cv=cv;S.o=o||{};S.L=S.o.L||2;S.yaw=S.o.yaw==null?-0.6:S.o.yaw;S.pitch=S.o.pitch==null?0.42:S.o.pitch;S.ov=[];S.dirty=true;
+  var drag=null;cv.addEventListener('pointerdown',function(e){drag={x:e.clientX,y:e.clientY,yaw:S.yaw,pitch:S.pitch};cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing';});
+  cv.addEventListener('pointermove',function(e){if(!drag)return;S.yaw=drag.yaw+(e.clientX-drag.x)*0.008;S.pitch=clamp(drag.pitch+(e.clientY-drag.y)*0.006,-1.5,1.5);S.dirty=true;});
+  function up(){drag=null;cv.style.cursor='grab';}cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+  cv.setAttribute('role','img');cv.tabIndex=0;if(S.o.aria)cv.setAttribute('aria-label',S.o.aria);
+  cv.addEventListener('keydown',function(e){var k=e.key,d=0.12;if(k==='ArrowLeft')S.yaw-=d;else if(k==='ArrowRight')S.yaw+=d;else if(k==='ArrowUp')S.pitch=clamp(S.pitch+d,-1.5,1.5);else if(k==='ArrowDown')S.pitch=clamp(S.pitch-d,-1.5,1.5);else return;e.preventDefault();S.dirty=true;});
+  if(S.o.views!==false&&cv.parentNode){var vb=document.createElement('div');vb.className='vbtns';vb.setAttribute('role','group');vb.setAttribute('aria-label','3D 시점 바꾸기');
+    [['비스듬히',-0.6,0.42],['위에서 (z축을 내려다봄)',0,1.5],['앞에서 (x·z 평면)',0,0.0],['옆에서 (y·z 평면)',-Math.PI/2,0.0],['왼쪽으로 돌리기','L'],['오른쪽으로 돌리기','R']].forEach(function(v){var b=document.createElement('button');b.type='button';b.className='bt';b.textContent=v[0];
+      b.onclick=function(){if(v[1]==='L')S.yaw-=0.35;else if(v[1]==='R')S.yaw+=0.35;else{S.yaw=v[1];S.pitch=v[2];}S.dirty=true;};vb.appendChild(b);});
+    var host=cv.parentNode.closest('.twin')||cv.parentNode;var w=document.createElement('div');w.className='vbtns-wrap';w.appendChild(vb);host.insertAdjacentElement('afterend',w);}
+  reg(cv,function(dt){if(S.o.onTick)S.o.onTick(dt);if(S.dirty||dt===0){S.draw();S.dirty=false;}});}
+/* 화면 좌표 [x, y, 깊이]: 깊이가 클수록 멀다 */
+Space3D.prototype.P=function(x,y,z){var S=this,X=x/S.L,Y=y/S.L,Z=z/S.L,c=Math.cos(S.yaw),s=Math.sin(S.yaw),rx=X*c-Y*s,ry=X*s+Y*c,cp=Math.cos(S.pitch),sp=Math.sin(S.pitch);
+  return [S.cx+rx*S.sc,S.cy+(-Z*cp-ry*sp)*S.sc,ry*cp-Z*sp];};
+Space3D.prototype.draw=function(){var S=this,R=setup(S.cv),g=R.g,w=R.w,h=R.h,L=S.L;S.w=w;S.h=h;S.cx=w/2;S.cy=h*0.52;S.sc=Math.min(w*0.30,h*0.34)*(S.o.zoom||1);grid24(g,w,h);
+  /* 상자 모서리 (흐리게) */
+  var cs=[-L,L],E=[];cs.forEach(function(a){cs.forEach(function(b){E.push([[-L,a,b],[L,a,b]]);E.push([[a,-L,b],[a,L,b]]);E.push([[a,b,-L],[a,b,L]]);});});
+  g.strokeStyle='rgba(22,33,43,.13)';g.lineWidth=1;g.setLineDash([4,4]);E.forEach(function(e){var p=S.P.apply(S,e[0]),q=S.P.apply(S,e[1]);g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(q[0],q[1]);g.stroke();});g.setLineDash([]);
+  /* 바닥 격자 z = −L (옅게) */
+  if(S.o.floor!==false){g.strokeStyle='rgba(22,33,43,.06)';for(var k=-L;k<=L+1e-9;k+=L/2){var a=S.P(k,-L,-L),b=S.P(k,L,-L),c=S.P(-L,k,-L),d=S.P(L,k,-L);g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.moveTo(c[0],c[1]);g.lineTo(d[0],d[1]);g.stroke();}}
+  /* 세 축: 원점을 지나 −L → +L. x 빨강, y 청록, z 검정 */
+  var ax=S.o.axes||['x','y','z'],AC=[cssv('--eye'),cssv('--terrain'),S.o.dark?'rgba(235,240,245,.85)':'rgba(22,33,43,.75)'];
+  [[1,0,0],[0,1,0],[0,0,1]].forEach(function(u,i){var p=S.P(-L*u[0],-L*u[1],-L*u[2]),q=S.P(L*1.15*u[0],L*1.15*u[1],L*1.15*u[2]);arrow2(g,p[0],p[1],q[0],q[1],AC[i],1.6);
+    if(S.o.ticks!==false){g.fillStyle=AC[i];g.font='10.5px '+cssv('--font');g.textAlign='center';for(var t=-Math.floor(L);t<=Math.floor(L);t++){if(t===0)continue;var m=S.P(t*u[0],t*u[1],t*u[2]);g.fillRect(m[0]-1.5,m[1]-1.5,3,3);g.fillText(String(t),m[0]+(i===2?10:0),m[1]+(i===2?3:13));}}
+    label(g,q[0]+8,q[1],ax[i],AC[i]);});
+  S.ov.forEach(function(fn){fn(g,S);});
+  if(S.o.stamp)stamp(g,w,S.o.stamp);};
+Space3D.prototype.line3=function(g,pts,col,wd,dash){var S=this;g.strokeStyle=col;g.lineWidth=wd||2;g.setLineDash(dash||[]);g.beginPath();pts.forEach(function(p,k){var q=S.P(p[0],p[1],p[2]);k?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]);});g.stroke();g.setLineDash([]);};
+Space3D.prototype.dot3=function(g,x,y,z,col,r,ring){var q=this.P(x,y,z);g.beginPath();g.arc(q[0],q[1],r||5,0,7);g.fillStyle=col;g.fill();if(ring!==false){g.lineWidth=1.6;g.strokeStyle='#ffffff';g.stroke();}return q;};
+Space3D.prototype.arrow3=function(g,a,b,col,wd){var p=this.P(a[0],a[1],a[2]),q=this.P(b[0],b[1],b[2]);arrow2(g,p[0],p[1],q[0],q[1],col,wd||2.2);return q;};
+/* 바닥(z = −L)에 비친 그림자 선: 점의 높이를 읽기 쉽게 */
+Space3D.prototype.drop=function(g,x,y,z){var S=this,a=S.P(x,y,z),b=S.P(x,y,-S.L);g.save();g.setLineDash([3,3]);g.strokeStyle='rgba(22,33,43,.35)';g.lineWidth=1;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();g.restore();g.beginPath();g.arc(b[0],b[1],2.5,0,7);g.fillStyle='rgba(22,33,43,.35)';g.fill();};
+/* 화살표 밭: F(x,y,z) → [Fx,Fy,Fz]. n×n×n 격자, 먼 것부터, 길이는 scale로 맞추고 너무 긴 것은 자름 */
+Space3D.prototype.field=function(g,F,o){var S=this;o=o||{};var n=o.n||5,L=(o.R||S.L*0.85),sc=o.scale||0.35,mx=o.max||0.9,list=[];
+  for(var i=0;i<n;i++)for(var j=0;j<n;j++)for(var k=0;k<n;k++){var x=-L+2*L*i/(n-1),y=-L+2*L*j/(n-1),z=o.flat?0:-L+2*L*k/(n-1);if(o.flat&&k>0)continue;var v=F(x,y,z),m=Math.hypot(v[0],v[1],v[2]);if(!isFinite(m))continue;
+    var f=sc,len=m*sc;if(len>mx)f=mx/m;if(m<1e-9)continue;var b=[x+v[0]*f,y+v[1]*f,z+v[2]*f];list.push([S.P(x,y,z)[2],[x,y,z],b,m]);}
+  list.sort(function(a,b){return b[0]-a[0];});
+  list.forEach(function(it){var d=(it[0]+1.5)/3,al=clamp(0.95-d*0.55,0.3,0.95);var col=o.color?o.color(it[3],al):'rgba(15,127,134,'+al.toFixed(2)+')';S.arrow3(g,it[1],it[2],col,o.wd||1.6);});};
+Space3D.prototype.view=function(yaw,pitch){this.yaw=yaw;this.pitch=pitch;this.dirty=true;};
+
+return {$:$,$$:$$,esc:esc,cssv:cssv,reduce:reduce,fmt:fmt,clamp:clamp,spr:spr,say:say,dialogues:dialogues,fillImgs:fillImgs,setMood:setMood,reg:reg,start:start,drawAll:drawAll,setup:setup,grid24:grid24,stamp:stamp,label:label,arrow2:arrow2,btns:btns,ins:ins,Gloss:Gloss,Study:Study,cmap:cmap,Surf3D:Surf3D,Space3D:Space3D,plot:plot,Duel:Duel,NAMES:NAMES};
+})();
+/* 게임의 경제학 공용: 이름, 배역 카드, 경주 화면, 막대 */
+U.NAMES.asst='하루 · 기획';U.NAMES.sia='시아 · 데이터';U.NAMES.moa='모아 · 고객 담당';U.NAMES.robo='주판봇 · 수익 담당';U.NAMES.fly='초파리 · 이용자 보호';U.NAMES.art='작화선생 · 디자이너';
+U.NAMES.x1='X1 · 꾸준파 손님';U.NAMES.x2='X2 · 한방파 손님';U.NAMES.x3='X3 · 계산파 손님';
+var LAB=(function(){'use strict';var $=U.$;
+function cards(el,list){el.innerHTML=list.map(function(c){return '<div class="castc" style="--cc:var(--c-'+c[0]+')"><img src="'+U.spr(c[0]+'_'+c[1])+'" alt=""><div><b>'+c[2]+'</b><p>'+c[3]+'</p></div></div>';}).join('');}
+function bars(el,rows,mx){mx=mx||Math.max.apply(null,rows.map(function(r){return Math.abs(r[1]);}))||1;el.innerHTML='<div class="bars">'+rows.map(function(r){return '<div class="r"><span>'+r[0]+'</span><span class="b"><i style="width:'+Math.max(0,Math.min(100,r[1]/mx*100)).toFixed(1)+'%;background:'+r[3]+'"></i></span><b>'+r[2]+'</b></div>';}).join('')+'</div>';}
+var LT=[29.8,40.6,50.7,60.8,70.9];
+function track(el,names){function draw(pos,win,run){el.innerHTML=LT.map(function(t,i){return '<div class="trk'+(win===i?' win':'')+'" style="top:'+t+'%"><span class="sl'+(run?' hop':'')+'" style="left:calc(2% + '+((pos?pos[i]:0)*82.8).toFixed(2)+'%)"><img src="../assets/slime/slime_'+(i+1)+(win===i?'_jump':'')+'.webp" alt="'+names[i]+'"></span></div>';}).join('');}
+  draw();return {run:function(h,len,win,done){var k=0,step=Math.max(1,Math.ceil(h.length/32));if(U.reduce){draw(h[h.length-1].map(function(v){return Math.min(1,v/len);}),win);done();return;}draw(null,null,true);var S=el.querySelectorAll('.sl');
+    (function go(){k=Math.min(h.length-1,k+step);h[k].forEach(function(v,i){S[i].style.left='calc(2% + '+(Math.min(1,v/len)*82.8).toFixed(2)+'%)';});if(k<h.length-1)setTimeout(go,95);else setTimeout(function(){draw(h[k].map(function(v){return Math.min(1,v/len);}),win);done();},160);})();}};}
+return {cards:cards,bars:bars,track:track};})();
+
+/* 슬라임 경주장 경영 엔진 — 2장 「배당은 얼마로 하나」
+   경주 규칙은 ai_game_lab ⑤ 슬라임 레이스와 같다(결승선 30, 숨은 빠르기, 그날 상태). 달라진 점: 상태는 손님에게 보이지 않고,
+   역전 바람(comeback)을 넣으면 뒤처진 슬라임이 그 거리만큼 더 빨리 뛴다. 페이지와 code/check_ch02.js가 함께 쓴다. */
+var EC=(function(){
+'use strict';
+function RNG(seed){var s=(seed>>>0)||1;return function(){s^=s<<13;s>>>=0;s^=s>>17;s^=s<<5;s>>>=0;return s/4294967296;};}
+var SL=[{name:'말랑이',base:1.00,old:2.6},{name:'퐁당이',base:0.98,old:3.6},{name:'몽글이',base:0.965,old:5.6},{name:'쫀득이',base:0.95,old:6.2},{name:'출렁이',base:0.93,old:8.4}];
+var CM=[1.035,1.0,0.965],LEN=30,WIND=[0,6,18]; /* 없음·약·강 */
+function race(R,wind,track){R=R||Math.random;var d=[0,0,0,0,0],c=d.map(function(){var x=R();return x<.25?0:x<.75?1:2;}),h=track?[d.slice()]:null,lead=0;
+  for(var t=0;t<400;t++){var nl=0;for(var i=0;i<5;i++){var b=1+(wind||0)*(lead-d[i])/LEN;d[i]+=SL[i].base*CM[c[i]]*b*(0.1+1.8*R());}
+    for(i=0;i<5;i++)nl=Math.max(nl,d[i]);lead=nl;if(track)h.push(d.slice());if(lead>=LEN)break;}
+  return {win:d.indexOf(lead),hist:h};}
+function odds(p,ret){return p.map(function(q){return Math.round(ret/q*10)/10;});}
+function draw(p,R){var x=R(),s=0;for(var i=0;i<5;i++){s+=p[i];if(x<s)return i;}return 4;}
+/* 손님 세 부류: 0 꾸준파(X1) 가장 자주 이기는 슬라임·8번 내리 지면 귀가, 1 한방파(X2) 배당이 가장 큰 슬라임, 2 계산파(X3) 몫이 가장 큰 슬라임·저마다 정한 한도(0.60~0.95)보다 몫이 작으면 안 함 */
+function pick(k,p,o){var b=0,f=k===0?function(i){return p[i];}:k===1?function(i){return o[i];}:function(i){return p[i]*o[i];};for(var i=1;i<5;i++)if(f(i)>f(b)+1e-12)b=i;return b;}
+var BUD=20,MAXR=40,STREAK=8,FL=[0.60,0.95];
+/* 하루: 쿠키 20개로 시작, 한 번에 1개, 많아야 40번. gold>0이면 그 확률로 배당 ×3(황금 경주), 평소 배당은 그만큼 낮춘다 */
+function day(k,p,o,R,gold,floor){var i=pick(k,p,o);if(k===2&&p[i]*o[i]<(floor||0))return {n:0,net:0,bust:0,refuse:1,hits:0};
+  var c=BUD,n=0,ls=0,hits=0,g=gold||0,m=1/(1+2*g);while(c>=1&&n<MAXR){c-=1;n++;if(draw(p,R)===i){c+=o[i]*m*(g&&R()<g?3:1);ls=0;hits++;}else{ls++;if(k===0&&ls>=STREAK)break;}}
+  return {n:n,net:BUD-c,bust:c<1?1:0,refuse:0,hits:hits};}
+/* 다시 올 확률 = 바닥 + 즐긴 경주 수 × 기울기. 40번 다 즐기면 셋 다 96% */
+var SENS=[[0.86,0.0025],[0.76,0.005],[0.56,0.01]];
+function back(n,s){s=SENS[s==null?1:s];return s[0]+s[1]*n;}
+/* 손님 N명을 D일 동안. 돌려줌: 첫날·기간 매출(주인이 가져간 쿠키), 30일째 남은 손님, 방문당 경주 수, 상위 10% 비중 */
+function month(ret,p,N,D,R,o,sens,gold){o=o||p.map(function(q){return ret/q;});var tot=0,first=0,left=0,rn=0,vis=0,spend=[],byk=[0,0,0],curve=new Array(D).fill(0);
+  for(var j=0;j<N;j++){var k=j%3,s=0,d=0,f=k===2?FL[0]+(FL[1]-FL[0])*R():0;for(;d<D;d++){var x=day(k,p,o,R,gold,f);vis++;rn+=x.n;s+=x.net;curve[d]+=x.net;if(d===0)first+=x.net;if(x.refuse||R()>=back(x.n,sens)){d++;break;}if(d===D-1){left++;}}
+    tot+=s;byk[k]+=s;spend.push(Math.max(0,s));}
+  spend.sort(function(a,b){return b-a;});var S=spend.reduce(function(a,b){return a+b;},0),T=spend.slice(0,Math.round(N/10)).reduce(function(a,b){return a+b;},0);
+  for(var i=1;i<D;i++)curve[i]+=curve[i-1];
+  return {first:first/N,total:tot/N,left:left/N,races:rn/vis,top10:S?T/S:0,visits:vis/N,byk:byk.map(function(v){return v/(N/3);}),curve:curve.map(function(v){return v/N;})};}
+return {RNG:RNG,SL:SL,WIND:WIND,LEN:LEN,race:race,odds:odds,draw:draw,pick:pick,day:day,back:back,month:month,BUD:BUD,MAXR:MAXR,STREAK:STREAK,FL:FL,SENS:SENS};
+})();
+if(typeof module!=='undefined')module.exports=EC;
+
+/* 효과음 — 음원 파일 없이 Web Audio로 8비트풍 소리를 만든다. 첫 클릭 뒤에만 소리가 난다(브라우저 정책). */
+var SFX=(function(){
+'use strict';
+var ctx=null,master=null,on=true;
+try{on=localStorage.getItem('ai_game_lab_sfx')!=='off';}catch(e){}
+function ac(){if(!on)return null;try{if(!ctx){var A=window.AudioContext||window.webkitAudioContext;if(!A)return null;ctx=new A();master=ctx.createGain();master.gain.value=0.55;master.connect(ctx.destination);}if(ctx.state==='suspended')ctx.resume();}catch(e){return null;}return ctx;}
+function env(g,t,a,peak,d,end){g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(Math.max(end||0.0001,0.0001),t+a+d);}
+/* 음 하나: 파형·주파수·길이·크기, 끝 주파수(미끄러짐), 떨림(비브라토) */
+function tone(o){var c=ac();if(!c)return;var t=c.currentTime+(o.at||0),os=c.createOscillator(),g=c.createGain();os.type=o.type||'square';os.frequency.setValueAtTime(o.f,t);
+  if(o.to)os.frequency.exponentialRampToValueAtTime(o.to,t+o.d);
+  if(o.vib){var l=c.createOscillator(),lg=c.createGain();l.frequency.value=o.vib;lg.gain.value=o.depth||5;l.connect(lg);lg.connect(os.frequency);l.start(t);l.stop(t+o.d+0.05);}
+  var node=os;if(o.lp){var f=c.createBiquadFilter();f.type='lowpass';f.frequency.setValueAtTime(o.lp,t);if(o.lpTo)f.frequency.linearRampToValueAtTime(o.lpTo,t+o.d*0.35),f.frequency.linearRampToValueAtTime(o.lp,t+o.d);f.Q.value=o.q||6;os.connect(f);node=f;}
+  node.connect(g);g.connect(master);env(g,t,o.a||0.005,o.v||0.2,o.d);os.start(t);os.stop(t+o.d+0.05);}
+/* 잡음(쾅·쓱) */
+function noise(o){var c=ac();if(!c)return;var t=c.currentTime+(o.at||0),n=Math.floor(c.sampleRate*o.d),b=c.createBuffer(1,n,c.sampleRate),x=b.getChannelData(0);for(var i=0;i<n;i++)x[i]=Math.random()*2-1;
+  var s=c.createBufferSource();s.buffer=b;var f=c.createBiquadFilter();f.type=o.hp?'highpass':'lowpass';f.frequency.setValueAtTime(o.f||1200,t);if(o.to)f.frequency.exponentialRampToValueAtTime(o.to,t+o.d);
+  var g=c.createGain();s.connect(f);f.connect(g);g.connect(master);env(g,t,o.a||0.004,o.v||0.3,o.d);s.start(t);s.stop(t+o.d+0.02);}
+var LIB={
+ /* 주사위 달그락 · 카드 넘기기 · 슬라임 통통 · 출발 신호 (③·④·⑤) */
+ roll:function(){for(var i=0;i<5;i++){noise({d:0.05,f:2400+i*300,v:0.18,hp:true,at:i*0.07});tone({f:300+((i*137)%5)*60,d:0.04,type:'square',v:0.05,at:i*0.07});}},
+ card:function(){noise({d:0.09,f:3000,to:900,v:0.16,hp:true});tone({f:1200,to:700,d:0.06,type:'triangle',v:0.05});},
+ hop:function(k){tone({f:220+(k||0)*40,to:440+(k||0)*40,d:0.09,type:'square',v:0.07});},
+ start:function(){[0,0.5,1.0].forEach(function(t){tone({f:440,d:0.18,type:'square',v:0.09,at:t});});tone({f:880,d:0.5,type:'square',v:0.11,at:1.5});},
+ click:function(){tone({f:880,d:0.05,type:'square',v:0.08});},
+ coin:function(k){tone({f:1318+(k||0)*60,d:0.07,type:'square',v:0.11,at:0});tone({f:1976+(k||0)*60,d:0.18,type:'square',v:0.09,at:0.06});},
+ take:function(n){for(var i=0;i<n;i++)(function(i){var c=ac();if(!c)return;tone({f:1318+i*120,d:0.07,type:'square',v:0.1,at:i*0.12});tone({f:1976+i*120,d:0.16,type:'square',v:0.08,at:i*0.12+0.06});})(i);},
+ think:function(){[0,0.14,0.28].forEach(function(t,i){tone({f:[523,659,587][i],d:0.08,type:'square',v:0.07,at:t});});},
+ panic:function(){tone({f:700,to:350,d:0.25,type:'square',v:0.1,vib:14,depth:40});tone({f:650,to:300,d:0.25,type:'square',v:0.09,vib:14,depth:40,at:0.27});},
+ buzz:function(){tone({f:110,d:0.18,type:'sawtooth',v:0.12});tone({f:104,d:0.18,type:'square',v:0.08});},
+ slide:function(){noise({d:0.32,f:600,to:3200,v:0.12,hp:false});tone({f:330,to:520,d:0.25,type:'triangle',v:0.06});},
+ lift:function(){tone({f:523,to:784,d:0.09,type:'triangle',v:0.1});},
+ solve:function(){[523,659,784,1047].forEach(function(f,i){tone({f:f,d:0.14,type:'square',v:0.1,at:i*0.09});});tone({f:1568,d:0.5,type:'triangle',v:0.1,at:0.36});},
+ win:function(){var n=[523,659,784,1047,784,1047,1319];n.forEach(function(f,i){tone({f:f,d:i===n.length-1?0.7:0.13,type:'square',v:0.11,at:i*0.11,vib:i===n.length-1?7:0,depth:6});tone({f:f/2,d:i===n.length-1?0.7:0.13,type:'triangle',v:0.08,at:i*0.11});});
+   [0,0.08,0.16].forEach(function(t){tone({f:2637,d:0.06,type:'square',v:0.05,at:0.85+t});});},
+ /* 게임오버: 쾅! → 어두운 화음 → 처량하게 내려앉는 네 음 → 바닥으로 꺼지는 울림 */
+ gameover:function(){
+   noise({d:0.9,f:1800,to:120,v:0.5,a:0.002});
+   tone({f:55,to:38,d:1.0,type:'sine',v:0.5,a:0.003});
+   [110,130.8,155.6].forEach(function(f){tone({f:f,d:0.55,type:'square',v:0.07,a:0.003});});
+   var seq=[[196,0.42],[185,0.42],[174.6,0.42],[164.8,1.7]],t=0.6;
+   seq.forEach(function(s,i){var last=i===seq.length-1;
+     tone({f:s[0],to:last?s[0]*0.94:null,d:s[1],type:'sawtooth',v:0.3,at:t,a:0.03,lp:420,lpTo:1500,q:7,vib:last?5.5:0,depth:last?7:0});
+     tone({f:s[0]/2,d:s[1],type:'triangle',v:0.16,at:t,a:0.03});t+=s[1]+0.06;});
+   tone({f:82,to:30,d:1.6,type:'sine',v:0.35,at:t-0.9,a:0.05});
+   noise({d:1.4,f:400,to:60,v:0.12,at:t-0.9,a:0.2});}
+};
+function play(name,arg){if(!on)return;var f=LIB[name];if(f)try{f(arg);}catch(e){}}
+function toggle(){on=!on;try{localStorage.setItem('ai_game_lab_sfx',on?'on':'off');}catch(e){}if(on){ac();play('click');}return on;}
+/* 효과음 단추: 같은 class 단추를 모두 함께 갱신 */
+function bind(){var bs=document.querySelectorAll('.sfx-btn');function lab(){bs.forEach(function(b){b.textContent=on?'🔊 효과음 켜짐':'🔈 효과음 꺼짐';b.setAttribute('aria-pressed',String(on));});}
+  bs.forEach(function(b){b.onclick=function(){toggle();lab();};});lab();}
+return {play:play,toggle:toggle,bind:bind,isOn:function(){return on;}};
+})();
+
+/* game.js — ③ 다이스 · ④ 블랙잭 · ⑤ 슬라임 레이스가 함께 쓰는 게임 화면 도우미 (common.js 다음에 붙는다) */
+var GK=(function(){
+'use strict';
+var $=U.$,$$=U.$$;
+/* 플레이어 셋: 이름, 색, 표정(시작·생각·기쁨·슬픔·귀띔) */
+var WHO={asst:['조수 하루','var(--c-asst)',{start:'asst_e12',think:'asst_e09',happy:'asst_e19',sad:'asst_e24',tip:'asst_e07'}],
+ sia:['인턴 시아','var(--c-sia)',{start:'sia_e10',think:'sia_e09',happy:'sia_e16',sad:'sia_e20',tip:'sia_e07'}],
+ moa:['인턴 모아','var(--c-moa)',{start:'moa_e19',think:'moa_e09',happy:'moa_e19',sad:'moa_e24',tip:'moa_e01'}]};
+function tabs(host,list,cur,on){host.innerHTML='';list.forEach(function(it){var b=document.createElement('button');b.type='button';b.className='bt';b.textContent=it[1];b.setAttribute('aria-pressed',String(it[0]===cur));
+  b.onclick=function(){$$('button',host).forEach(function(x){x.setAttribute('aria-pressed','false');});b.setAttribute('aria-pressed','true');on(it[0]);};host.appendChild(b);});}
+function later(fn,ms){return setTimeout(fn,U.reduce?0:ms);}
+/* 등장인물 카드와 방청석 */
+function cast(list,secret){$('#castgrid').innerHTML=list.map(function(c){return '<div class="castc" style="--cc:var(--c-'+c[0]+')"><img src="'+U.spr(c[1])+'" alt="" aria-hidden="true"><div><b>'+c[2]+'</b><p>'+c[3]+'</p></div></div>';}).join('');
+  $('#secretrow').innerHTML=['x1','x2','x3'].map(function(x,i){return U.say(x,x+'_hint',secret[i]);}).join('');
+  $('#secretbtn').onclick=function(){var r=$('#secretrow');r.hidden=!r.hidden;this.setAttribute('aria-expanded',String(!r.hidden));this.textContent=r.hidden?'방청석 보기 (미공개 식구)':'방청석 닫기';};
+  U.fillImgs();}
+/* 표지: 그림 파일이 아직 없으면 임시 표지(픽셀 SVG + 캐릭터)의 빈 그림을 채운다 */
+function cover(){$$('#coverframe img[data-mood]').forEach(function(im){if(!im.getAttribute('src'))im.src=U.spr(im.dataset.mood);});}
+/* 누적 곡선 그리기(대결용): series = [{name,color,ys:[...]}] */
+function lines(cv,series,o){o=o||{};var S=U.setup(cv),g=S.g,w=S.w,h=S.h,L=44,Rr=12,T=14,B=26;U.grid24(g,w,h);
+  var n=0,lo=Infinity,hi=-Infinity;series.forEach(function(s){n=Math.max(n,s.ys.length);s.ys.forEach(function(y){if(y<lo)lo=y;if(y>hi)hi=y;});});
+  if(o.zero){lo=Math.min(lo,0);hi=Math.max(hi,0);}if(!isFinite(lo)){lo=0;hi=1;}if(hi-lo<1e-9){hi=lo+1;}var pad=(hi-lo)*0.08;lo-=pad;hi+=pad;
+  var X=function(i){return L+(w-L-Rr)*i/Math.max(1,n-1);},Y=function(v){return T+(h-T-B)*(1-(v-lo)/(hi-lo));};
+  g.fillStyle='#5b6874';g.font='11px '+U.cssv('--font');g.textAlign='right';g.textBaseline='middle';
+  for(var k=0;k<=4;k++){var v=lo+(hi-lo)*k/4;g.fillText(o.fmt?o.fmt(v):v.toFixed(0),L-6,Y(v));}
+  g.textAlign='center';g.textBaseline='top';g.fillText(o.xlab||'',L+(w-L-Rr)/2,h-B+8);
+  if(o.zero){g.strokeStyle='rgba(22,33,43,.35)';g.setLineDash([4,3]);g.beginPath();g.moveTo(L,Y(0));g.lineTo(w-Rr,Y(0));g.stroke();g.setLineDash([]);}
+  series.forEach(function(s){g.strokeStyle=s.color;g.lineWidth=2.2;g.beginPath();s.ys.forEach(function(y,i){if(i)g.lineTo(X(i),Y(y));else g.moveTo(X(i),Y(y));});g.stroke();
+    if(s.name&&s.ys.length){var last=s.ys[s.ys.length-1];U.label(g,Math.min(X(s.ys.length-1),w-60),Y(last)-10,s.name,s.color,'right');}});}
+/* 결과 장면: host(position:relative) 위에 그림 + 한 줄 + "화면 보기"·"한 판 더" */
+function result(host,o){var el=host.querySelector('.gres');if(!el){el=document.createElement('div');el.className='gres';host.appendChild(el);}
+  el.innerHTML='<img src="'+o.src+'" alt="'+U.esc(o.alt||'')+'"><div class="rbar"><b>'+o.text+'</b><button class="bt" type="button" data-k="close">'+(o.closeLabel||'화면 보기')+'</button><button class="bt primary" type="button" data-k="again">한 판 더</button></div>';
+  el.hidden=false;el.querySelector('[data-k=close]').onclick=function(){el.hidden=true;};el.querySelector('[data-k=again]').onclick=function(){el.hidden=true;if(o.again)o.again();};}
+function hideResult(host){var el=host.querySelector('.gres');if(el)el.hidden=true;}
+return {result:result,hideResult:hideResult,WHO:WHO,tabs:tabs,later:later,cast:cast,cover:cover,lines:lines};
+})();
+
+(function(){'use strict';
+var $=U.$,G=GK,PW=[[0.3221,0.2401,0.1893,0.1468,0.1017],[0.2761,0.2279,0.1971,0.1667,0.1322],[0.2488,0.2203,0.1992,0.1786,0.1532]],P=PW[0],NM=EC.SL.map(function(s){return s.name;}),OLD=EC.SL.map(function(s){return s.old;});
+var seed=function(){return EC.RNG(1+Math.floor(Math.random()*1e9));},sg=function(x,d){return (x<0?'−':'+')+Math.abs(x).toFixed(d||0);},pc=function(x,d){return (x*100).toFixed(d||0)+'%';};
+var DLG={
+hero:[['asst','asst_e12','경주장을 다시 엽니다! 그런데 배당표를 새로 만들어야 해요.'],['robo','robo_e16','간단하다! 많이 떼면 많이 번다!'],['moa','moa_e09','그러면 손님이 다시 올까요? 오늘은 세 분을 모셨어요.'],['x3','x3_e13','…배당표부터 보여 주세요.']],
+c1:[['x3','x3_e01','저는 늘 몽글이만 응원해요. 이유는… 비밀입니다.'],['sia','sia_e09','이상해요. 이 손님만 올 때마다 쿠키가 늘어서 돌아가요.']],
+c1b:[['robo','robo_e12','몽글이도 다섯 번에 한 번밖에 못 이긴다! 걱정 없다!'],['fly','fly_e09','횟수 말고 나간 쿠키를 세어 봐. 1,000번 돌려 보면 보여.']],
+c2:[['asst','asst_e08','손님 입장에서 생각해 볼게요. 어느 슬라임을 골라도 공평하면 좋겠어요.'],['sia','sia_e07','그럼 돌려줄 몫을 먼저 정하고 배당을 거꾸로 구해요.']],
+c3:[['robo','robo_e01','80%를 뗐더니 첫날 매출이 최고다! 이걸로 확정!'],['moa','moa_e20','어제 온 손님이 오늘은 거의 안 왔어요.'],['sia','sia_e10','첫날만 재서 그래요. 30일을 지내게 해 볼게요.']],
+aic:[['robo','robo_e16','AI가 50%라고 했다! 계산 끝!'],['fly','fly_e03','AI는 시킨 것만 봤어. 계산파 손님은 한 번도 안 왔는데, 그건 누가 셌지?']],
+c4:[['x1','x1_e01','저는 조금씩 자주 맞히는 게 좋아요. 계속 지면 집에 가고 싶거든요.'],['x2','x2_e16','저는 한 방이죠. 아홉 번 져도 한 번 크게 이기면 그게 오늘의 추억이에요.'],['art','art_e07','두 분이 같은 경주를 보고도 다른 경험을 하시네요. 연출도 달라야겠어요.']],
+c5:[['art','art_e08','초반에 앞선 슬라임이 그대로 이기니 밋밋해요. 뒤에서 따라잡는 장면을 넣었습니다.'],['x2','x2_e01','출렁이가 역전했어요! 요즘 자주 이기네요!'],['sia','sia_e24','잠깐만요, 쿠키 창고가 비어 가요.']],
+duel:[['robo','robo_e12','나는 70%를 뗀다! 통 크게!'],['fly','fly_e10','난 10%. 손님이 남아야 장사지.'],['sia','sia_e10','저는 AI가 30일 매출로 찾은 50%로 할게요.']],
+outro:[['art','art_e13','저는 이제 장면을 바꾸기 전에 시아에게 먼저 물어보겠습니다.'],['x3','x3_e03','구멍이 다 막혔네요. 그래도 몫을 알려 주시면 또 올게요.'],['robo','robo_e14','…첫날 매출표는 접어 두겠다.'],['fly','fly_e16','다음 장은 멈출 때야. 이긴 쿠키를 들고 집에 갈까, 한 번 더 걸까?']]};
+U.dialogues(DLG);
+LAB.cards($('#cast-u'),[['x1','e13','X1 · 꾸준파','자주 이기는 슬라임만. 8번 내리 지면 집에 가요.'],['x2','e13','X2 · 한방파','배당이 가장 큰 슬라임만. 쿠키가 떨어질 때까지.'],['x3','e13','X3 · 계산파','돌려받는 몫을 계산해요. 기준보다 작으면 안 해요.']]);
+LAB.cards($('#cast-d'),[['asst','e12','하루 · 기획','모르면 바로 묻는 기획자.'],['art','e13','작화선생 · 디자이너','경주의 장면과 손맛을 만들어요.'],['sia','e13','시아 · 데이터','가상 손님으로 실험해요.'],['moa','e13','모아 · 고객 담당','떠난 손님까지 챙겨요.'],['robo','e13','주판봇 · 수익 담당','매출을 사랑해요.'],['fly','e13','초파리 · 이용자 보호','"세어 봤어?"를 입에 달고 살아요.']]);
+$('#tmpc').insertAdjacentHTML('beforeend',[1,2,3,4,5].map(function(i){return '<img class="s" style="left:'+(14+i*11)+'%;top:'+(19+i*9)+'%" src="../assets/slime/slime_'+i+'.webp" alt="">';}).join(''));
+
+/* 1 */
+var A={i:2};G.tabs($('#a-pick'),NM.map(function(n,i){return [i,n];}),2,function(v){A.i=v;});
+function curve(i){var R=seed(),s=0,ys=[0];for(var k=1;k<=1000;k++){s+=1-(EC.draw(P,R)===i?OLD[i]:0);if(k%10===0)ys.push(s);}return ys;}
+function runA(){var ys=curve(A.i),s=ys[100],ev=1000*(1-P[A.i]*OLD[A.i]);G.lines($('#a-cv'),[{name:NM[A.i],color:s<0?'#c9302c':'#0f7f86',ys:ys}],{zero:true,xlab:'경주 1,000번 · 위로 갈수록 회사 이익'});
+  U.ins($('#a-i'),[[s<0?'r':'g','이번 1,000번에서 회사는 쿠키 <b>'+sg(s)+'개</b>.'],['a','운을 걷어 낸 평균은 '+sg(ev)+'개입니다.']]);}
+$('#a-go').onclick=runA;
+
+/* 2 */
+function tbl(o,p){return '<tr><th>슬라임</th><th>1등 할 확률</th><th>배당</th><th>돌려주는 몫</th></tr>'+NM.map(function(n,i){var e=p[i]*o[i];return '<tr><td class="nm"><img class="si" src="../assets/slime/slime_'+(i+1)+'.webp" alt="">'+n+'</td><td>'+pc(p[i],1)+'</td><td>'+o[i].toFixed(1)+'배</td><td class="'+(e>1.005?'hole':'')+'">'+e.toFixed(2)+(e>1.005?' ← 구멍':'')+'</td></tr>';}).join('');}
+var tB=LAB.track($('#b-tr'),NM),ob;function rB(){var t=+$('#b-r').value;$('#b-v').textContent=t+'%';ob=EC.odds(P,1-t/100);$('#b-t').innerHTML=tbl(ob,P);}
+$('#b-r').oninput=rB;rB();
+function raceBtn(btn,T,wind,odd,out){btn.onclick=function(){btn.disabled=true;var r=EC.race(Math.random,EC.WIND[wind()],true);SFX.play('hop',1);T.run(r.hist,EC.LEN,r.win,function(){btn.disabled=false;var o=odd()[r.win];U.ins(out,[['g','1등은 <b>'+NM[r.win]+'</b>! 쿠키 1개를 건 손님은 '+o.toFixed(1)+'개를 받습니다.']]);});};}
+raceBtn($('#b-run'),tB,function(){return 0;},function(){return ob;},$('#b-i'));
+$('#b-1000').onclick=function(){var R=seed(),s=0;for(var k=0;k<1000;k++){var i=Math.floor(R()*5);s+=1-(EC.draw(P,R)===i?ob[i]:0);}var t=+$('#b-r').value;
+  U.ins($('#b-i'),[[s<0?'r':'g','1,000명이 아무 슬라임에나 1개씩 걸었습니다. 회사에 <b>'+sg(s)+'개</b> 남았습니다.'],['a','정한 비율대로면 약 '+(t*10)+'개입니다. 차이는 운과 배당 반올림 때문입니다.']]);};
+
+/* 3 */
+var RT=[5,10,15,20,25,30,35,40,45,50,60,70,80],C={s:1,res:null};
+G.tabs($('#c-s'),[[2,'예민함'],[1,'보통'],[0,'둔감함']],1,function(v){C.s=v;C.res=null;$('#c-i').innerHTML='';blank();});
+function plotC(){var r=C.res,f=r?r.map(function(x,i){return [RT[i],x.first*10];}):[],t=r?r.map(function(x,i){return [RT[i],x.total];}):[];
+  U.plot($('#c-cv'),{xr:[0,82],yr:[0,170],xt:[0,20,40,60,80],yt:[0,50,100,150],xf:function(v){return v+'%';},xl:'떼는 비율',yl:'손님 한 명당 쿠키',series:r?[{pts:f,color:'#a35c00',dots:3,name:'첫날 매출 ×10',ndy:-14},{pts:t,color:'#0f7f86',dots:3,width:2.6,name:'30일 매출',ndy:15}]:[],aria:'떼는 비율별 매출'});}
+function blank(){plotC();}
+$('#c-go').onclick=function(){var b=this;b.disabled=true;b.textContent='실험 중…';setTimeout(function(){C.res=RT.map(function(t){return EC.month(1-t/100,P,6000,30,EC.RNG(5),null,C.s);});plotC();
+  function mx(k){var j=0;C.res.forEach(function(x,i){if(x[k]>C.res[j][k])j=i;});return j;}var f=mx('first'),t=mx('total'),l=mx('left');
+  U.ins($('#c-i'),[['a','첫날 매출 1등: <b>'+RT[f]+'%</b> 떼기'],['g','30일 매출 1등: <b>'+RT[t]+'%</b> 떼기 (남은 손님 '+pc(C.res[t].left,1)+')'],['m','남은 손님 1등: <b>'+RT[l]+'%</b> 떼기 (남은 손님 '+pc(C.res[l].left,1)+')']]);b.disabled=false;b.textContent='13가지 모두 실험';},30);};
+$('#c-r').oninput=function(){$('#c-v').textContent=this.value+'%';};$('#c-v').textContent='20%';
+function score(el,x){el.innerHTML='<div class="minis"><div class="mini g"><span>30일 매출 (한 명당)</span><b>'+x.total.toFixed(0)+'개</b></div><div class="mini a"><span>30일째 남은 손님</span><b>'+pc(x.left,1)+'</b></div><div class="mini m"><span>방문 한 번에 즐긴 경주</span><b>'+x.races.toFixed(0)+'번</b></div><div class="mini r"><span>지출 상위 10%의 비중</span><b>'+pc(x.top10)+'</b></div></div>';}
+$('#c-me').onclick=function(){score($('#c-sc'),EC.month(1-$('#c-r').value/100,P,6000,30,EC.RNG(5),null,C.s));};
+
+/* 4 */
+var Dk=0,Dg=0;G.tabs($('#d-k'),[[0,'X1 꾸준파'],[1,'X2 한방파']],0,function(v){Dk=v;});G.tabs($('#d-g'),[[0,'없음'],[0.05,'20번에 1번 ×3']],0,function(v){Dg=v;});
+$('#d-go').onclick=function(){var R=seed(),o=P.map(function(q){return .8/q;}),b=[0,0,0,0],n=0,t=0,N=2000;for(var j=0;j<N;j++){var x=EC.day(Dk,P,o,R,Dg,0),c=EC.BUD-x.net;n+=x.n;t+=x.net;b[c<1?0:c<20?1:c<40?2:3]++;}
+  LAB.bars($('#d-b'),[['쿠키를 다 잃음',b[0]/N,pc(b[0]/N),'#c9302c'],['줄었지만 남음',b[1]/N,pc(b[1]/N),'#8a97a3'],['본전~두 배 미만',b[2]/N,pc(b[2]/N),'#0f7f86'],['두 배 이상',b[3]/N,pc(b[3]/N),'#a35c00']],1);
+  U.ins($('#d-i'),[['g','한 명이 평균 '+(n/N).toFixed(0)+'번 즐기고 쿠키 '+(t/N).toFixed(1)+'개를 썼습니다. 경주 한 번당 '+(t/n).toFixed(2)+'개입니다.'],['a',Dg?'황금 경주를 넣어도 경주 한 번당 값은 약 0.2개로 같습니다. 바뀌는 것은 결과의 모양입니다.':'황금 경주를 켜고 막대가 어떻게 달라지는지 비교해 보세요.']]);};
+
+/* 5 */
+var Ew=2,Eo=0,tE=LAB.track($('#e-tr'),NM);function oe(){return EC.odds(PW[Eo?Ew:0],.8);}function rE(){$('#e-t').innerHTML=tbl(oe(),PW[Ew]);$('#e-i').innerHTML='';}
+G.tabs($('#e-w'),[[0,'없음'],[1,'약함'],[2,'강함']],2,function(v){Ew=v;rE();});G.tabs($('#e-o'),[[0,'예전 그대로'],[1,'새로 만들기']],0,function(v){Eo=v;rE();});rE();
+raceBtn($('#e-run'),tE,function(){return Ew;},oe,$('#e-i'));
+$('#e-30').onclick=function(){var x=EC.month(0,PW[Ew],6000,30,EC.RNG(5),oe(),1);U.ins($('#e-i'),[[x.total<0?'r':'g','30일 동안 손님 한 명당 <b>'+sg(x.total)+'개</b>.'],['a','부류별로 꾸준파 '+sg(x.byk[0])+', 한방파 '+sg(x.byk[1])+', 계산파 '+sg(x.byk[2])+'개입니다.']]);};
+
+/* 대결 */
+var Gp=null,T3=[['robo','주판봇 70%',.3,'#0b7a86'],['fly','초파리 10%',.9,'#c93030'],['sia','시아 50%',.5,'#5a5a6e']];G.tabs($('#g-p'),T3.map(function(x){return [x[0],x[1]];}),null,function(v){Gp=v;});
+var Gr=[];function gl(){G.lines($('#g-cv'),Gr.map(function(r,i){return {name:'',color:T3[i][3],ys:[0].concat(r.curve)};}),{zero:true,xlab:'영업일 (30일) · 손님 한 명당 누적 쿠키'});}
+$('#g-go').onclick=function(){Gr=T3.map(function(x){return EC.month(x[2],P,6000,30,EC.RNG(5),null,1);});gl();
+  function w(k){var j=0;Gr.forEach(function(r,i){if(r[k]>Gr[j][k])j=i;});return j;}var a=w('first'),b=w('total'),c=w('left');
+  $('#g-r').innerHTML='<table class="est" style="margin-top:10px"><tr><th></th><th>첫날 매출</th><th>30일 매출</th><th>남은 손님</th><th>상위 10% 비중</th></tr>'+Gr.map(function(r,i){return '<tr><td class="nm">'+T3[i][1]+'</td><td class="'+(a===i?'ok':'')+'">'+r.first.toFixed(1)+'</td><td class="'+(b===i?'ok':'')+'">'+r.total.toFixed(0)+'</td><td class="'+(c===i?'ok':'')+'">'+pc(r.left,1)+'</td><td>'+pc(r.top10)+'</td></tr>';}).join('')+'</table>'+(Gp?'<p class="score"><span>'+(Gp===T3[b][0]?'예상이 맞았습니다!':'30일 매출 1등은 '+T3[b][1]+'였습니다.')+'</span></p>':'')+U.say('asst','asst_e07','첫날은 '+T3[a][1]+', 30일 매출은 '+T3[b][1]+', 남은 손님은 '+T3[c][1]+'가 1등이에요. 누가 이겼는지는 성적표에 무엇을 적느냐에 달렸네요.');};
+
+var QZ={
+c1:[{q:'1등 할 확률 20%, 배당 6배인 슬라임의 몫은?',o:['1.2 — 회사가 손해','0.3 — 회사가 이익','6 — 회사가 큰 손해'],a:0,why:'0.2 × 6 = 1.2입니다. 쿠키 1개를 받을 때마다 평균 1.2개가 나갑니다.',hint:'확률과 배당을 곱해 보세요.'}],
+c2:[{q:'돌려줄 몫이 0.8이고 1등 할 확률이 25%면 배당은?',o:['3.2배','2.0배','4.0배'],a:0,why:'0.8 ÷ 0.25 = 3.2입니다.',hint:'100번 중 25번 맞힐 때 80개를 나눠 준다고 생각해 보세요.'}],
+c3:[{q:'첫날 매출이 가장 큰 비율을 그대로 쓰면 생기기 쉬운 일은?',o:['손님이 빨리 지쳐 30일 매출이 오히려 준다','30일 매출도 늘 가장 크다','계산파 손님이 더 자주 온다'],a:0,why:'80%를 떼면 첫날은 가장 많이 벌지만, 30일 매출은 50%보다 작았습니다.',hint:'다음 날 다시 오는 손님을 생각해 보세요.'}],
+c4:[{q:'깜짝 보상을 넣고도 전체 몫을 그대로 지키려면?',o:['평소 배당을 그만큼 낮추고 알린다','깜짝 보상 확률을 숨긴다','아무것도 바꾸지 않아도 된다'],a:0,why:'가끔 더 주는 만큼 평소에 덜 줘야 평균이 같습니다. 바뀐 규칙을 알려야 손님도 판단할 수 있습니다.',hint:'20번의 합이 22가 되었던 계산을 떠올려 보세요.'}],
+c5:[{q:'경주 연출을 바꿔 이길 확률이 달라졌다면 먼저 할 일은?',o:['확률을 다시 세고 배당표를 새로 만든다','연출을 무조건 되돌린다','매출이 줄 때까지 기다린다'],a:0,why:'표를 새로 만들면 연출도 살리고 매출도 거의 지킬 수 있었습니다.',hint:'배당은 무엇으로 나눠서 만들었나요?'}],
+duel:[{q:'"AI가 찾은 가장 좋은 비율"이라는 말을 들으면 먼저 물어볼 것은?',o:['무엇을 기준으로 가장 좋은가?','어느 회사의 AI인가?','계산이 얼마나 빨랐나?'],a:0,why:'기준을 매출로 두느냐, 남은 손님으로 두느냐에 따라 1등이 달라졌습니다.',hint:'대결표에서 1등이 몇 명이었는지 보세요.'}]};
+U.Study({quiz:QZ});U.fillImgs();SFX.bind();
+function redraw(){if(!C.res)blank();else plotC();if(Gr.length)gl();}
+G.lines($('#a-cv'),[],{zero:true,xlab:'슬라임을 고르고 "1,000번 경주"를 눌러 보세요'});G.lines($('#g-cv'),[],{zero:true,xlab:'예상을 고르고 영업을 시작해 보세요'});blank();
+var rz;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(redraw,150);});
+})();
+</script>
+<script>
+/* ai-lab-retrofit 휴대판 (색 변수가 없는 페이지에서도 동작) */
+/* ══ KG: 지식 색인(#kg) + 온톨로지·서지 꾸러미(#export) — 공용 모듈 ══
+   데이터 블록: #kg-raw(중립 JSON), #refs-csl(CSL-JSON), #page-meta, #kg-ld(빌드 때 생성)
+   외부 라이브러리 없음. 모든 내보내기는 kg-raw에서 만든다. */
+var KGX=(function(){
+'use strict';
+function $id(i){return document.getElementById(i);}
+function J(id){var e=$id(id); return e?JSON.parse(e.textContent):null;}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function el(tag,cls,html){var e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e;}
+
+var TYPE={Concept:['개념','#82b8ff'],Method:['방법','#5ee39c'],BioAnalogue:['생물 대응','#ef5b5b'],Claim:['주장','#f1b646'],
+  Question:['열린 질문','#d672d6'],Limitation:['한계','#ff9a7a'],Task:['과제','#7fe0c8'],Metric:['지표','#b9a8ff'],
+  Dataset:['데이터','#c9c4a4'],Simulation:['시뮬레이션','#8a88a8'],QuizItem:['퀴즈','#9a90c4'],Work:['문헌','#e0d7a8'],
+  Area:['영역','#eceaf3'],Topic:['주제','#9d9bb8'],Analogy:['비유','#ff86b8'],Term:['용어','#82b8ff'],
+  Theory:['이론·모형','#9ab0d0'],Assumption:['가정','#c9b8ff'],Identity:['항등식','#b8a27a'],Standard:['기준·법령','#d9a066'],
+  Account:['계정과목','#b8a27a'],Indicator:['공식 지표','#7fd1a8'],Distribution:['확률분포','#9ab0d0'],Framework:['분석 틀','#d98c6a']};
+var REL={prerequisiteOf:'먼저 알아야 함',hasLimitation:'한계',addressedBy:'해결됨',partOf:'부분',bioAnalogueOf:'생물 대응',
+  contrastsWith:'대비',supports:'뒷받침',assertedIn:'출처',evaluatedBy:'지표로 평가',evaluatedOn:'데이터로 평가',
+  demonstratedBy:'시뮬레이션',raises:'질문을 낳음',relatedTo:'관련',solves:'해결 과제',analogyOf:'비유',assesses:'퀴즈 확인',
+  broader:'상위 주제',explainedIn:'설명 위치',inspiredBy:'착상',assumes:'가정',derivedFrom:'유도됨',governedBy:'기준',
+  supersededBy:'개정으로 대체',measuredBy:'지표로 잼',appliesIn:'적용 관할'};
+function tl(t){return (TYPE[t]||[t])[0];} function tc(t){return (TYPE[t]||[0,'#9d9bb8'])[1];}
+function pn(p){return p.replace(/^lab:/,'');}
+function lab(n){return n.label?(n.label.ko||n.label.en):n.id;}
+
+/* ── 변환기 ─────────────────────────────────────────── */
+var NS='urn:lab:';
+var CTX={'@vocab':NS,lab:NS,skos:'http://www.w3.org/2004/02/skos/core#',schema:'https://schema.org/',
+  dct:'http://purl.org/dc/terms/',prov:'http://www.w3.org/ns/prov#',rdfs:'http://www.w3.org/2000/01/rdf-schema#'};
+var SKOS_T={Concept:1,Method:1,Task:1,Term:1,Limitation:1,BioAnalogue:1,Metric:1,Area:1,Topic:1,Theory:1,Assumption:1,Identity:1,Account:1,Distribution:1,Framework:1};
+var SCH_T={Work:'schema:ScholarlyArticle',Claim:'schema:Claim',Dataset:'schema:Dataset',QuizItem:'schema:Question',Question:'schema:Question',Simulation:'schema:SoftwareApplication',Standard:'schema:Legislation',Indicator:'schema:StatisticalVariable'};
+function lit(o){var a=[]; Object.keys(o||{}).forEach(function(k){ var v=o[k]; (Array.isArray(v)?v:[v]).forEach(function(x){a.push({'@value':x,'@language':k});});}); return a;}
+function toJsonLd(g,meta){
+  var graph=g.nodes.map(function(n){
+    var t=['lab:'+n.type]; if(SKOS_T[n.type])t.push('skos:Concept'); if(SCH_T[n.type])t.push(SCH_T[n.type]);
+    var o={'@id':n.id,'@type':t,'skos:prefLabel':lit(n.label)};
+    if(n.altLabel)o['skos:altLabel']=lit(n.altLabel);
+    if(n.definition)o['skos:definition']=lit(n.definition);
+    ['level','status','confidence','coverage','family','page','anchor'].forEach(function(k){ if(n[k]!=null)o['lab:'+k]=n[k];});
+    (n.match||[]).forEach(function(m){ var p=m.rel==='exact'?'skos:exactMatch':'skos:closeMatch'; (o[p]=o[p]||[]).push({'@id':m.iri});});
+    return o;});
+  var byS={}; graph.forEach(function(o){byS[o['@id']]=o;});
+  g.edges.forEach(function(e){ var s=byS[e.s]; if(!s)return; var k=e.p; (s[k]=s[k]||[]).push({'@id':e.o});
+    if(e.p==='lab:broader')(s['skos:broader']=s['skos:broader']||[]).push({'@id':e.o});
+    if(e.p==='lab:assertedIn')(s['prov:wasDerivedFrom']=s['prov:wasDerivedFrom']||[]).push({'@id':e.o});
+    if(e.p==='lab:relatedTo')(s['skos:related']=s['skos:related']||[]).push({'@id':e.o}); });
+  if(meta)graph.unshift({'@id':NS+'page/'+meta.number,'@type':['schema:LearningResource','schema:WebPage'],'schema:name':meta.title,
+    'schema:inLanguage':meta.language,'schema:dateCreated':meta.date,'schema:version':meta.version,'dct:isPartOf':meta.series,
+    'schema:about':(meta.about||[]).map(function(a){return {'@id':a};}),'schema:educationalLevel':meta.educationalLevel,
+    'schema:learningResourceType':meta.learningResourceType,'dct:source':(meta.basedOn||[]).map(function(b){return {'@id':'lab:work/'+b};})});
+  return {'@context':CTX,'@graph':graph};
+}
+function ttlS(s){return '"'+String(s).replace(/\\/g,'\\\\').replace(/"/g,'\\"').replace(/\n/g,'\\n')+'"';}
+function ttlI(id){return id.indexOf('lab:')===0?'lab:'+id.slice(4).replace(/[^A-Za-z0-9_\-]/g,function(c){return c==='/'?'_':encodeURIComponent(c).replace(/%/g,'_');}):'<'+id+'>';}
+function toTurtle(g){
+  var L=['@prefix lab: <'+NS+'> .','@prefix skos: <http://www.w3.org/2004/02/skos/core#> .','@prefix schema: <https://schema.org/> .',
+    '@prefix prov: <http://www.w3.org/ns/prov#> .',''];
+  var out={}; g.edges.forEach(function(e){(out[e.s]=out[e.s]||[]).push(e);});
+  g.nodes.forEach(function(n){
+    var P=['a lab:'+n.type+(SKOS_T[n.type]?', skos:Concept':'')];
+    Object.keys(n.label||{}).forEach(function(k){P.push('skos:prefLabel '+ttlS(n.label[k])+'@'+k);});
+    Object.keys(n.altLabel||{}).forEach(function(k){[].concat(n.altLabel[k]).forEach(function(v){P.push('skos:altLabel '+ttlS(v)+'@'+k);});});
+    Object.keys(n.definition||{}).forEach(function(k){P.push('skos:definition '+ttlS(n.definition[k])+'@'+k);});
+    if(n.status)P.push('lab:status '+ttlS(n.status)); if(n.level!=null)P.push('lab:level '+n.level);
+    if(n.anchor)P.push('lab:anchor '+ttlS(n.anchor));
+    (out[n.id]||[]).forEach(function(e){P.push(ttlI(e.p)+' '+ttlI(e.o)); if(e.p==='lab:broader')P.push('skos:broader '+ttlI(e.o));});
+    L.push(ttlI(n.id)+'\n  '+P.join(' ;\n  ')+' .\n');});
+  return L.join('\n');
+}
+function csvq(v){v=v==null?'':String(v); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
+function toNodesCsv(g){return ['id,type,label_ko,label_en,status,level,family,page,anchor,coverage,confidence'].concat(g.nodes.map(function(n){
+  return [n.id,n.type,n.label&&n.label.ko,n.label&&n.label.en,n.status,n.level,n.family,n.page,n.anchor,n.coverage,n.confidence].map(csvq).join(',');})).join('\r\n');}
+function toEdgesCsv(g){return ['source,predicate,target,anchor,confidence'].concat(g.edges.map(function(e){return [e.s,e.p,e.o,e.anchor,e.confidence].map(csvq).join(',');})).join('\r\n');}
+function toMermaid(g){
+  var keep=g.nodes.filter(function(n){return n.type!=='QuizItem'&&n.type!=='Simulation'&&n.type!=='Work';}).slice(0,40);
+  var ix={}; keep.forEach(function(n,i){ix[n.id]='n'+i;});
+  var L=['graph LR']; keep.forEach(function(n){L.push('  '+ix[n.id]+'["'+lab(n).replace(/"/g,"'")+'"]');});
+  g.edges.forEach(function(e){ if(ix[e.s]&&ix[e.o])L.push('  '+ix[e.s]+' -- '+(REL[pn(e.p)]||pn(e.p))+' --> '+ix[e.o]);});
+  return L.join('\n');
+}
+function toProvCsv(g,refs){
+  var R={}; refs.forEach(function(r){R[r.id]=r;});
+  var L=['item,kind,work,loc,confidence,verified,pageAnchor'];
+  g.nodes.forEach(function(n){(n.source||[]).forEach(function(s){ var r=R[s.ref]; var v=r&&r.lab&&r.lab.verified;
+    L.push([n.id,'node',s.ref,s.loc||'',n.confidence,v?(v.title&&v.year&&v.venue?'bib-checked':'partial'):'no',n.anchor].map(csvq).join(','));});});
+  g.edges.forEach(function(e){ if(e.p==='lab:assertedIn')L.push([e.s+' '+e.p+' '+e.o,'edge',e.o.replace('lab:work/',''),'',e.confidence,'',e.anchor].map(csvq).join(','));});
+  return L.join('\r\n');
+}
+/* CSL → BibTeX · RIS · 문장 */
+var BIBT={'article-journal':'article','paper-conference':'inproceedings','book':'book','chapter':'incollection','webpage':'misc','dataset':'misc','report':'techreport','thesis':'phdthesis','software':'misc'};
+var RIST={'article-journal':'JOUR','paper-conference':'CPAPER','book':'BOOK','chapter':'CHAP','webpage':'ELEC','dataset':'DATA','report':'RPRT','thesis':'THES','software':'COMP'};
+function names(a){return (a||[]).map(function(p){return p.literal||(p.family+(p.given?', '+p.given:''));});}
+function yr(r){return r.issued&&r.issued['date-parts']&&r.issued['date-parts'][0][0];}
+function toBib(r){var f=[],add=function(k,v){ if(v!==undefined&&v!==null&&v!=='')f.push('  '+k+' = {'+v+'}');};
+  add('title',r.title); add('author',names(r.author).map(function(n){return n==='et al.'?'others':n;}).join(' and ')); add('year',yr(r));
+  add(r.type==='article-journal'?'journal':'booktitle',r['container-title']); add('volume',r.volume); add('number',r.issue);
+  add('pages',(r.page||'').replace('-','--')); add('publisher',r.publisher); add('doi',r.DOI); add('url',r.URL);
+  if(r.lab&&r.lab.note)add('note',r.lab.note);
+  return '@'+(BIBT[r.type]||'misc')+'{'+r.id+',\n'+f.join(',\n')+'\n}';}
+function toRis(r){var L=['TY  - '+(RIST[r.type]||'GEN')],add=function(t,v){ if(v)L.push(t+'  - '+v);};
+  add('TI',r.title); names(r.author).forEach(function(n){add('AU',n);}); add('PY',yr(r)); add('T2',r['container-title']);
+  add('VL',r.volume); add('IS',r.issue); var pg=(r.page||'').split('-'); add('SP',pg[0]); add('EP',pg[1]); add('DO',r.DOI); add('UR',r.URL);
+  if(r.lab&&r.lab.note)add('N1',r.lab.note); L.push('ER  - '); return L.join('\r\n');}
+function toText(r){ var a=names(r.author), first=a[0]?a[0].split(',')[0]:''; var au=a.length>2||a.indexOf('et al.')>=0?first+' 외':a.map(function(x){return x.split(',')[0];}).join(' & ');
+  return au+' ('+(yr(r)||'연도 미상')+'). '+r.title+'. '+(r['container-title']||'')+(r.volume?', '+r.volume:'')+(r.issue?'('+r.issue+')':'')+(r.page?', '+r.page:'')+'.'+(r.DOI?' https://doi.org/'+r.DOI:'');}
+function pageBib(m){var f=['  title = {'+m.title+'}','  year = {'+m.date.slice(0,4)+'}','  howpublished = {'+m.series+' '+m.number+', v'+m.version+'}'];
+  if(m.creator&&m.creator.length&&m.creator[0].name)f.unshift('  author = {'+m.creator.map(function(c){return c.name;}).join(' and ')+'}'); if(m.url)f.push('  url = {'+m.url+'}');
+  return '@misc{lab_page_'+m.number+',\n'+f.join(',\n')+'\n}';}
+function pageRis(m){var L=['TY  - ELEC','TI  - '+m.title]; (m.creator||[]).forEach(function(c){ if(c.name)L.push('AU  - '+c.name);}); L.push('PY  - '+m.date.slice(0,4),'T2  - '+m.series,'ET  - '+m.version); if(m.url)L.push('UR  - '+m.url); L.push('ER  - '); return L.join('\r\n');}
+function pageText(m){ var who=(m.creator||[]).filter(function(c){return c.name;}).map(function(c){return c.name;}).join(', ')||'{저자}';
+  return who+' ('+m.date.slice(0,4)+'). '+m.title+'. '+m.series+' '+m.number+', v'+m.version+'.'+(m.url?' '+m.url:'');}
+
+/* ── ZIP (압축 없음) ─────────────────────────────────── */
+var CRC=(function(){var t=[],c;for(var n=0;n<256;n++){c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}
+  return function(u8){var x=0xFFFFFFFF;for(var i=0;i<u8.length;i++)x=t[(x^u8[i])&255]^(x>>>8);return (x^0xFFFFFFFF)>>>0;};})();
+function makeZip(files){
+  var enc=new TextEncoder(),parts=[],central=[],off=0;
+  function u16(v){return [v&255,(v>>8)&255];} function u32(v){return [v&255,(v>>8)&255,(v>>16)&255,(v>>>24)&255];}
+  files.forEach(function(f){var name=enc.encode(f.name),data=enc.encode(f.text),crc=CRC(data);
+    var head=[].concat(u32(0x04034b50),u16(20),u16(0x0800),u16(0),u16(0),u16(0),u32(crc),u32(data.length),u32(data.length),u16(name.length),u16(0));
+    parts.push(new Uint8Array(head),name,data);
+    central.push(new Uint8Array([].concat(u32(0x02014b50),u16(20),u16(20),u16(0x0800),u16(0),u16(0),u16(0),u32(crc),u32(data.length),u32(data.length),
+      u16(name.length),u16(0),u16(0),u16(0),u16(0),u32(0),u32(off))),name);
+    off+=head.length+name.length+data.length;});
+  var cdLen=0; central.forEach(function(c){parts.push(c); cdLen+=c.length;});
+  parts.push(new Uint8Array([].concat(u32(0x06054b50),u16(0),u16(0),u16(files.length),u16(files.length),u32(cdLen),u32(off),u16(0))));
+  return new Blob(parts,{type:'application/zip'});
+}
+/* 내려받기: claude.ai 아티팩트 안에서는 downloads 능력, 파일로 열면 일반 링크 */
+var DLP=(window.claude&&typeof window.claude.use==='function')?window.claude.use('downloads').catch(function(){return null;}):Promise.resolve(null);
+var OKX=/\.(json|txt|csv|md|zip|html|svg|pdf)$/i;
+function anchorSave(blob,name){var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name;
+  document.body.appendChild(a); a.click(); setTimeout(function(){URL.revokeObjectURL(a.href); a.remove();},800);}
+function download(blob,name){
+  return DLP.then(function(d){
+    if(!d){anchorSave(blob,name); return;}
+    var fn=OKX.test(name)?name:name+'.txt';   // .bib .ris .ttl .jsonld 은 .txt를 붙여 저장 (확장자만 지우면 원래 형식)
+    return d.save({filename:fn,data:blob}).catch(function(e){ if(e&&e.code==='declined')return;
+      if(e&&(e.code==='unavailable'||e.code==='not_granted'))anchorSave(blob,name);
+      else console.warn('저장 실패',e&&e.code);});
+  });
+}
+function dlText(text,name,type){download(new Blob([text],{type:(type||'text/plain')+';charset=utf-8'}),name);}
+
+/* ── 범위 ───────────────────────────────────────────── */
+function filterScope(KG,scope){
+  if(scope==='all')return KG;
+  var keepT={terms:{Concept:1,Method:1,BioAnalogue:1,Limitation:1,Task:1,Metric:1,Dataset:1},
+             claims:{Claim:1,Work:1},prereq:null}[scope];
+  var nodes,edges;
+  if(scope==='prereq'){ edges=KG.edges.filter(function(e){return e.p==='lab:prerequisiteOf'||e.p==='lab:hasLimitation'||e.p==='lab:addressedBy';});
+    var ids={}; edges.forEach(function(e){ids[e.s]=1;ids[e.o]=1;}); nodes=KG.nodes.filter(function(n){return ids[n.id];}); }
+  else { nodes=KG.nodes.filter(function(n){return keepT[n.type];}); var ix={}; nodes.forEach(function(n){ix[n.id]=1;});
+    if(scope==='claims'){ KG.edges.forEach(function(e){ if(e.p==='lab:supports'&&ix[e.s])ix[e.o]=2;});
+      nodes=KG.nodes.filter(function(n){return ix[n.id];}); }
+    edges=KG.edges.filter(function(e){return ix[e.s]&&(ix[e.o]||/^lab:(topic|area)\//.test(e.o));}); }
+  return {version:KG.version,page:KG.page,scope:scope,nodes:nodes,edges:edges};
+}
+function readme(meta,g,refs){
+  var un=refs.filter(function(r){var v=r.lab&&r.lab.verified; return !v||Object.keys(v).some(function(k){return !v[k];});});
+  return ['온톨로지·서지 꾸러미 — '+meta.title,'시리즈: '+meta.series+' '+meta.number+' · 버전 '+meta.version+' · 만든 날 '+meta.date,'',
+   '범위: '+(g.scope||'all')+' · 노드 '+g.nodes.length+' · 관계 '+g.edges.length+' · 문헌 '+refs.length,'',
+   '[파일]','manifest.json 목록 · page_meta.json 페이지 서지 · kg.json 중립 그래프(원본) · kg.jsonld JSON-LD · kg.ttl Turtle',
+   'nodes.csv / edges.csv 표(UTF-8 BOM) · references.csl.json 참고문헌 원본 · references.bib BibTeX · references.ris RIS',
+   'provenance.csv 주장↔문헌 대응 · mermaid.md 그림용','',
+   '[이 페이지 인용]',pageText(meta),'',
+   '[확인 필요]',(un.length?un.map(function(r){var v=r.lab.verified;return '- '+r.id+': '+Object.keys(v).filter(function(k){return !v[k];}).join(', ');}).join('\n'):'- 문헌 서지 항목 모두 확인됨'),
+   '- 주장(Claim)의 원문 위치(쪽·그림 번호)는 아직 비어 있다. 원문을 보고 provenance.csv의 loc를 채울 것.',
+   '- 페이지 저자 이름·라이선스·공개 주소는 비워 두었다. 사용자가 채워 넣을 것.','',
+   '[규칙] lab: 접두어 IRI는 '+NS+' (임시). 외부 온톨로지 ID는 확인한 것만 skos:exactMatch/closeMatch로 넣는다.',
+   '[주의] 뼈대 영역(lab:topic/*, lab:area/*)은 작성자 초안이며 공식 분류 체계가 아니다.'].join('\n');
+}
+function buildPackage(scope){
+  var KG=J('kg-raw'),REF=J('refs-csl'),META=J('page-meta'); var g=filterScope(KG,scope);
+  var used={}; g.nodes.forEach(function(n){(n.source||[]).forEach(function(s){used[s.ref]=1;}); if(n.type==='Work')used[n.id.replace('lab:work/','')]=1;});
+  var refs=scope==='all'?REF:REF.filter(function(r){return used[r.id];});
+  var files=[{name:'page_meta.json',text:JSON.stringify(META,null,2)},{name:'kg.json',text:JSON.stringify(g,null,2)},
+    {name:'kg.jsonld',text:JSON.stringify(toJsonLd(g,META),null,2)},{name:'kg.ttl',text:toTurtle(g)},
+    {name:'nodes.csv',text:'﻿'+toNodesCsv(g)},{name:'edges.csv',text:'﻿'+toEdgesCsv(g)},
+    {name:'references.csl.json',text:JSON.stringify(refs,null,2)},{name:'references.bib',text:[pageBib(META)].concat(refs.map(toBib)).join('\n\n')},
+    {name:'references.ris',text:[pageRis(META)].concat(refs.map(toRis)).join('\r\n')},{name:'provenance.csv',text:'﻿'+toProvCsv(g,refs)},
+    {name:'mermaid.md',text:'```mermaid\n'+toMermaid(g)+'\n```\n'},{name:'README.txt',text:readme(META,g,refs)}];
+  files.unshift({name:'manifest.json',text:JSON.stringify({package:'lab-kg',packageVersion:'1.0',page:META.number,pageId:KG.page,pageVersion:META.version,
+    registry:META.registry||'',created:META.date,scope:scope,counts:{nodes:g.nodes.length,edges:g.edges.length,refs:refs.length},
+    files:files.map(function(f){return f.name;})},null,2)});
+  return files;
+}
+
+/* ── 공통 화면 조각 ─────────────────────────────────── */
+var CSS='.kgx-sec{background:var(--bg,#ffffff);color:var(--text,#16212b);padding:48px 0;font-family:inherit}.kgx-sec .kgx-wrap{max-width:1080px;margin:0 auto;padding:0 16px}.kgx-sec h2{margin:0 0 6px;font-size:24px}.kgx-sec .kgx-sub{color:var(--muted,#5b6874);margin:0 0 18px}\
+\
+.kgx .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}\
+.kgx input[type=search]{flex:1 1 220px;min-width:0;background:var(--panel2,#eef2f6);border:1px solid var(--rule,#d5dbe2);color:var(--text,#16212b);border-radius:8px;padding:8px 12px;font:inherit;font-size:15px}\
+.kgx .tchip{font-size:12.5px;border-radius:999px;padding:3px 10px;border:1px solid var(--rule,#d5dbe2);background:var(--panel2,#eef2f6);color:var(--muted,#5b6874);cursor:pointer}\
+.kgx .tchip[aria-pressed=true]{color:#13141f;font-weight:700}\
+.kgx .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px}\
+@media (max-width:860px){.kgx .grid2{grid-template-columns:1fr}}\
+.kgx .list{max-height:520px;overflow:auto;border:1px solid var(--rule,#d5dbe2);border-radius:10px;background:var(--panel,#f6f8fa)}\
+.kgx .it{padding:10px 14px;border-bottom:1px solid var(--rule,#d5dbe2);cursor:pointer}\
+.kgx .it:last-child{border-bottom:0}.kgx .it:hover{background:var(--panel2,#eef2f6)}\
+.kgx .it.sel{background:var(--panel2,#eef2f6);box-shadow:inset 3px 0 0 var(--gfp,#13733a)}\
+.kgx .it .h{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}\
+.kgx .it .nm{font-weight:700}.kgx .it .en{color:var(--muted,#5b6874);font-size:13px}\
+.kgx .ty{font-size:11.5px;border-radius:5px;padding:0 6px;color:#13141f;font-weight:700;white-space:nowrap}\
+.kgx .it .df{color:#d7d4e6;font-size:14px;margin:3px 0 0}\
+.kgx .it .more{display:none;margin-top:6px;font-size:13.5px;color:var(--muted,#5b6874)}.kgx .it.sel .more{display:block}\
+.kgx .it a{color:var(--gfp,#13733a)}\
+.kgx .rel{display:inline-block;margin:2px 6px 2px 0;padding:1px 8px;border-radius:6px;background:var(--bg,#ffffff);border:1px solid var(--rule,#d5dbe2);font-size:12.5px;cursor:pointer;color:var(--text,#16212b)}\
+.kgx .gbox{position:relative;border:1px solid var(--rule,#d5dbe2);border-radius:10px;background:#101119;overflow:hidden}\
+.kgx .gbox canvas{display:block;width:100%;height:420px}\
+.kgx .legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--muted,#5b6874);margin-top:8px}\
+.kgx .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}\
+.kgx .path{display:flex;flex-wrap:wrap;gap:6px;align-items:center}\
+.kgx .path span.s{background:var(--panel2,#eef2f6);border:1px solid var(--rule,#d5dbe2);border-radius:8px;padding:4px 10px;font-size:14px}\
+.kgx .path span.a{color:var(--muted,#5b6874)}.kgx .path span.lim{border-color:var(--eye,#c9302c);color:var(--eye,#c9302c)}\
+.kgx .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}\
+.kgx .stats div{background:var(--panel,#f6f8fa);border:1px solid var(--rule,#d5dbe2);border-radius:10px;padding:10px 12px}\
+.kgx .stats b{display:block;font-size:24px;font-variant-numeric:tabular-nums}.kgx .stats span{color:var(--muted,#5b6874);font-size:13px}\
+.kgx .say{display:flex;gap:12px;align-items:flex-start;margin:6px 0 14px;background:var(--panel,#f6f8fa);border:1px solid var(--rule,#d5dbe2);border-left:4px solid var(--who,var(--c-asst,#c42a6e));border-radius:14px;padding:10px 14px}\
+.kgx .say img{flex:none;width:64px;height:64px;border-radius:10px;background:#fff;object-fit:contain}\
+.kgx .say .name{display:block;color:var(--who,var(--c-asst,#c42a6e));font-size:14px}\
+.kgx .say p{margin:.15em 0 0;font-size:15px}\
+.kgx .say>div{flex:1;min-width:0;background:none;border:0;box-shadow:none;padding:0;margin:0;border-radius:0}\
+.kgx .refs .r{padding:12px 14px;border-bottom:1px solid var(--rule,#d5dbe2)}.kgx .refs .r:last-child{border-bottom:0}\
+.kgx .badge{display:inline-block;font-size:11.5px;border-radius:5px;padding:0 6px;margin-left:6px;font-weight:700}\
+.kgx .badge.ok{background:var(--gfp,#13733a);color:var(--bg,#ffffff)}.kgx .badge.no{background:transparent;border:1px solid var(--amber,#a35c00);color:var(--amber,#a35c00)}\
+.kgx .badge.role{background:var(--panel2,#eef2f6);color:var(--muted,#5b6874);border:1px solid var(--rule,#d5dbe2)}\
+.kgx pre.cite{white-space:pre-wrap;word-break:break-word;background:var(--panel2,#eef2f6);border:1px solid var(--rule,#d5dbe2);border-radius:8px;padding:10px 12px;font-size:13px;margin:8px 0;max-height:220px;overflow:auto}\
+.kgx .files{display:flex;flex-wrap:wrap;gap:6px}\
+.kgx .todo li{margin:4px 0;color:#d7d4e6}\
+.kgx h3{font-size:17px;margin:20px 0 8px}\
+';
+function addCss(){ if($id('kgx-css'))return; var s=el('style'); s.id='kgx-css'; s.textContent=CSS; document.head.appendChild(s);}
+function copy(text,btn){ function ok(){var o=btn.textContent; btn.textContent='복사됨'; setTimeout(function(){btn.textContent=o;},1200);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(ok,fallback);} else fallback();
+  function fallback(){var p=btn.parentNode.parentNode.querySelector('pre.cite'); if(p){var r=document.createRange(); r.selectNodeContents(p); var s=getSelection(); s.removeAllRanges(); s.addRange(r);} btn.textContent='선택됨 — Ctrl+C';}}
+
+/* ── 지식 색인 ──────────────────────────────────────── */
+function mountIndex(root){
+  var KG=J('kg-raw'); var N={},OUT={},IN={};
+  KG.nodes.forEach(function(n){N[n.id]=n;OUT[n.id]=[];IN[n.id]=[];});
+  KG.edges.forEach(function(e){ if(OUT[e.s])OUT[e.s].push(e); if(IN[e.o])IN[e.o].push(e);});
+  var types=Object.keys(KG.nodes.reduce(function(a,n){a[n.type]=(a[n.type]||0)+1;return a;},{}));
+  var count={}; KG.nodes.forEach(function(n){count[n.type]=(count[n.type]||0)+1;});
+  var on={}; types.forEach(function(t){on[t]=t!=='QuizItem'&&t!=='Simulation'&&t!=='Work';});
+  var sel=null,q='';
+  root.classList.add('kgx');
+  var topics=0; KG.edges.forEach(function(e){if(e.p==='lab:broader')topics++;});
+  var claims=KG.nodes.filter(function(n){return n.type==='Claim';}), csrc=claims.filter(function(n){return (n.source||[]).length;}).length;
+  root.innerHTML='<div class="stats"><div><b>'+KG.nodes.length+'</b><span>항목(노드)</span></div><div><b>'+KG.edges.length+'</b><span>관계</span></div>'+
+    '<div><b>'+(count.Concept||0)+(count.Method||0)+'</b><span>개념·방법</span></div><div><b>'+(count.BioAnalogue||0)+'</b><span>생물 대응</span></div>'+
+    '<div><b>'+csrc+'/'+claims.length+'</b><span>출처 있는 주장</span></div><div><b>'+topics+'</b><span>뼈대 주제 연결</span></div></div>'+
+    '<div class="tools"><input type="search" placeholder="찾기 — 가중치, overfitting, 케니언, 냄새 기억 노트 …" aria-label="지식 색인 검색"></div>'+
+    '<div class="tools chips" role="group" aria-label="종류"></div>'+
+    '<div class="grid2"><div class="list" role="listbox" aria-label="검색 결과"></div>'+
+    '<div><div class="gbox"><canvas aria-label="선택한 항목과 이웃 관계 그래프"></canvas></div><div class="legend"></div>'+
+    '<p class="note gnote">항목을 고르면 그 항목과 바로 이어진 이웃만 보여 준다. 그래프의 점을 눌러도 된다.</p></div></div>'+
+    '<h3>선수 개념 경로 — 먼저 알아야 할 것과 한계의 사슬</h3><div class="path ladder"></div>'+
+    '<h3>열린 질문 · 확인 필요</h3><ul class="todo qs"></ul>';
+  // 개수 계산 오류 방지: 개념+방법 합
+  root.querySelector('.stats div:nth-child(3) b').textContent=(count.Concept||0)+(count.Method||0);
+  var inp=root.querySelector('input'), chips=root.querySelector('.chips'), list=root.querySelector('.list'), cv=root.querySelector('canvas');
+  types.forEach(function(t){var b=el('button','tchip',tl(t)+' '+count[t]); b.type='button'; b.setAttribute('aria-pressed',on[t]);
+    if(on[t])b.style.background=tc(t),b.style.borderColor=tc(t);
+    b.onclick=function(){on[t]=!on[t]; b.setAttribute('aria-pressed',on[t]); b.style.background=on[t]?tc(t):''; b.style.borderColor=on[t]?tc(t):''; render();};
+    chips.appendChild(b);});
+  var lg=root.querySelector('.legend'); types.forEach(function(t){lg.insertAdjacentHTML('beforeend','<span><i style="background:'+tc(t)+'"></i>'+tl(t)+'</span>');});
+  lg.insertAdjacentHTML('beforeend','<span>── 화살표: 관계 방향</span>');
+  inp.addEventListener('input',function(){q=inp.value.trim().toLowerCase(); render();});
+  function hay(n){return [n.id,n.label&&n.label.ko,n.label&&n.label.en,n.definition&&n.definition.ko,n.altLabel&&[].concat(n.altLabel.ko||[]).join(' ')].join(' ').toLowerCase();}
+  function relHtml(n){
+    var h=[]; OUT[n.id].forEach(function(e){ var o=N[e.o]; var nm=o?lab(o):((KG.topicLabels||{})[e.o]||e.o.replace(/^lab:(topic|area)\//,'').replace(/-/g,' '));
+      h.push('<span class="rel" data-go="'+esc(o?e.o:'')+'">'+esc(REL[pn(e.p)]||pn(e.p))+' → '+esc(nm)+'</span>');});
+    IN[n.id].forEach(function(e){ var s=N[e.s]; if(!s)return; h.push('<span class="rel" data-go="'+esc(e.s)+'">'+esc(lab(s))+' → '+esc(REL[pn(e.p)]||pn(e.p))+'</span>');});
+    return h.join('');}
+  function render(){
+    var arr=KG.nodes.filter(function(n){return on[n.type]&&(!q||hay(n).indexOf(q)>=0);});
+    list.innerHTML=arr.length?'':'<div class="it">찾는 항목이 없다. 종류 칩이 꺼져 있지 않은지 보자.</div>';
+    arr.forEach(function(n){var d=el('div','it'+(sel===n.id?' sel':'')); d.setAttribute('role','option'); d.dataset.id=n.id;
+      var alt=n.altLabel&&n.altLabel.ko?' · '+[].concat(n.altLabel.ko).join(', '):'';
+      var src=(n.source||[]).length?' · 출처 '+n.source.length:'';
+      d.innerHTML='<div class="h"><span class="ty" style="background:'+tc(n.type)+'">'+tl(n.type)+'</span><span class="nm">'+esc(lab(n))+'</span><span class="en">'+esc((n.label&&n.label.en)||'')+esc(alt)+'</span></div>'+
+        (n.definition?'<p class="df">'+esc(n.definition.ko)+'</p>':'')+
+        '<div class="more">'+(n.anchor?'<a href="'+n.anchor+'">설명 보러 가기 →</a>':'')+' <span>'+esc(src)+(n.confidence&&n.confidence!=='high'?' · 확신도 '+n.confidence:'')+'</span><div style="margin-top:6px">'+relHtml(n)+'</div></div>';
+      d.onclick=function(ev){var g=ev.target.closest('.rel'); if(g){ if(g.dataset.go)pick(g.dataset.go,true); ev.stopPropagation(); return;}
+        if(ev.target.tagName==='A')return; pick(n.id);};
+      list.appendChild(d);});
+    draw();
+  }
+  function pick(id,scroll){ sel=id; var n=N[id]; if(n&&!on[n.type]){on[n.type]=true; var b=[].slice.call(chips.children)[types.indexOf(n.type)]; b.setAttribute('aria-pressed',true); b.style.background=tc(n.type); b.style.borderColor=tc(n.type);}
+    if(scroll&&q){q='';inp.value='';} render(); var it=list.querySelector('.it.sel'); if(it)it.scrollIntoView({block:'nearest'});}
+  // 그래프
+  var G={pts:[]};
+  function layout(){
+    var center=sel||KG.edges.reduce(function(best,e){return best;},null);
+    var ids={},pts=[];
+    if(!sel){ // 개요: 퀴즈·시뮬·문헌 빼고 연결 많은 순 최대 60
+      var deg={}; KG.edges.forEach(function(e){deg[e.s]=(deg[e.s]||0)+1;deg[e.o]=(deg[e.o]||0)+1;});
+      KG.nodes.filter(function(n){return on[n.type];}).sort(function(a,b){return (deg[b.id]||0)-(deg[a.id]||0);}).slice(0,60).forEach(function(n){ids[n.id]=1;});
+    } else { ids[sel]=1; OUT[sel].forEach(function(e){if(N[e.o])ids[e.o]=1;}); IN[sel].forEach(function(e){ids[e.s]=1;}); }
+    var r=mulberry(7); Object.keys(ids).forEach(function(id){pts.push({id:id,x:r()-.5,y:r()-.5,vx:0,vy:0});});
+    var ix={}; pts.forEach(function(p,i){ix[p.id]=i;});
+    var es=KG.edges.filter(function(e){return ix[e.s]!=null&&ix[e.o]!=null;});
+    for(var it=0;it<220;it++){
+      for(var i=0;i<pts.length;i++)for(var j=i+1;j<pts.length;j++){var a=pts[i],b=pts[j],dx=a.x-b.x,dy=a.y-b.y,d2=dx*dx+dy*dy+1e-4,f=0.0016/d2;
+        a.vx+=dx*f;a.vy+=dy*f;b.vx-=dx*f;b.vy-=dy*f;}
+      es.forEach(function(e){var a=pts[ix[e.s]],b=pts[ix[e.o]],dx=b.x-a.x,dy=b.y-a.y,d=Math.sqrt(dx*dx+dy*dy)+1e-6,f=(d-0.22)*0.04;
+        a.vx+=dx/d*f;a.vy+=dy/d*f;b.vx-=dx/d*f;b.vy-=dy/d*f;});
+      pts.forEach(function(p){ if(p.id===sel){p.x*=.9;p.y*=.9;} p.vx-=p.x*0.004;p.vy-=p.y*0.004; p.x+=p.vx;p.y+=p.vy;p.vx*=.6;p.vy*=.6;});
+    }
+    G={pts:pts,es:es,ix:ix};
+  }
+  function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  function draw(){
+    layout(); var dpr=Math.min(2,window.devicePixelRatio||1), W=cv.clientWidth||600, H=cv.clientHeight||420;
+    cv.width=W*dpr; cv.height=H*dpr; var c=cv.getContext('2d'); c.setTransform(dpr,0,0,dpr,0,0); c.clearRect(0,0,W,H);
+    var xs=G.pts.map(function(p){return p.x;}),ys=G.pts.map(function(p){return p.y;});
+    var mx=Math.min.apply(0,xs),Mx=Math.max.apply(0,xs),my=Math.min.apply(0,ys),My=Math.max.apply(0,ys);
+    var pad=54, sx=(W-2*pad)/Math.max(1e-3,Mx-mx), sy=(H-2*pad)/Math.max(1e-3,My-my);
+    G.pts.forEach(function(p){p.X=pad+(p.x-mx)*sx; p.Y=pad+(p.y-my)*sy; if(G.pts.length===1){p.X=W/2;p.Y=H/2;}});
+    c.lineWidth=1;
+    G.es.forEach(function(e){var a=G.pts[G.ix[e.s]],b=G.pts[G.ix[e.o]]; var hot=sel&&(e.s===sel||e.o===sel);
+      c.strokeStyle=hot?'rgba(236,234,243,.55)':'rgba(157,155,184,.22)'; c.beginPath(); c.moveTo(a.X,a.Y); c.lineTo(b.X,b.Y); c.stroke();
+      var ang=Math.atan2(b.Y-a.Y,b.X-a.X), ex=b.X-Math.cos(ang)*9, ey=b.Y-Math.sin(ang)*9;
+      c.fillStyle=c.strokeStyle; c.beginPath(); c.moveTo(ex,ey); c.lineTo(ex-Math.cos(ang-.4)*7,ey-Math.sin(ang-.4)*7); c.lineTo(ex-Math.cos(ang+.4)*7,ey-Math.sin(ang+.4)*7); c.fill();
+      if(sel&&hot&&G.pts.length<26){c.fillStyle='#9d9bb8'; c.font='11px '+getComputedStyle(document.body).fontFamily; c.textAlign='center';
+        c.fillText(REL[pn(e.p)]||pn(e.p),(a.X+b.X)/2,(a.Y+b.Y)/2-4);} });
+    c.textAlign='center'; c.font='12.5px '+getComputedStyle(document.body).fontFamily;
+    G.pts.forEach(function(p){var n=N[p.id]; var R=p.id===sel?9:6; c.fillStyle=tc(n.type); c.beginPath(); c.arc(p.X,p.Y,R,0,7); c.fill();
+      if(p.id===sel){c.strokeStyle='#eceaf3';c.lineWidth=2;c.stroke();c.lineWidth=1;}
+      var t=lab(n); if(t.length>14)t=t.slice(0,13)+'…'; c.fillStyle=p.id===sel?'#fff':'#d7d4e6'; c.fillText(t,p.X,p.Y-R-5);});
+    c.fillStyle='rgba(241,182,70,.9)'; c.font='11px '+getComputedStyle(document.body).fontFamily; c.textAlign='left';
+    c.fillText(sel?'이웃 '+(G.pts.length-1)+'개':'개요 — 연결 많은 항목 '+G.pts.length+'개',10,18);
+  }
+  cv.addEventListener('click',function(ev){var r=cv.getBoundingClientRect(),x=ev.clientX-r.left,y=ev.clientY-r.top,best=null,bd=400;
+    G.pts.forEach(function(p){var d=(p.X-x)*(p.X-x)+(p.Y-y)*(p.Y-y); if(d<bd){bd=d;best=p;}}); if(best)pick(best.id,true);});
+  var rt; window.addEventListener('resize',function(){clearTimeout(rt); rt=setTimeout(draw,150);});
+  // 선수 개념 경로
+  var lad=root.querySelector('.ladder'), chainE=KG.edges.filter(function(e){return (e.p==='lab:prerequisiteOf'&&N[e.s].type==='Method'&&N[e.o]&&N[e.o].type==='Method');});
+  var nexts={},has={}; chainE.forEach(function(e){nexts[e.s]=e.o;has[e.o]=1;});
+  var start=Object.keys(nexts).filter(function(k){return !has[k];})[0], seen={};
+  var html=[]; for(var cur=start;cur&&!seen[cur];cur=nexts[cur]){ seen[cur]=1;
+    html.push('<span class="s" data-go="'+cur+'" style="border-color:'+tc('Method')+'">'+esc(lab(N[cur]))+'</span>');
+    var lim=OUT[cur].filter(function(e){return e.p==='lab:hasLimitation';})[0];
+    if(lim)html.push('<span class="a">→ 한계</span><span class="s lim" data-go="'+lim.o+'">'+esc(lab(N[lim.o]))+'</span>');
+    if(nexts[cur])html.push('<span class="a">→ 해결</span>');}
+  lad.innerHTML=html.length?html.join(''):'<span class="note">이 페이지에는 선수 개념 사슬이 없다.</span>';
+  lad.addEventListener('click',function(ev){var s=ev.target.closest('[data-go]'); if(s)pick(s.dataset.go,true);});
+  var qs=root.querySelector('.qs'); KG.nodes.filter(function(n){return n.type==='Question';}).forEach(function(n){
+    var li=el('li',null,'<b>'+esc(lab(n))+'</b>'+(n.definition?' — '+esc(n.definition.ko):'')+(n.confidence==='low'?' <span class="badge no">확인 필요</span>':'')+(n.anchor?' <a href="'+n.anchor+'" style="color:var(--gfp,#13733a)">본문</a>':''));
+    qs.appendChild(li);});
+  render();
+}
+
+/* ── 꾸러미 ─────────────────────────────────────────── */
+function asstSrc(){var s='';try{
+  if(window.Cast&&Cast.src)s=Cast.src('asst','e13')||Cast.src('asst','smile')||'';
+  if(!s&&window.SPRITE){var A=window.SPRITE_ALIAS||{};var S=window.SPRITE;s=S[A.asst_e13||'asst_e13']||S[A.asst_smile||'asst_smile']||'';}
+  if(!s&&window.LAB_PACK&&LAB_PACK.img){var I=LAB_PACK.img,L=LAB_PACK.alias||{};s=I.asst_e13||I[L.asst_smile||'asst_smile']||'';}
+  if(!s&&window.U&&U.spr)s=U.spr('asst_report')||U.spr('asst_smile')||'';
+  if(!s){var q=document.querySelector('img[data-who="asst"][src],img[data-who="haru"][src]');if(q)s=q.getAttribute('src');}
+  if(!s){var q=[].slice.call(document.querySelectorAll('img[alt]')).filter(function(i){return /조수|하루/.test(i.alt)&&!/표지|장면|설정 그림/.test(i.alt)&&i.getAttribute('src');})[0];if(q)s=q.getAttribute('src');}
+  if(!s)s='data:image/webp;base64,UklGRoQUAABXRUJQVlA4WAoAAAAQAAAAXwAAXwAAQUxQSH8EAAABoHbbdmHb1j9Xkvts27Zt27b90bZt27Zt27aNw2St+XDuqVQlETEB6K4IJh0Hgnp7nPzbB9vDVUFEGokbNexKkjti1OClMO8BIPhhSPAA8JqmlH6eHAAkOBmGiA8hOOmK90AIAYDIEE4AhAV33v1HGs2O3nGX5QMAeBkqYKSuC+IdsNGJn37y2RN7LQ8IIB6YbK+jPuvj0EZSP7t1r5kdEP4nCKOtutde1y3l4F1rHsAyNxmHvmlULx6Y47QfSTJG+x9TjCT5x0vLjgMncNjxta9Isvf2+QEv7QjGO+YR0qKqaky8FKNi0mt6yBjVOFzTFEneuy0wCnYkyRgjqXfMArg2HFb8hLRkHNIGuTo2fp9UY05TJS+fBNP0xGRG0tT4++ajwOVzMl0PY+Iw1d45n4zG7DrIN5Y8k4kjj+RrM0KyBZzLQTZWZauJpHG4FvnFtCKZHKbsNWuikW0rjQ0HeDxCtukTG5Vo9uUYkFzTxSrwl7FzBWzIyBp8PWYmkYm+otbAfp8GLovD1IlWASqPd7mm6KmE/T46JM9UWofE+8Qhi0z6qdXB7oHPgoAtGavAM3I5zP+LWgV0cM5cAF6klpd4kHjkFUz4h1l5kfsi5HITPMFUXtI9ssFjkd7yVN/0guyCVzSWNsCD4fN5WZuMVpBF5dMTOckHwfY9LPyhSeHQ5jiY4MTvzQpR/e2YWTCuQ4seB7204ibfFEN+v+KCV54E14K4EbexWONXH5F8fGxICxBg9ltv2qqHVoJ9P/HWB+6E1gWjTrAHI0tMPGZcwEtb3i137vvUMuzxpccIaF+AX2lFqL0wkZMOOLfkt1oGE7eE70DAyYws03ROuE4cYaUol+vIkSxE7dWJnXRAMNPfakUkHgqPLjo8wViE6rzSDXGzbtFL657xhzEgnYDH/GoF0Prmg+tG8BcxssDEG+A7gpNLecS5Togb/35LJSi/HhXSBY/1mVjGt2N2ZT0rg1EvktCNFVgKj0In3GhXUstQ3jW+k/YE4xmtDJKzwbXnsFCPlZJ0b/j2Ao5kZKGR9/oO+HAhUylknAquLcFEf9GKSdwNoa2AHTWyoCfh2vKjXMlUDtWWhG/HYbpkLDjyOIR2vGynWpLaOxOItOLwMlNJTFwbvg2HWf8wK8uul1YCdmdkWXwHrg2H25nKYkobw+dzmMlYeuRZPuQLOIyxNOO3Y0JyiR/nWabirGd2uFwOM7GCkQci5ApysKUanNUCLmcsL/ER8ZkcZvjerAZ3IVfAlows3+zbicXlWstqwMSz4fM4nMNUA7WvxxHJIuEjag0YdV/4HB7Lx8QqKr8aFZLD38RKMHE3Cc0Eo/1Jq8ZbkGYOG/UrK2np78XhM7zEVAtGniaNHBbuUVZT+R4aeyzBipj+tQB8o2OY6sHIgxAaPVGVxGuCb3RvVYy9U8I1ub8yfRnurd6T1dtHtSq9jQQT/EWrSZy6icNCf2tFlN9MINJknj+sIpGHImD4HktRWc/UvwF8o50s1UP5Jhp7PMqqvD6aNLuvJsbB6eFGBgBWUDgg3g8AAJA4AJ0BKmAAYAA+WR6LRSOhoRsetXQ4BYS2AF/xmiLv6LzXrF/o96aLRtT9xPok/wW6h8wH7Eerl/rvUb+z/sAfsZ6yHqWf23/eewP+x/Wn/2v/p/t38Af7AdQBwi38v7Lf6J+RPmX+LfKf4L8v/UTxb9LH9x6H/yP7efqP7f+NXtX/rvAv4jf2PqBfkn9F/1fiK7EEAH1m/4HgS/5H9y9Rvy7+zf7r3AP5f/Lv9P6bf4//X+J99t/yH66fAF/Lf7P/0v7/+Xn0yf0X/Z/z35je1D89/wv/b/zHwD/y/+tf8P+6+2L7KvRK/XdvE/aWkpRZIZ+yFzwzh93yLPtIt8ZLIP/TyYtyCeaKRcx7cXThzt3zW8Gp4W2z7PAZ+fXAz5FuKa55KhUkZOAOL07DdDKts1Z4Z/UZO8bHe8im4VnieoLuly1p4N7s5a3tnkHnq7FXXExWxp4VnXSp29vKUoX7Z7+utDHLDf82ltGZp7ZeW4RVfUyssWHsOn5Zpo9fsYRuq+k233QNdR6uVoYzRTqCacX7F874GWOMxCjBN1aatkkrqsBHmXxppqWoGwgefnzn7PPAx2oxK8dvhuV3XV6KXHAdjORAdX0OuEwAAP7/hhzU8RS8GFEZU2U28YMyjr2oXC9Af55xNs7t24i9ZPx4M1zmxk5mdRaC9f6L8tQFZZ7SJFI4b2snVi7PD9IqDUulQvyL/Cn67iuU70h4P+tTmrZH0dZktF/cAYLOWXGydSe9xZQwZxXXaw1qOivyeT1Y0mbrRJc/Kt91jC5suNYF4REKMZgucq71r+yiDuJ5jVKvXDRc40V4tI9UQ/mR/2r020L4jjIDM83IE+iE/OnKzxvVQu8ezHHrAVYXXbhF4Sw2K4L3om8qfOzjvYP6C9e1MSem4gJLuh6RacN0ufEz22apB98O5CccupujByC6uDI+wHyb6VerxYz6ULB2KekNL+COdkkJcy8NBQhuYvEwj9RYJyf2VTUVkRF4Lg3evImT1+6kaJzO+G4CkTLX9VYuvX7Ewkn/hYzU55L4Qf0yoVMSA9SEbrimUJpglBxdhWmr4f+ohv12fVAXazRxILC2o6TJvd5OS5yvDaJBsUT+Y1iY+JAR7A/YRe8e4Dd97RqLRmt8SO4Ssvk39RevaBYktnaEhEtvxTYn5HweHxJCpkxBkfXvdHcyar5IFy7suSyImKqSvXo6MZhOXw/XdDmNRC5Xy2VmyK/RUji76ubQNgJC9Xg2EWVsk8FLn/E/eafB43kWOU5vsYFhXlI25+0gXIZNeZp/y7Hz1L61SM98e920jkR5/0xqOccfUbaP2/vzq5msG/aYZ0SYJvNEn0Kal8MjRzNmHpOinK0lFM7/kQ37kX5YT4v//VqBzw4p/FQmNp/9yhQSYFd9l8pGLl9XgKrkgrxk+Z5EX3x//1ThfxIAqMCc2/+BCnUdKNOr1OYS+3WdBHqDTMB132YjIfHTMHb73RV3D/IdSlw8ug7mdy7Pyr4xT5TefyHyZ8S5POeJt1pJxSaH99of8fEJDTHds6zePU11VfNWNHNeGrgsHwxVwuRuLkksJNkfWu0MBk1XgKOBoh8/nEHUjlmB+hlc2k1BptijQl5EObZ+2uZhTkZMYokLUKqpJ+3uY4LGhkiXu7y6YV+LE6Vgti+mD0fxGe8OnblRWzjJdywoGbU6QHbuHVjrm/vuJC/hhXDtjUhpge2mSGWSR2MbSGUIS2qC6UNNmoFxdwDMfYiAPblqQMHK5RLUEaJGjCRP9wg65n4Rhzj+5yNjiaNYWbLmk4wxEX3Xv0xo4eeWfnLZePX1zHUoHnpHqYbpDn7xYU3O2mWJ27xgrD0XGNTLE1Ow+3PH7vUz74Os4D9wTx911Q7TR+F+Q5wp5L0TvJvueD1/UPStK1jnv+50J7S9FT8fE1M02emEH16QfariPUalLmo4zVO2qscZaxIUAzCoEQfZw8tK1kdO/FA10GdJf82ScQC8RaolPShaw0LPjk5a9do33LkDDtA9W4a/VEOMeWUjgFWNAXtCDkg6lF10rrUSKY4G/UG1m6UtYDFtWxW/QFSQSZ5iPB05r68mnt1ypstGQituqxbPzj+ysbjNTGwrViV+DpQYOECYJc38nLL45wLKGL7nmE+1Qp8jTLtm0liwTVxtppIw4fGi3AzqOky/9uU9A4av/pr8GAnQzgELk0E9iXL6UUq2FRBE/PwJxwG6AQKeZ6REsIQTlGkkYiqQTvhdgLSn/hjdl9Rf04V4eb6byN8M1DQes5cEQeSIp+bBFk5RPBI59wBCILxATJMradqbyl8e/YD36IHaaf0vkyeDr/MZhyAy7S++TOU/Pdwwt3uQBMEzzK4uD/S2o8kJ6CW1ipwUL7bdAdgH27SjJ7y1uP/+YgNIc3A2HLGEBwe4KLsNzi7JRewxzhqeF2zuhsHhkOWu7xPqDYiQjX3Kj6eu4T/qblbKn3r8UtGn91oQMIarVTAuof4V5zUuM0vYgvWft34YVNwe95pzGn80fH8cxE8sAG3CSc5gMALSxcKpoYuSFh6aTL7FzBhnpkJ8AsuraEwsLHkt1bh3WAzhzP/IUx0fCRKbTYFB/MwJNSVd11VgCfODK68hNpQKMFeaNvlK8jng6XNla9uL1mW+3Wb13uf/GXvZXvbu4Lnt3HH2M2JJj7Jerl3MT0o+wTb2cMzOlmgffwWg14Um5hQHUBvMIs+gkmftvQhYeRGZwfD0icFNB/L9kYdXwdcWfLRp/1ro1urMo79HecFSqAuW7tYC1fbgXukXKlmrWe7Bk3Yx2tGywHpfDkDbJ3NOWEdo4AIKZw//IJLBPEyMDozV9IpRO8t8/sNCLTy65uJlPtXO26LjcXUhWl4QWybIyGIhyakDwXjs7ikjOXyIp+znXc7nqgFzivXxFkOBgJ5NsJYCzKTfwj/JJaDgCZ6qTiEs09XQmc6QRnVuHvYx3kLipxxLnORSOEUA/5ez8y/hTii0qn4wlyfFVNW/7whcCHgNwp5zTRhrBu4txM4mubhhfPtPVsFzyThz/RN1eWbQCtzmILPljbJtzXlEPE77X526wf4aVDv6PVDnd43byzj3JPouDQbBfRkt5pb3moiBK6ZmgofcRSW1o+/C9dfoSczZj8e/ODUWOWKfYXNmXQO7u1XJIAI04IMUrBgiNIpMllm5khxOYqnWEqfh/8FUpFr6G6MuWXxD2esp503YjipWG7DYbtvQBUUiMuDn69Pl9YJhNe51A0WrnXAxMpq/BJCLwGdxp6dnUjA1EuesmDCFZGLI0BkxRPXS5LD1DoaNgKqLQptDPnsd68ykIz2lL2yubYcwEXRasTV5UihFTn1bjr4rmKkPODqqEjIJ9Jfz+Yw3tyIDsdzeUuv/txprX95aXyUJvaMTakHb6iVQDJU8PEMDKuZjKsa/S7HimT7JNHkEsVQ7Fqc3bbBh8WOK/M5RSXDbWhhI6NPClr+wSw9lG1uCUCml2E9bjAYyX23Cs807WR0O03nZaNlkU6g2zW8PD7cVrd26wmv4rdDmMaG+ATwr6Fo4p3YlBfJ4x3uFOmV+EfelfFyUfJjr5hHWNwRGZwvOvFt6HHtpCnLspLOaSogp2oCVGqo5jMTavW1lkSDQBJcWb5EKEZL5WJ6kQ6X/jibpNyn0EjF2NiXslk9JuwI4kLKCKoAwQAU3wn2OxNVpUlyD/sAD6yM30+Z3MdXzTJ0KiOa7DOo5EHsSZGWrkTGFlyHyAeDzvu/kr47OTBZ7uv+pN8lxsD6zhHOXmXtormR6nf0rBgmv3yK71+g/MO7hGip8aFJyfZ8FnA7y1G8IOBZ2g/ivXocEINQ5lAPdqry9zPT52j9skjGqZRJmABu6ZoBAC+bXrUWifYrHPEY4lp9AGo/kFcgn53oYVXbJlQTm07NwcSb4Gqcgalb4RGP2+P1iayDXbrrMkdYto42fRszyc+YVAKBHX/Vj30ke7MzHANRA9pXNf2pJ32xwUhGTH7a0YY4QoGOlwfao1AphL9eJSMRn74MStaAmNvGBsWSS55rAiabw6s/pnlsMKeLtGCVf+4VPGLr7b0FuruErpiFs4kna5QX7rnbSpyOusBzmClV+JWhfluBFTZEi1/waQRgpPKXZZXfng+r4HecUtCxXuykE/qN32PUzqmnX+Oyv4/cpfKNmh4NgnzFFszgFMRVi0vCkctgpGAudZVKldvMd9V488uyQEXvOQaUIYjMDKilpyzX5Ieuc+9vq2XFEXyjMo+K6gApzHmsFAuGFsj+Zv1nuWW7MnUcCx3ZjE3g1D9pr+mBj6ovWSCPNqzmob78HjOkYsv9NRFePlt8mPc/DD83x9hOUM4lDBuADAcB5KkyX5Z6C4gVaKgrEc9tfjzKpeUNbChteBeZ+jgrkJeVdB/hTy2aXzZzSijMnkL0FRG4krU7CTmkIGMZ2nKdXyew8L9jSRuGZI3me/w9Nm6xhzUr9fcD1tQVpKLcJJkkxMM/Q7nJn8jYRkFFjUodFPDVx9kAEg3l//RtHF0wWnWlKT97f/ldN0TGVAzVQIeQWI+eYkNJpdfcX74E/JInaCfMQXhNsoIPcZfsQEeVNhin6ddIs1GAjurf3vAOpm3qCLh894PO25f/5JaUfJWHPIXGIN28g/BgF+gSDH2aLxmnE9sGTgh2X9+Io5z9J4sdnmodTdymF7qZjZ0GFxY2sK8E4SMj16v+h5mu/QuQKujhIEhVeuEHx47aQmUy8L3KGmtELC16N38bAXlyK7ZzIche4NiPO3Bu+NHl9eshuZLvvlHDKiZLnV5IgJCwuTGw74m/sfP+vykNKuu8iXL6g77liRxzW5isvfI4WV6E5BfGIDQWHSabd8djNajnO/cIaR1OTDVr4KF3MKq5T1cnyRkgK7RvpnJnnJSKAVqTjVo/zW2FUFi9lv/lECDJG53dTH/ou1VerodpTR0c7vuUxOQ1gx0oK9PacsG2uQSYkHE3tPAWFzOTN1TNIPHj7/Q4sK8TcQ7M/eXKDN93mLwSzTFUpx8yx3VpSaHmSHQt87Y/GKQRZ7KhU7dXlgvGX3oLErx8k9O3U9Kvbenq2DaTQjTuuIeZLW/P31KQjoxh9M59FCtgGST5BSKbKtkS5qeMdzfS/6bvrJ7lDa3u0EKWmbYbEEh2+/t+LGuDef+OtGIMXfzrijDEhkaT8xZOAwfC7ouiEfxFfkN0eaeetGVS+jgc6TVldxiIsLrszzrrN2+2N297huzIdhGJeCyfufWT66s1nDCNXOGIFS1vBTAdLBzuQCcglPfSNMm5JzzzfyjrAGKZt/u79H3SO3oeTdVj4VyulesbTaLAt7oF18XCGJayCg2zIN3rxEgZ2HCVbr5GcCmaQ8Vk10/r/qrycdufO5WbJv+lE9NhVRkhBIBUiY+zlVq+8OoD75xmAAA=='; /* 마지막 대비: 캐릭터 팩 asst_e13 96px */
+}catch(e){} return s;}
+function mountExport(root){
+  var KG=J('kg-raw'),REF=J('refs-csl'),META=J('page-meta'); root.classList.add('kgx');
+  var verifiedAll=function(r){var v=r.lab&&r.lab.verified; return v&&Object.keys(v).every(function(k){return v[k];});};
+  var vb=REF.filter(verifiedAll).length;
+  var claims=KG.nodes.filter(function(n){return n.type==='Claim';});
+  var todo=[]; REF.forEach(function(r){var v=r.lab&&r.lab.verified||{}; Object.keys(v).forEach(function(k){if(!v[k])todo.push(r.id+' — '+k+' 미확인 (공란으로 둠)');});});
+  todo.push('주장 '+claims.length+'개의 원문 위치(쪽·그림 번호) — provenance.csv의 loc 항목이 비어 있음');
+  todo.push('페이지 저자 이름·라이선스·공개 주소 — page_meta.json에서 비워 둠');
+  var sup={}; KG.edges.forEach(function(e){ if(e.p==='lab:assertedIn'){var k=e.o.replace('lab:work/',''); (sup[k]=sup[k]||[]).push(e.s);} });
+  KG.nodes.forEach(function(n){(n.source||[]).forEach(function(s){(sup[s.ref]=sup[s.ref]||[]); if(sup[s.ref].indexOf(n.id)<0)sup[s.ref].push(n.id);});});
+  var N={}; KG.nodes.forEach(function(n){N[n.id]=n;});
+  var asrc=asstSrc();
+  root.innerHTML='<div class="say" data-who="asst"><img data-who="asst" data-mood="e13" alt="" aria-hidden="true"'+(asrc?' src="'+asrc+'"':'')+'><div><b class="name">조수(하루)</b><p>출처 없는 주장은 꾸러미에 넣지 않았어요. 사람이 확인할 항목 '+todo.length+'개는 아래에 있어요.</p></div></div>'+
+    '<div class="stats"><div><b>'+KG.nodes.length+'</b><span>노드</span></div><div><b>'+KG.edges.length+'</b><span>관계</span></div><div><b>'+REF.length+'</b><span>문헌</span></div>'+
+    '<div><b>'+Math.round(100*vb/Math.max(1,REF.length))+'%</b><span>서지 전부 확인된 문헌</span></div>'+
+    '<div><b>'+Math.round(100*claims.filter(function(n){return (n.source||[]).length;}).length/Math.max(1,claims.length))+'%</b><span>출처 있는 주장</span></div></div>'+
+    '<h3>이 페이지 인용하기</h3><div class="tools"><button class="tchip cf" data-f="text" aria-pressed="true" style="background:var(--gfp,#13733a);border-color:var(--gfp,#13733a);color:var(--bg,#ffffff)">일반 문장</button><button class="tchip cf" data-f="bib" aria-pressed="false">BibTeX</button><button class="tchip cf" data-f="ris" aria-pressed="false">RIS</button><button class="bt cp" type="button">복사</button></div><pre class="cite pc"></pre>'+
+    '<h3>참고문헌 — 확인 배지와 뒷받침하는 개념</h3><div class="refs list"></div>'+
+    '<h3>범위와 형식 고르기</h3><div class="tools sc" role="group" aria-label="범위"></div><div class="tools"><button class="bt primary zip" type="button">꾸러미 ZIP 내려받기</button><span class="note zc"></span></div>'+
+    '<div class="files"></div><p class="note">claude.ai 화면에서 개별 파일을 받으면 .bib·.ris·.ttl·.jsonld 이름 끝에 .txt가 붙는다(끝의 .txt만 지우면 원래 형식). ZIP 안의 파일은 원래 이름 그대로다.</p>'+
+    (META.seeAlso?'<p class="note">여러 페이지의 꾸러미를 합쳐 영역 지도와 맞대어 보려면 → <a style="color:var(--gfp,#13733a)" href="'+esc(META.seeAlso)+'"'+(/^https?:/.test(META.seeAlso)?' target="_blank" rel="noopener"':'')+'>영역 지도 합치기 (KG_00)</a></p>':'')+
+    '<h3>사람이 확인할 항목</h3><ul class="todo">'+todo.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul>'+
+    '<p class="note">꾸러미 버전 1.0 · 만든 날 '+esc(META.date)+' · 등록부 '+esc(META.registry||'KG_00_registry (시제품)')+' · lab: 접두어 '+NS+' (임시) · 뼈대 주제(lab:topic/*)는 작성자 초안</p>';
+  var fmt='text', pc=root.querySelector('.pc');
+  function cite(){pc.textContent=fmt==='bib'?pageBib(META):fmt==='ris'?pageRis(META):pageText(META);}
+  [].forEach.call(root.querySelectorAll('.cf'),function(b){b.onclick=function(){fmt=b.dataset.f; [].forEach.call(root.querySelectorAll('.cf'),function(x){var o=x===b; x.setAttribute('aria-pressed',o); x.style.background=o?'var(--gfp,#13733a)':''; x.style.borderColor=o?'var(--gfp,#13733a)':'';}); cite();};});
+  root.querySelector('.cp').onclick=function(){copy(pc.textContent,this);}; cite();
+  var RL=root.querySelector('.refs');
+  REF.forEach(function(r){var v=r.lab&&r.lab.verified||{}; var bad=Object.keys(v).filter(function(k){return !v[k];});
+    var d=el('div','r','<div>'+esc(toText(r))+'<span class="badge role">'+esc({primary:'주 자료',background:'배경',data:'수치',figure:'그림'}[r.lab&&r.lab.role]||'배경')+'</span>'+
+      (bad.length?'<span class="badge no">확인 필요: '+esc(bad.join(', '))+'</span>':'<span class="badge ok">서지 확인됨</span>')+'</div>'+
+      '<div style="margin-top:6px">'+(sup[r.id]||[]).map(function(id){var n=N[id]; return n?'<a class="rel" href="'+(n.anchor||'#kg')+'">'+esc(lab(n))+'</a>':'';}).join('')+'</div>');
+    RL.appendChild(d);});
+  var scope='all', SC=root.querySelector('.sc'), zc=root.querySelector('.zc');
+  [['all','전체'],['terms','개념·방법만'],['claims','주장 + 출처만'],['prereq','선수 관계만']].forEach(function(s,i){
+    var b=el('button','tchip',s[1]); b.type='button'; b.setAttribute('aria-pressed',i===0); if(i===0)b.style.background='var(--gfp,#13733a)',b.style.borderColor='var(--gfp,#13733a)';
+    b.onclick=function(){scope=s[0]; [].forEach.call(SC.children,function(x){var o=x===b; x.setAttribute('aria-pressed',o); x.style.background=o?'var(--gfp,#13733a)':''; x.style.borderColor=o?'var(--gfp,#13733a)':'';}); info();};
+    SC.appendChild(b);});
+  var FL=root.querySelector('.files');
+  function info(){var f=buildPackage(scope), m=JSON.parse(f[0].text); zc.textContent='노드 '+m.counts.nodes+' · 관계 '+m.counts.edges+' · 문헌 '+m.counts.refs+' · 파일 '+f.length+'개';
+    FL.innerHTML=''; f.forEach(function(x){var b=el('button','bt',esc(x.name)); b.type='button'; b.onclick=function(){dlText(x.text,x.name);}; FL.appendChild(b);});}
+  root.querySelector('.zip').onclick=function(){download(makeZip(buildPackage(scope)),'kg_'+META.number+'_'+scope+'.zip');};
+  info();
+}
+function init(){addCss(); var a=$id('kg-mount'),b=$id('export-mount'); if(a)mountIndex(a); if(b)mountExport(b);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init); else init();
+return {download:download,buildPackage:buildPackage,makeZip:makeZip,toJsonLd:toJsonLd,toTurtle:toTurtle,toBib:toBib,toRis:toRis};
+})();
+
+</script>
+</body>
+</html>

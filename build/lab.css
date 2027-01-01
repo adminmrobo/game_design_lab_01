@@ -1,0 +1,27 @@
+/* 게임의 경제학 전용 */
+:root{--c-art:#3a5f8f;--c-x1:#b8457c;--c-x2:#0f7f86;--c-x3:#8a6200;--terrain:#0f7f86}
+.say[data-who="art"]{--cc:var(--c-art)}.say[data-who="x1"]{--cc:var(--c-x1)}.say[data-who="x2"]{--cc:var(--c-x2)}.say[data-who="x3"]{--cc:var(--c-x3)}
+.say img.who,.castc img{object-fit:cover;border-radius:10px}
+.grp{font-size:15px;color:var(--muted);font-weight:700;margin:18px 0 8px}
+.track{position:relative;aspect-ratio:16/9;background:#d9b27a url(../assets/slime/bg_track.webp) center/100% 100% no-repeat;border:2px solid #16212b;border-radius:12px;overflow:hidden}
+.trk{position:absolute;left:0;right:0;height:10.2%}
+.trk .sl{position:absolute;left:2%;top:-8%;height:112%;aspect-ratio:1;transition:left .12s linear}
+.trk .sl img{width:100%;height:100%;display:block}
+.trk .sl.hop{animation:hop .3s infinite}@keyframes hop{50%{transform:translateY(-14%)}}
+.trk.win .sl{filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 4px #ffe36b)}
+@media(prefers-reduced-motion:reduce){.trk .sl.hop{animation:none}.trk .sl{transition:none}}
+.est{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
+.est td,.est th{border:1px solid var(--rule);padding:6px 8px;text-align:center;font-variant-numeric:tabular-nums}
+.est th{background:var(--panel2);color:var(--muted)}
+.est td.nm{text-align:left;white-space:nowrap}.est .hole{background:var(--eye-soft);color:var(--eye);font-weight:700}.est .ok{background:var(--gfp-soft);color:var(--gfp);font-weight:700}
+img.si{width:24px;height:24px;vertical-align:-7px;margin-right:4px}
+.bars{display:grid;gap:8px;margin:12px 0}.bars .r{display:grid;grid-template-columns:150px 1fr 74px;gap:10px;align-items:center;font-size:14px}
+.bars .b{height:16px;background:var(--panel2);border-radius:4px;overflow:hidden}.bars .b i{display:block;height:100%}.bars .r b{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:560px){.bars .r{grid-template-columns:104px 1fr 60px}}
+.cv{width:100%;height:270px;display:block;border:1px solid var(--rule);border-radius:8px;background:#fff}
+.tmpc{position:relative;aspect-ratio:16/9;background:#d9b27a url(../assets/slime/bg_track.webp) center/100% 100%}
+.tmpc .p{position:absolute;bottom:3%;width:11%}.tmpc .s{position:absolute;width:8%}
+.tmpc .badge2{position:absolute;right:12px;top:12px;background:rgba(255,255,255,.92);color:var(--amber);font-size:12px;border-radius:6px;padding:2px 8px}
+.chap{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}@media(max-width:760px){.chap{grid-template-columns:1fr}}
+.chap>*{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:16px;color:var(--text);text-decoration:none;display:block}
+.chap a{border:2px solid var(--terrain)}.chap small{color:var(--muted);display:block}.chap b{font-size:18px}.chap .st{color:var(--terrain);font-weight:700}
