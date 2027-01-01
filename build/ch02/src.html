@@ -15,7 +15,7 @@
 <body>
 <nav class="top" aria-label="섹션 바로가기"><div class="row">
   <a class="logo" href="../index.html">게임의 <i>경제학</i> · 2장</a>
-  <div class="links"><a href="../index.html">← 목차</a><a href="#c1">1 구멍 난 배당표</a><a href="#c2">2 배당 정하기</a><a href="#c3">3 얼마를 떼나</a><a href="#c4">4 같은 몫, 다른 느낌</a><a href="#c5">5 역전 장치</a><a href="#duel">대결</a><a href="#sum">정리</a><a href="#kg">색인</a></div>
+  <div class="links"><a href="../index.html">← 목차</a><a href="#ani">움직이는 그림</a><a href="#c1">1 구멍 난 배당표</a><a href="#c2">2 배당 정하기</a><a href="#c3">3 얼마를 떼나</a><a href="#c4">4 같은 몫, 다른 느낌</a><a href="#c5">5 역전 장치</a><a href="#duel">대결</a><a href="#sum">정리</a><a href="#kg">색인</a></div>
 </div></nav>
 
 <div class="cover" id="cover"><div class="frame"><div class="tmpc" id="tmpc"><span class="badge2">임시 표지 · 새 그림 준비 중</span></div><span class="cover-chip">게임의 경제학 · 2장</span></div></div>
@@ -51,6 +51,8 @@
   <div class="grp">이 시리즈의 위치</div>
   <div class="chain"><span>1장 손님은 왜 오나</span><i>→</i><span><b>2장 배당은 얼마로 하나</b></span><i>→</i><span>3장 멈출까, 더 갈까</span></div>
 </div></section>
+
+<section class="sec" id="ani"><div class="wrap"><h2>움직이는 그림으로 먼저 보기</h2><div id="anim"></div></div></section>
 
 <section class="sec" id="c1"><div class="wrap">
   <h2><span class="hex">1</span>예전 배당표에는 구멍이 있었다</h2>
@@ -189,6 +191,7 @@
   <div class="tags"><span class="tag">장치: 역전 바람</span><span class="tag">방법: 확률 다시 세기</span></div>
   <div data-dlg="c5"></div>
   <p>작화선생은 경주가 밋밋해서 <b>역전 바람</b>을 넣었습니다. 뒤처진 슬라임일수록 등을 밀어 주는 바람입니다. 끝까지 누가 이길지 모르게 되어 경주는 훨씬 재미있어졌습니다. 그런데 회사의 쿠키가 줄기 시작했습니다.</p>
+  <figure class="fig dia" id="diag"><!--@@DIAG@@--><figcaption>연출이 확률을, 확률이 몫을, 몫이 매출을 바꿉니다. 확률을 다시 세면 매출을 지킬 수 있습니다.</figcaption></figure>
   <div class="why2">
     <div class="whyb"><h4>왜 연출이 매출을 바꾸나</h4><ol>
       <li><b>문제 상황</b>: 바람이 세면 느린 출렁이도 자주 이깁니다. 1등 할 확률이 @@P5@@에서 @@W2_P5@@로 오릅니다.</li>
@@ -220,6 +223,7 @@
 
 <section class="sec" id="sum"><div class="wrap">
   <h2>정리 — 배당표 한 장에 담긴 네 가지 결정</h2>
+<figure class="fig info" id="info"><!--@@INFO@@--><div class="ctrl"><button type="button" class="bt" data-save="#info" data-name="game_economics_ch02">그림으로 저장 (PNG)</button></div><figcaption>이 장의 핵심을 한 장에 담은 인포그래픽입니다.</figcaption></figure>
   <div class="tblwrap"><table class="cmp"><tr><th>결정</th><th>물어볼 것</th><th>오늘 본 결과</th></tr>
     <tr><td>몫 맞추기</td><td>1을 넘는 곳이 있나?</td><td>구멍 하나로 계산파에게 한 명당 @@OLD_X3_ABS@@개를 내줌</td></tr>
     <tr><td>떼는 비율</td><td>며칠을 보고 정하나?</td><td>첫날은 @@B_FIRST@@, 30일은 @@B_NORM@@</td></tr>
@@ -227,7 +231,7 @@
     <tr><td>장치 바꾸기</td><td>확률을 다시 셌나?</td><td>역전 바람 뒤 @@W2_OLD@@, 표를 고치면 @@W2_NEW@@</td></tr></table></div>
   <div data-dlg="outro"></div>
   <div class="review"><b>한 번 더 생각하기</b> 매출, 남은 손님, 즐긴 경주, 지출 쏠림 가운데 하나만 성적표에 남긴다면 무엇을 고르겠습니까? 고른 값에 따라 좋은 배당표가 달라집니다.</div>
-  <div class="next"><a href="../index.html"><b>목차로</b> · 게임의 경제학</a><a href="https://adminmrobo.github.io/ai_game_lab/slime/"><b>손님 편</b> · 슬라임 레이스</a><a href="https://adminmrobo.github.io/micro_economics/v2/11_uncertainty.html"><b>더 깊이</b> · 불확실성과 위험회피</a><a href="https://adminmrobo.github.io/basic_statistics_lab/ch08.html"><b>기초</b> · 기댓값</a></div>
+  <div class="next"><a href="../index.html"><b>목차로</b> · 게임의 경제학</a><a href="../ch01/index.html"><b>이전 장</b> · 손님은 왜 오나</a><a href="../ch03/index.html"><b>다음 장</b> · 멈출까, 더 갈까</a><a href="https://adminmrobo.github.io/ai_game_lab/slime/"><b>손님 편</b> · 슬라임 레이스</a><a href="https://adminmrobo.github.io/micro_economics/v2/11_uncertainty.html"><b>더 깊이</b> · 불확실성과 위험회피</a><a href="https://adminmrobo.github.io/basic_statistics_lab/ch08.html"><b>기초</b> · 기댓값</a></div>
 </div></section>
 </main>
 
@@ -249,6 +253,7 @@
 /*@@ENGINE@@*/
 /*@@SFX@@*/
 /*@@GAMEJS@@*/
+/*@@VIZ@@*/
 (function(){'use strict';
 var $=U.$,G=GK,PW=@@P_JSON@@,P=PW[0],NM=EC.SL.map(function(s){return s.name;}),OLD=EC.SL.map(function(s){return s.old;});
 var seed=function(){return EC.RNG(1+Math.floor(Math.random()*1e9));},sg=function(x,d){return (x<0?'−':'+')+Math.abs(x).toFixed(d||0);},pc=function(x,d){return (x*100).toFixed(d||0)+'%';};
@@ -268,6 +273,12 @@ LAB.cards($('#cast-u'),[['x1','e13','X1 · 꾸준파','자주 이기는 슬라�
 LAB.cards($('#cast-d'),[['asst','e12','하루 · 기획','모르면 바로 묻는 기획자.'],['art','e13','작화선생 · 디자이너','경주의 장면과 손맛을 만들어요.'],['sia','e13','시아 · 데이터','가상 손님으로 실험해요.'],['moa','e13','모아 · 고객 담당','떠난 손님까지 챙겨요.'],['robo','e13','주판봇 · 수익 담당','매출을 사랑해요.'],['fly','e13','초파리 · 이용자 보호','"세어 봤어?"를 입에 달고 살아요.']]);
 $('#tmpc').insertAdjacentHTML('beforeend',[1,2,3,4,5].map(function(i){return '<img class="s" style="left:'+(14+i*11)+'%;top:'+(19+i*9)+'%" src="../assets/slime/slime_'+i+'.webp" alt="">';}).join(''));
 
+VZ.anim($('#anim'),{title:'쿠키 100개는 어디로 가나',alt:'손님이 낸 쿠키 100개가 배당과 회사 몫으로 나뉘는 애니메이션',dur:16,
+ caps:[[0,'손님 여러 명이 쿠키 100개를 겁니다. 동그라미 하나가 10개입니다.'],[3.5,'떼는 비율이 20%면 평균 80개는 맞힌 손님에게 돌아갑니다.'],[6,'남은 20개가 회사 창고로 갑니다.'],[8,'이번에는 예전 배당표입니다. 계산파 손님이 몽글이에만 100개를 겁니다.'],[11.5,'돌려줄 쿠키가 평균 106개입니다. 받은 100개로는 모자랍니다.'],[13.5,'모자란 6개는 회사 창고에서 나갑니다. 배당표의 구멍입니다.']],
+ draw:function(c,t){var h=t>=8,u=h?t-8:t;c.box(30,90,130,170,'#f4ecf9','#7a3fa0');c.t('손님',95,112,20,'#7a3fa0');c.box(235,110,130,130,'#fdf3e1','#a35c00');c.t('배당표',300,132,20,'#a35c00');c.box(440,90,130,170,'#eaf6f6','#0f7f86');c.t('회사 창고',505,112,20,'#0f7f86');
+  c.t(h?'예전 배당표: 몫 1.06':'새 배당표: 몫 0.80',300,40,24,h?'#c9302c':'#0f7f86');c.s(h?'x3_e01':'x1_e13',62,290,54);if(!h){c.s('x2_e13',112,290,54);}c.s(h&&u>3.5?'robo_e24':'robo_e13',505,292,54);
+  for(var i=0;i<10;i++){var a=[65+(i%5)*15,160+Math.floor(i/5)*26],m=[262+(i%5)*19,175+Math.floor(i/5)*26],k=c.k(u,.3+i*.2,.8),x=a[0]+(m[0]-a[0])*k,y=a[1]+(m[1]-a[1])*k;if(h||i<8){var b=c.k(u,3.5+(i%5)*.12,1);x+=(a[0]-m[0])*b;y+=(a[1]+50-m[1])*b-40*Math.sin(Math.PI*b);}else{var d=c.k(u,6,1);x+=(480+(i-8)*26-m[0])*d;y+=(170-m[1])*d;}c.coin(x,y,10);}
+  if(h){for(var j=0;j<2;j++)c.coin(480+j*26,170,10);var e=c.k(u,5.5,1.2);if(e>0){c.coin(505+(130-505)*e,205+(236-205)*e-60*Math.sin(Math.PI*e),8);c.t('−6',505,214,26,'#c9302c');}}else if(u>7)c.t('+20',505,214,26,'#0f7f86');}});
 /* 1 */
 var A={i:2};G.tabs($('#a-pick'),NM.map(function(n,i){return [i,n];}),2,function(v){A.i=v;});
 function curve(i){var R=seed(),s=0,ys=[0];for(var k=1;k<=1000;k++){s+=1-(EC.draw(P,R)===i?OLD[i]:0);if(k%10===0)ys.push(s);}return ys;}

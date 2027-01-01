@@ -1,0 +1,276 @@
+{
+ "version": "1.3",
+ "page": "game_econ_ch01",
+ "nodes": [
+  {
+   "id": "lab:concept/incentive",
+   "type": "Concept",
+   "label": {
+    "ko": "유인",
+    "en": "Incentive"
+   },
+   "page": "game_econ_ch01",
+   "anchor": "#c1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "이득과 수고를 바꿔 행동을 이끄는 것."
+   }
+  },
+  {
+   "id": "lab:concept/risk-reward",
+   "type": "Concept",
+   "label": {
+    "ko": "위험과 보상",
+    "en": "Risk and reward"
+   },
+   "page": "game_econ_ch01",
+   "anchor": "#c2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "위험한 선택에 더 큰 보상을 두는 장치. 위험은 고르기 전에 보여야 한다."
+   }
+  },
+  {
+   "id": "lab:concept/expected-value",
+   "type": "Concept",
+   "label": {
+    "ko": "기댓값",
+    "en": "Expected value"
+   },
+   "page": "game_econ_ch01",
+   "anchor": "#c2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "확률을 무게로 준 평균."
+   }
+  },
+  {
+   "id": "lab:concept/expected-utility",
+   "type": "Concept",
+   "label": {
+    "ko": "기대효용",
+    "en": "Expected utility"
+   },
+   "page": "game_econ_ch01",
+   "anchor": "#c3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "보상을 만족으로 바꿔 평균을 내고 고르는 방법."
+   }
+  },
+  {
+   "id": "lab:concept/path-balance",
+   "type": "Concept",
+   "label": {
+    "ko": "선택의 균형",
+    "en": "Choice balance"
+   },
+   "page": "game_econ_ch01",
+   "anchor": "#c4",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "두 선택지가 모두 쓰이도록 보상을 맞추는 것."
+   }
+  },
+  {
+   "id": "lab:question/game-econ-01",
+   "type": "Question",
+   "label": {
+    "ko": "같은 경주장인데 어떤 날은 붐비고 어떤 날은 텅 빕니다. 손님을 오게 하는 것은 무엇일까요?",
+    "en": "Chapter question"
+   },
+   "page": "game_econ_ch01",
+   "anchor": "#top",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:quiz/game-econ-01-c1-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "c1 문제 1",
+    "en": "Quiz c1-1"
+   },
+   "page": "game_econ_ch01",
+   "anchor": "#c1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:quiz/game-econ-01-c2-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "c2 문제 1",
+    "en": "Quiz c2-1"
+   },
+   "page": "game_econ_ch01",
+   "anchor": "#c2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:quiz/game-econ-01-c3-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "c3 문제 1",
+    "en": "Quiz c3-1"
+   },
+   "page": "game_econ_ch01",
+   "anchor": "#c3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:quiz/game-econ-01-c4-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "c4 문제 1",
+    "en": "Quiz c4-1"
+   },
+   "page": "game_econ_ch01",
+   "anchor": "#c4",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": []
+  }
+ ],
+ "edges": [
+  {
+   "s": "lab:concept/incentive",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/risk-reward",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/risk-reward",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/expected-value",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/expected-value",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/expected-utility",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/expected-utility",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/path-balance",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/incentive",
+   "p": "lab:raises",
+   "o": "lab:question/game-econ-01",
+   "anchor": "#top",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/game-econ-01-c1-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/incentive",
+   "anchor": "#c1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/game-econ-01-c2-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/risk-reward",
+   "anchor": "#c2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/game-econ-01-c3-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/expected-value",
+   "anchor": "#c3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/game-econ-01-c4-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/expected-utility",
+   "anchor": "#c4",
+   "confidence": "high"
+  }
+ ]
+}

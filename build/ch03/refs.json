@@ -1,0 +1,89 @@
+[
+ {
+  "id": "chow1971",
+  "type": "book",
+  "title": "Great Expectations: The Theory of Optimal Stopping",
+  "author": [
+   {
+    "family": "Chow",
+    "given": "Y. S."
+   },
+   {
+    "family": "Robbins",
+    "given": "Herbert"
+   },
+   {
+    "family": "Siegmund",
+    "given": "David"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1971
+    ]
+   ]
+  },
+  "publisher": "Houghton Mifflin",
+  "accessed": {
+   "date-parts": [
+    [
+     2027,
+     1,
+     2
+    ]
+   ]
+  },
+  "lab": {
+   "work": "lab:work/chow1971",
+   "role": "background",
+   "supports": [
+    "lab:concept/press-your-luck"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true
+   },
+   "checkedBy": "서지 기억값, 원문 대조 필요"
+  }
+ },
+ {
+  "id": "gognaa2026",
+  "type": "webpage",
+  "title": "Game Mechanics That Make Games Fun",
+  "author": [
+   {
+    "literal": "Gogna (@gognaa)"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "URL": "https://x.com/gognaa/status/2137959034422776174",
+  "accessed": {
+   "date-parts": [
+    [
+     2027,
+     1,
+     2
+    ]
+   ]
+  },
+  "lab": {
+   "work": "lab:work/gognaa2026",
+   "role": "background",
+   "supports": [
+    "lab:concept/press-your-luck"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true
+   },
+   "checkedBy": "저자 제공 이미지"
+  }
+ }
+]

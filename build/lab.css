@@ -25,3 +25,10 @@ img.si{width:24px;height:24px;vertical-align:-7px;margin-right:4px}
 .chap{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}@media(max-width:760px){.chap{grid-template-columns:1fr}}
 .chap>*{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:16px;color:var(--text);text-decoration:none;display:block}
 .chap a{border:2px solid var(--terrain)}.chap small{color:var(--muted);display:block}.chap b{font-size:18px}.chap .st{color:var(--terrain);font-weight:700}
+.av{width:100%;max-width:720px;aspect-ratio:600/330;display:block;margin:0 auto;border:1px solid var(--rule);border-radius:10px;background:#fff}
+.anim .acap{max-width:720px;margin:10px auto;min-height:3.6em;font-weight:500}.anim .ctrl{max-width:720px;margin:0 auto}.anim input{flex:1;max-width:none;width:auto}
+.fig{margin:18px 0}.fig svg{display:block;width:100%;height:auto;margin:0 auto}.fig.dia svg{max-width:720px}.fig.info svg{max-width:640px;border:1px solid var(--rule);border-radius:14px}
+.fig figcaption{text-align:center;color:var(--muted);font-size:14px;margin-top:8px}.fig.info .ctrl{justify-content:center}
+.flow{stroke-dasharray:9 7;animation:fl 1.1s linear infinite}@keyframes fl{to{stroke-dashoffset:-16}}@media(prefers-reduced-motion:reduce){.flow{animation:none}}
+.tg{position:relative;height:74px;border:2px solid #16212b;border-radius:12px;overflow:hidden;background:#eef2f6;touch-action:manipulation}.tg i{position:absolute;top:0;bottom:0}.tg .mk{width:4px;background:#16212b;left:0}
+.bag{font-size:34px;font-weight:700;font-variant-numeric:tabular-nums}

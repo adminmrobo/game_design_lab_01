@@ -1,0 +1,81 @@
+[
+ {
+  "id": "csik1990flow",
+  "type": "book",
+  "title": "Flow: The Psychology of Optimal Experience",
+  "author": [
+   {
+    "family": "Csikszentmihalyi",
+    "given": "Mihaly"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1990
+    ]
+   ]
+  },
+  "publisher": "Harper & Row",
+  "accessed": {
+   "date-parts": [
+    [
+     2027,
+     1,
+     2
+    ]
+   ]
+  },
+  "lab": {
+   "work": "lab:work/csik1990flow",
+   "role": "background",
+   "supports": [
+    "lab:concept/perfect-timing"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true
+   },
+   "checkedBy": "서지 기억값, 원문 대조 필요"
+  }
+ },
+ {
+  "id": "gognaa2026",
+  "type": "webpage",
+  "title": "Game Mechanics That Make Games Fun",
+  "author": [
+   {
+    "literal": "Gogna (@gognaa)"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "URL": "https://x.com/gognaa/status/2137959034422776174",
+  "accessed": {
+   "date-parts": [
+    [
+     2027,
+     1,
+     2
+    ]
+   ]
+  },
+  "lab": {
+   "work": "lab:work/gognaa2026",
+   "role": "background",
+   "supports": [
+    "lab:concept/perfect-timing"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true
+   },
+   "checkedBy": "저자 제공 이미지"
+  }
+ }
+]

@@ -1,0 +1,276 @@
+{
+ "version": "1.3",
+ "page": "game_econ_ch03",
+ "nodes": [
+  {
+   "id": "lab:concept/press-your-luck",
+   "type": "Concept",
+   "label": {
+    "ko": "배짱 승부",
+    "en": "Press your luck"
+   },
+   "page": "game_econ_ch03",
+   "anchor": "#c1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "모은 것을 모두 걸고 한 번 더 도전할지 정하는 장치."
+   }
+  },
+  {
+   "id": "lab:concept/mean-vs-typical",
+   "type": "Concept",
+   "label": {
+    "ko": "평균과 보통 손님의 차이",
+    "en": "Mean vs typical outcome"
+   },
+   "page": "game_econ_ch03",
+   "anchor": "#c1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "드문 큰 성공이 평균을 올려, 대부분의 결과와 달라지는 현상."
+   }
+  },
+  {
+   "id": "lab:concept/optimal-stopping",
+   "type": "Concept",
+   "label": {
+    "ko": "최적 정지",
+    "en": "Optimal stopping"
+   },
+   "page": "game_econ_ch03",
+   "anchor": "#c2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "계속할 때와 멈출 때를 견줘 가장 좋은 멈춤을 찾는 문제."
+   }
+  },
+  {
+   "id": "lab:concept/personal-threshold",
+   "type": "Concept",
+   "label": {
+    "ko": "사람마다 다른 멈춤 기준",
+    "en": "Personal stopping threshold"
+   },
+   "page": "game_econ_ch03",
+   "anchor": "#c3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "만족을 느끼는 방식에 따라 필요한 성공 확률이 달라진다."
+   }
+  },
+  {
+   "id": "lab:concept/law-of-large-numbers",
+   "type": "Concept",
+   "label": {
+    "ko": "큰 수의 법칙",
+    "en": "Law of large numbers"
+   },
+   "page": "game_econ_ch03",
+   "anchor": "#c4",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "많이 할수록 본 평균이 진짜 평균에 가까워지는 성질."
+   }
+  },
+  {
+   "id": "lab:question/game-econ-03",
+   "type": "Question",
+   "label": {
+    "ko": "지금 챙기면 40개, 한 번 더 성공하면 80개. 여러분이라면 언제 멈추겠습니까?",
+    "en": "Chapter question"
+   },
+   "page": "game_econ_ch03",
+   "anchor": "#top",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:quiz/game-econ-03-c1-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "c1 문제 1",
+    "en": "Quiz c1-1"
+   },
+   "page": "game_econ_ch03",
+   "anchor": "#c1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:quiz/game-econ-03-c2-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "c2 문제 1",
+    "en": "Quiz c2-1"
+   },
+   "page": "game_econ_ch03",
+   "anchor": "#c2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:quiz/game-econ-03-c3-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "c3 문제 1",
+    "en": "Quiz c3-1"
+   },
+   "page": "game_econ_ch03",
+   "anchor": "#c3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:quiz/game-econ-03-c4-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "c4 문제 1",
+    "en": "Quiz c4-1"
+   },
+   "page": "game_econ_ch03",
+   "anchor": "#c4",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": []
+  }
+ ],
+ "edges": [
+  {
+   "s": "lab:concept/press-your-luck",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/mean-vs-typical",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/mean-vs-typical",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/optimal-stopping",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/optimal-stopping",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/personal-threshold",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/personal-threshold",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/law-of-large-numbers",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/press-your-luck",
+   "p": "lab:raises",
+   "o": "lab:question/game-econ-03",
+   "anchor": "#top",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/game-econ-03-c1-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/press-your-luck",
+   "anchor": "#c1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/game-econ-03-c2-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/mean-vs-typical",
+   "anchor": "#c2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/game-econ-03-c3-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/optimal-stopping",
+   "anchor": "#c3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/game-econ-03-c4-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/personal-threshold",
+   "anchor": "#c4",
+   "confidence": "high"
+  }
+ ]
+}

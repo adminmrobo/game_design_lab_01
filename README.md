@@ -4,18 +4,21 @@
 [AI로 풀어보는 게임](https://adminmrobo.github.io/ai_game_lab/)의 2부입니다.
 
 - 페이지: https://adminmrobo.github.io/game_design_lab_01/
-- 공개: **2장 · 배당은 얼마로 하나** (`ch02/`, 시험판)
+- 공개(시험판): **1부 1~4장** — 손님은 왜 오나 · 배당은 얼마로 하나 · 멈출까, 더 갈까 · 손맛에도 값이 있다
+- 장마다 애니메이션, 다이어그램, 한 장 인포그래픽이 들어 있습니다.
 - 기획안: [docs/PLAN.md](docs/PLAN.md)
 
 ## 다시 만들기
 
 ```bash
-node code/check_ch02.js          # 숫자 검산 → build/ch02/nums.json
-python3 build/ch02/kg_defs.py    # 지식 색인
-node build/build.js              # index.html, ch02/index.html
+node code/check_ch02.js          # 2장 숫자 검산
+node code/check_part1.js         # 1·3·4장 숫자 검산
+python3 build/ch02/kg_defs.py    # 2장 지식 색인
+python3 build/make.py            # 1·3·4장 원고·색인, 1~4장 그림
+node build/build.js              # index.html, ch01~ch04
 ```
 
-원고는 `build/`에서 고칩니다. `index.html`과 `ch02/index.html`은 조립 결과입니다.
+원고는 `build/`에서 고칩니다. `index.html`과 `ch01~ch04/index.html`은 조립 결과입니다.
 쿠키는 연습용이며 모든 숫자는 교육용 예시입니다. 캐릭터 이름·설정·그림은 저작권자 안상선의 허락 없이 사용할 수 없습니다.
 
 글 · 안상선 ((주)M-Robo 대표)

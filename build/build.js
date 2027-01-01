@@ -17,10 +17,10 @@ function attach(H,kg,refs,meta){
   let p=H.lastIndexOf('<footer');H=H.slice(0,p)+body+H.slice(p);p=H.lastIndexOf('</body>');return H.slice(0,p)+'<script>\n'+kgx+'\n</'+'script>\n'+H.slice(p);}
 function sprites(base){const S={};fs.readdirSync(path.join(R,'assets/char')).forEach(f=>{S[f.replace('.webp','')]=base+'assets/char/'+f;});
   return 'window.SPRITE='+JSON.stringify(S)+';window.SPRITE_ALIAS={asst_smile:"asst_e13",fly_clip:"fly_e13",robo_smile:"robo_e13",sia_smile:"sia_e13",moa_smile:"moa_e13",x1_hint:"x1_e13",x2_hint:"x2_e13",x3_hint:"x3_e13"};';}
-const parts=base=>({CSS:'<style>\n'+rd('common.css')+rd('page.css')+rd('lab.css')+'\n</style>',SPRITES:sprites(base),COMMON:rd('common.js')+rd('lab.js'),SFX:rd('sfx.js'),GAMEJS:rd('game.js')});
+const parts=base=>({CSS:'<style>\n'+rd('common.css')+rd('page.css')+rd('lab.css')+'\n</style>',SPRITES:sprites(base),COMMON:rd('common.js')+rd('lab.js'),SFX:rd('sfx.js'),GAMEJS:rd('game.js'),VIZ:rd('viz.js')});
 function fill(s,base,extra){const P=Object.assign(parts(base),extra||{});return s.replace(/(?:<!--|\/\*)@@([A-Z]+)@@(?:-->|\*\/)/g,(m,k)=>{if(!(k in P))throw new Error('부품 없음: '+k);return P[k];});}
 function out(f,H){fs.writeFileSync(path.join(R,f),H);console.log(f,(Buffer.byteLength(H)/1024).toFixed(0)+' KB');}
 out('index.html',fill(rd('index.src.html'),''));
 for(const d of fs.readdirSync(B).filter(x=>/^ch\d\d$/.test(x))){const N=JSON.parse(rd(d+'/nums.json'));
   let H=rd(d+'/src.html').replace(/@@([A-Z0-9_]+)@@/g,(m,k,i,s)=>{if(/(<!--|\/\*)$/.test(s.slice(0,i)))return m;if(!(k in N))throw new Error('숫자 없음: '+k);return N[k];});
-  H=fill(H,'../',{ENGINE:rd(d+'/econ.js')});out(d+'/index.html',attach(H,JSON.parse(rd(d+'/kg.json')),JSON.parse(rd(d+'/refs.json')),JSON.parse(rd(d+'/meta.json'))));}
+  H=fill(H,'../',{ENGINE:rd(d+'/econ.js'),PAGE:has(d+'/page.js')?rd(d+'/page.js').replace(/@@([A-Z0-9_]+)@@/g,(m,k)=>{if(!(k in N))throw new Error('숫자 없음: '+k);return N[k];}):'',INFO:rd(d+'/info.svg'),DIAG:rd(d+'/diag.svg')});out(d+'/index.html',attach(H,JSON.parse(rd(d+'/kg.json')),JSON.parse(rd(d+'/refs.json')),JSON.parse(rd(d+'/meta.json'))));}

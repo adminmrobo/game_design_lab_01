@@ -1,0 +1,85 @@
+[
+ {
+  "id": "vnm1944",
+  "type": "book",
+  "title": "Theory of Games and Economic Behavior",
+  "author": [
+   {
+    "family": "von Neumann",
+    "given": "John"
+   },
+   {
+    "family": "Morgenstern",
+    "given": "Oskar"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1944
+    ]
+   ]
+  },
+  "publisher": "Princeton University Press",
+  "accessed": {
+   "date-parts": [
+    [
+     2027,
+     1,
+     2
+    ]
+   ]
+  },
+  "lab": {
+   "work": "lab:work/vnm1944",
+   "role": "background",
+   "supports": [
+    "lab:concept/incentive"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true
+   },
+   "checkedBy": "서지 기억값, 원문 대조 필요"
+  }
+ },
+ {
+  "id": "gognaa2026",
+  "type": "webpage",
+  "title": "Game Mechanics That Make Games Fun",
+  "author": [
+   {
+    "literal": "Gogna (@gognaa)"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "URL": "https://x.com/gognaa/status/2137959034422776174",
+  "accessed": {
+   "date-parts": [
+    [
+     2027,
+     1,
+     2
+    ]
+   ]
+  },
+  "lab": {
+   "work": "lab:work/gognaa2026",
+   "role": "background",
+   "supports": [
+    "lab:concept/incentive"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true
+   },
+   "checkedBy": "저자 제공 이미지"
+  }
+ }
+]
