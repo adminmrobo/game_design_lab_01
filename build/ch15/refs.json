@@ -1,0 +1,50 @@
+[
+ {
+  "id": "adams1976",
+  "type": "article-journal",
+  "title": "Commodity Bundling and the Burden of Monopoly",
+  "author": [
+   {
+    "family": "Adams",
+    "given": "William James"
+   },
+   {
+    "family": "Yellen",
+    "given": "Janet L."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1976
+    ]
+   ]
+  },
+  "container-title": "The Quarterly Journal of Economics",
+  "volume": "90",
+  "page": "475-498",
+  "accessed": {
+   "date-parts": [
+    [
+     2027,
+     1,
+     2
+    ]
+   ]
+  },
+  "lab": {
+   "work": "lab:work/adams1976",
+   "role": "background",
+   "supports": [
+    "lab:concept/bundling"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "year": true,
+    "pages": true
+   },
+   "checkedBy": "웹 서지 대조 2027-01-02"
+  }
+ }
+]

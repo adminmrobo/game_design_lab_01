@@ -37,8 +37,8 @@ def page(no, c, nav):
 <section class="sec" id="ai"><div class="wrap"><div class="aicheck"><h4>AI 판단 코너 — {c["ai"][0]}</h4><div data-dlg="aic"></div><ol>{"".join(f"<li>{x}</li>" for x in c["ai"][1])}</ol></div></div></section>
 <section class="sec" id="duel"><div class="wrap"><h2>대결 — {c["duel"][0]}</h2><div data-dlg="duel"></div><div class="panel"><div class="ctrl"><div class="group"><span class="glabel">{c["duel"][1]}</span><span class="tabs" id="g-p"></span></div><button class="bt primary" type="button" id="g-go">겨루기</button></div><div id="g-r" aria-live="polite"></div></div><div class="quiz" data-quiz="duel"></div></div></section>
 <section class="sec" id="sum"><div class="wrap"><h2>정리 — 한 장으로 보기</h2>{figure("info", "이 장의 핵심을 한 장에 담은 인포그래픽입니다.", no)}<h3>무엇이 무엇을 바꾸나</h3>{figure("diag", c["dcap"], no)}<div data-dlg="outro"></div><div class="review"><b>한 번 더 생각하기</b> {c["think"]}</div><div class="next"><a href="../index.html"><b>목차로</b> · 게임의 경제학</a>{pv}{nx}{c["links"]}</div></div></section></main>
-<footer><div class="wrap"><h3>참고한 자료</h3><table><tr><th>번호</th><th>자료</th><th>쓰인 곳</th></tr>{c["refs"]}<tr><td>[2]</td><td>Gogna (@gognaa), Game Mechanics That Make Games Fun, X 게시물 (2026-12-29). <a href="https://x.com/gognaa/status/2137959034422776174">원문</a></td><td>{c["gref"]}만 참고. 글·그림·예시는 새로 만들었습니다.</td></tr></table>
-<ul><li>손님의 성격, 확률, 쿠키 수는 모두 이 페이지가 정한 교육용 값입니다. 경영·투자 권고가 아닙니다.</li><li>본문 숫자는 저장소의 code/check_part1.js로 다시 계산할 수 있습니다.</li><li>쿠키는 돈으로 바꿀 수 없습니다.</li></ul><p>캐릭터 이름·설정·그림은 저작권자 안상선의 허락 없이 사용할 수 없습니다.</p><p>글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a>) · (주)M-Robo</p></div></footer>
+<footer><div class="wrap"><h3>참고한 자료</h3><table><tr><th>번호</th><th>자료</th><th>쓰인 곳</th></tr>{c["refs"]}{GN(c)}</table>
+<ul><li>손님의 성격, 확률, 쿠키 수는 모두 이 페이지가 정한 교육용 값입니다. 경영·투자 권고가 아닙니다.</li><li>본문 숫자는 저장소의 code/{c.get("chk", "check_part1.js")}로 다시 계산할 수 있습니다.</li><li>쿠키는 돈으로 바꿀 수 없습니다.</li></ul><p>캐릭터 이름·설정·그림은 저작권자 안상선의 허락 없이 사용할 수 없습니다.</p><p>글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a>) · (주)M-Robo</p></div></footer>
 <script>
 /*@@SPRITES@@*/
 /*@@COMMON@@*/
@@ -51,6 +51,7 @@ U.dialogues(DLG);PG.cast();$('#tmpc').insertAdjacentHTML('beforeend',[1,2,3,4,5]
 /*@@PAGE@@*/
 U.Study({{quiz:QZ}});U.fillImgs();}})();
 </script></body></html>'''
+def GN(c): return f'<tr><td>[2]</td><td>Gogna (@gognaa), Game Mechanics That Make Games Fun, X 게시물 (2026-12-29). <a href="https://x.com/gognaa/status/2137959034422776174">원문</a></td><td>{c["gref"]}만 참고. 글·그림·예시는 새로 만들었습니다.</td></tr>' if c.get("gref") else ""
 def kg(no, c):
     g = KG(f"game_econ_ch{no:02d}", SITE + f"ch{no:02d}/", "econ"); ids = []
     for k, ko, en, a, d in c["kg"]: ids.append(g.n("lab:concept/" + k, "Concept", ko, en, "#" + a, 1, d))
@@ -58,12 +59,13 @@ def kg(no, c):
     qn = g.n(f"lab:question/game-econ-{no:02d}", "Question", c["q"].split("?")[0] + "?", "Chapter question", "#top", 1); g.e(ids[0], "raises", qn, "#top")
     g.quiz(f"game-econ-{no:02d}", [(f"c{i+1}", 1, ids[min(i, len(ids)-1)]) for i in range(len(c["stages"]))])
     for x in g.nodes: x["domain"] = ["econ"]
-    A = (2027, 1, 2); r = [c["ref"](ids, A), ref("gognaa2026", "webpage", "Game Mechanics That Make Games Fun", [{"literal": "Gogna (@gognaa)"}], 2026, {"URL": "https://x.com/gognaa/status/2137959034422776174"}, "background", [ids[0]], {"title": True}, "저자 제공 이미지", A)]
+    A = (2027, 1, 2); r = [c["ref"](ids, A)] + [ref("gognaa2026", "webpage", "Game Mechanics That Make Games Fun", [{"literal": "Gogna (@gognaa)"}], 2026, {"URL": "https://x.com/gognaa/status/2137959034422776174"}, "background", [ids[0]], {"title": True}, "저자 제공 이미지", A)] * bool(c.get("gref"))
     T = f"게임의 경제학 {no}장 · {c['t']}"
     write(B / f"ch{no:02d}", g, r, {"title": T, "series": "게임의 경제학 — 슬라임 경주장을 경영하라", "number": str(no), "creator": [{"name": "안상선", "role": "author", "affiliation": "(주)M-Robo"}], "date": "2027-01-02", "version": "0.1", "language": ["ko"], "license": "", "url": SITE + f"ch{no:02d}/", "about": ids[:3], "basedOn": [x["id"] for x in r], "educationalLevel": "입문", "learningResourceType": "interactive explainer", "suggestedCitation": "안상선 (2027). " + T + " v0.1."})
 if __name__ == "__main__":
     from chapters import CH, FIG
-    names = {1: "손님은 왜 오나", 2: "배당은 얼마로 하나", 3: "멈출까, 더 갈까", 4: "손맛에도 값이 있다"}
+    import chapters4; CH.update(chapters4.CH); FIG.update(chapters4.FIG)
+    names = {n: c["t"] for n, c in CH.items()}; names[2] = "배당은 얼마로 하나"
     for no, c in CH.items():
         nav = [(no-1, names[no-1]) if no-1 in names else None, (no+1, names[no+1]) if no+1 in names else None]
         (B / f"ch{no:02d}/src.html").write_text(page(no, c, nav)); kg(no, c)

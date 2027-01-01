@@ -1,0 +1,250 @@
+{
+ "version": "1.3",
+ "page": "game_econ_ch14",
+ "nodes": [
+  {
+   "id": "lab:concept/willingness-to-pay",
+   "type": "Concept",
+   "label": {
+    "ko": "낼 마음(지불의사)",
+    "en": "Willingness to pay"
+   },
+   "page": "game_econ_ch14",
+   "anchor": "#c1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "이 정도까지는 내겠다고 생각하는 최고 금액."
+   }
+  },
+  {
+   "id": "lab:concept/price-discrimination-game",
+   "type": "Concept",
+   "label": {
+    "ko": "가격차별",
+    "en": "Price discrimination"
+   },
+   "page": "game_econ_ch14",
+   "anchor": "#c1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "손님이나 상품에 따라 다른 값을 받는 것."
+   }
+  },
+  {
+   "id": "lab:concept/self-selection",
+   "type": "Concept",
+   "label": {
+    "ko": "스스로 고르게 하기(선별)",
+    "en": "Self-selection"
+   },
+   "page": "game_econ_ch14",
+   "anchor": "#c2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "상품을 나눠 손님이 스스로 자기 유형을 드러내게 하는 방법."
+   }
+  },
+  {
+   "id": "lab:concept/cosmetic-item",
+   "type": "Concept",
+   "label": {
+    "ko": "외형 상품",
+    "en": "Cosmetic item"
+   },
+   "page": "game_econ_ch14",
+   "anchor": "#c3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "모습만 바꾸고 힘은 그대로인 상품."
+   }
+  },
+  {
+   "id": "lab:concept/pay-to-win",
+   "type": "Concept",
+   "label": {
+    "ko": "능력 상품",
+    "en": "Pay-to-win item"
+   },
+   "page": "game_econ_ch14",
+   "anchor": "#c3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "돈을 내면 이기기 쉬워지는 상품."
+   }
+  },
+  {
+   "id": "lab:question/game-econ-14",
+   "type": "Question",
+   "label": {
+    "ko": "낼 마음이 1,000원인 손님과 10만 원인 손님이 함께 있습니다. 값을 하나만 붙여도 될까요?",
+    "en": "Chapter question"
+   },
+   "page": "game_econ_ch14",
+   "anchor": "#top",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:quiz/game-econ-14-c1-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "c1 문제 1",
+    "en": "Quiz c1-1"
+   },
+   "page": "game_econ_ch14",
+   "anchor": "#c1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:quiz/game-econ-14-c2-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "c2 문제 1",
+    "en": "Quiz c2-1"
+   },
+   "page": "game_econ_ch14",
+   "anchor": "#c2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:quiz/game-econ-14-c3-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "c3 문제 1",
+    "en": "Quiz c3-1"
+   },
+   "page": "game_econ_ch14",
+   "anchor": "#c3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": []
+  }
+ ],
+ "edges": [
+  {
+   "s": "lab:concept/willingness-to-pay",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/price-discrimination-game",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/price-discrimination-game",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/self-selection",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/self-selection",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/cosmetic-item",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/cosmetic-item",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/pay-to-win",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/willingness-to-pay",
+   "p": "lab:raises",
+   "o": "lab:question/game-econ-14",
+   "anchor": "#top",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/game-econ-14-c1-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/willingness-to-pay",
+   "anchor": "#c1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/game-econ-14-c2-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/price-discrimination-game",
+   "anchor": "#c2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/game-econ-14-c3-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/self-selection",
+   "anchor": "#c3",
+   "confidence": "high"
+  }
+ ]
+}

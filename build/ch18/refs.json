@@ -1,0 +1,51 @@
+[
+ {
+  "id": "rochet2003",
+  "type": "article-journal",
+  "title": "Platform Competition in Two-Sided Markets",
+  "author": [
+   {
+    "family": "Rochet",
+    "given": "Jean-Charles"
+   },
+   {
+    "family": "Tirole",
+    "given": "Jean"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2003
+    ]
+   ]
+  },
+  "container-title": "Journal of the European Economic Association",
+  "volume": "1",
+  "page": "990-1029",
+  "DOI": "10.1162/154247603322493212",
+  "accessed": {
+   "date-parts": [
+    [
+     2027,
+     1,
+     2
+    ]
+   ]
+  },
+  "lab": {
+   "work": "lab:work/rochet2003",
+   "role": "background",
+   "supports": [
+    "lab:concept/rewarded-ad"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "year": true,
+    "pages": true
+   },
+   "checkedBy": "웹 서지 대조 2027-01-02"
+  }
+ }
+]

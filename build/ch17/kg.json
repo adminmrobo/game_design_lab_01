@@ -1,0 +1,250 @@
+{
+ "version": "1.3",
+ "page": "game_econ_ch17",
+ "nodes": [
+  {
+   "id": "lab:concept/probability-item",
+   "type": "Concept",
+   "label": {
+    "ko": "확률형 아이템",
+    "en": "Loot box"
+   },
+   "page": "game_econ_ch17",
+   "anchor": "#c1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "무엇이 나올지 우연으로 정해지는 상품."
+   }
+  },
+  {
+   "id": "lab:concept/guaranteed-reward",
+   "type": "Concept",
+   "label": {
+    "ko": "확정 보상(천장)",
+    "en": "Pity system"
+   },
+   "page": "game_econ_ch17",
+   "anchor": "#c1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "정해진 횟수가 되면 반드시 주는 장치."
+   }
+  },
+  {
+   "id": "lab:concept/coupon-collector",
+   "type": "Concept",
+   "label": {
+    "ko": "쿠폰 수집가 문제",
+    "en": "Coupon collector's problem"
+   },
+   "page": "game_econ_ch17",
+   "anchor": "#c2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "모두 모을 때까지 걸리는 횟수를 세는 문제. 마지막이 가장 오래 걸린다."
+   }
+  },
+  {
+   "id": "lab:concept/spending-cap",
+   "type": "Concept",
+   "label": {
+    "ko": "지출 한도",
+    "en": "Spending cap"
+   },
+   "page": "game_econ_ch17",
+   "anchor": "#c3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "한 달에 쓸 수 있는 최고 금액을 정하는 장치."
+   }
+  },
+  {
+   "id": "lab:concept/loss-aversion-game",
+   "type": "Concept",
+   "label": {
+    "ko": "손실회피",
+    "en": "Loss aversion"
+   },
+   "page": "game_econ_ch17",
+   "anchor": "#c3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "얻은 기쁨보다 잃은 아픔을 더 크게 느끼는 경향."
+   }
+  },
+  {
+   "id": "lab:question/game-econ-17",
+   "type": "Question",
+   "label": {
+    "ko": "당첨 확률 2%. 50번 뽑으면 꼭 하나는 나올까요?",
+    "en": "Chapter question"
+   },
+   "page": "game_econ_ch17",
+   "anchor": "#top",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:quiz/game-econ-17-c1-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "c1 문제 1",
+    "en": "Quiz c1-1"
+   },
+   "page": "game_econ_ch17",
+   "anchor": "#c1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:quiz/game-econ-17-c2-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "c2 문제 1",
+    "en": "Quiz c2-1"
+   },
+   "page": "game_econ_ch17",
+   "anchor": "#c2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:quiz/game-econ-17-c3-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "c3 문제 1",
+    "en": "Quiz c3-1"
+   },
+   "page": "game_econ_ch17",
+   "anchor": "#c3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": []
+  }
+ ],
+ "edges": [
+  {
+   "s": "lab:concept/probability-item",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/guaranteed-reward",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/guaranteed-reward",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/coupon-collector",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/coupon-collector",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/spending-cap",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/spending-cap",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/loss-aversion-game",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/probability-item",
+   "p": "lab:raises",
+   "o": "lab:question/game-econ-17",
+   "anchor": "#top",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/game-econ-17-c1-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/probability-item",
+   "anchor": "#c1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/game-econ-17-c2-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/guaranteed-reward",
+   "anchor": "#c2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/game-econ-17-c3-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/coupon-collector",
+   "anchor": "#c3",
+   "confidence": "high"
+  }
+ ]
+}

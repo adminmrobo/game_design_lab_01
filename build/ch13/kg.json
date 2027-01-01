@@ -1,0 +1,250 @@
+{
+ "version": "1.3",
+ "page": "game_econ_ch13",
+ "nodes": [
+  {
+   "id": "lab:concept/fixed-cost",
+   "type": "Concept",
+   "label": {
+    "ko": "고정비",
+    "en": "Fixed cost"
+   },
+   "page": "game_econ_ch13",
+   "anchor": "#c1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "손님 수와 상관없이 드는 비용."
+   }
+  },
+  {
+   "id": "lab:concept/marginal-cost-server",
+   "type": "Concept",
+   "label": {
+    "ko": "한 명 늘 때의 비용",
+    "en": "Marginal cost per user"
+   },
+   "page": "game_econ_ch13",
+   "anchor": "#c1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "손님이 한 명 늘 때 더 드는 비용."
+   }
+  },
+  {
+   "id": "lab:concept/package-pricing",
+   "type": "Concept",
+   "label": {
+    "ko": "패키지 판매",
+    "en": "Premium pricing"
+   },
+   "page": "game_econ_ch13",
+   "anchor": "#c2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "한 번 값을 받고 모두 쓰게 하는 방식."
+   }
+  },
+  {
+   "id": "lab:concept/free-to-play",
+   "type": "Concept",
+   "label": {
+    "ko": "부분유료",
+    "en": "Free-to-play"
+   },
+   "page": "game_econ_ch13",
+   "anchor": "#c3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "공짜로 열고 일부 손님에게서 돈을 받는 방식."
+   }
+  },
+  {
+   "id": "lab:concept/conversion-rate-game",
+   "type": "Concept",
+   "label": {
+    "ko": "결제 비율",
+    "en": "Conversion rate"
+   },
+   "page": "game_econ_ch13",
+   "anchor": "#c3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "손님 가운데 돈을 내는 사람의 비율."
+   }
+  },
+  {
+   "id": "lab:question/game-econ-13",
+   "type": "Question",
+   "label": {
+    "ko": "2만 원에 파는 게임과 공짜로 여는 게임, 어느 쪽이 더 많이 벌까요?",
+    "en": "Chapter question"
+   },
+   "page": "game_econ_ch13",
+   "anchor": "#top",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:quiz/game-econ-13-c1-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "c1 문제 1",
+    "en": "Quiz c1-1"
+   },
+   "page": "game_econ_ch13",
+   "anchor": "#c1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:quiz/game-econ-13-c2-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "c2 문제 1",
+    "en": "Quiz c2-1"
+   },
+   "page": "game_econ_ch13",
+   "anchor": "#c2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:quiz/game-econ-13-c3-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "c3 문제 1",
+    "en": "Quiz c3-1"
+   },
+   "page": "game_econ_ch13",
+   "anchor": "#c3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": []
+  }
+ ],
+ "edges": [
+  {
+   "s": "lab:concept/fixed-cost",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/marginal-cost-server",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/marginal-cost-server",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/package-pricing",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/package-pricing",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/free-to-play",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/free-to-play",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/conversion-rate-game",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/fixed-cost",
+   "p": "lab:raises",
+   "o": "lab:question/game-econ-13",
+   "anchor": "#top",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/game-econ-13-c1-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/fixed-cost",
+   "anchor": "#c1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/game-econ-13-c2-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/marginal-cost-server",
+   "anchor": "#c2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/game-econ-13-c3-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/package-pricing",
+   "anchor": "#c3",
+   "confidence": "high"
+  }
+ ]
+}

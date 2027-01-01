@@ -1,0 +1,41 @@
+[
+ {
+  "id": "ahn2026marketpower",
+  "type": "webpage",
+  "title": "미시경제학 연구실: 시장지배력",
+  "author": [
+   {
+    "literal": "안상선"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "URL": "https://adminmrobo.github.io/micro_economics/03_market_power.html",
+  "accessed": {
+   "date-parts": [
+    [
+     2027,
+     1,
+     2
+    ]
+   ]
+  },
+  "lab": {
+   "work": "lab:work/ahn2026marketpower",
+   "role": "background",
+   "supports": [
+    "lab:concept/willingness-to-pay"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true
+   },
+   "checkedBy": "저장소"
+  }
+ }
+]
