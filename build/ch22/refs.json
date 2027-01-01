@@ -1,0 +1,85 @@
+[
+ {
+  "id": "weitzman1979",
+  "type": "article-journal",
+  "title": "Optimal Search for the Best Alternative",
+  "author": [
+   {
+    "family": "Weitzman",
+    "given": "Martin L."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1979
+    ]
+   ]
+  },
+  "container-title": "Econometrica",
+  "volume": "47",
+  "page": "641-654",
+  "accessed": {
+   "date-parts": [
+    [
+     2027,
+     1,
+     2
+    ]
+   ]
+  },
+  "lab": {
+   "work": "lab:work/weitzman1979",
+   "role": "background",
+   "supports": [
+    "lab:concept/search-cost"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "year": true,
+    "pages": true
+   },
+   "checkedBy": "웹 서지 대조 2027-01-02"
+  }
+ },
+ {
+  "id": "gognaa2026",
+  "type": "webpage",
+  "title": "Game Mechanics That Make Games Fun",
+  "author": [
+   {
+    "literal": "Gogna (@gognaa)"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "URL": "https://x.com/gognaa/status/2137959034422776174",
+  "accessed": {
+   "date-parts": [
+    [
+     2027,
+     1,
+     2
+    ]
+   ]
+  },
+  "lab": {
+   "work": "lab:work/gognaa2026",
+   "role": "background",
+   "supports": [
+    "lab:concept/search-cost"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true
+   },
+   "checkedBy": "저자 제공 이미지"
+  }
+ }
+]

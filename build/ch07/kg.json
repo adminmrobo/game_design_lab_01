@@ -1,0 +1,250 @@
+{
+ "version": "1.3",
+ "page": "game_econ_ch07",
+ "nodes": [
+  {
+   "id": "lab:concept/counter-triangle",
+   "type": "Concept",
+   "label": {
+    "ko": "상성",
+    "en": "Rock-paper-scissors relation"
+   },
+   "page": "game_econ_ch07",
+   "anchor": "#c1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "서로 물고 물려 늘 이기는 것이 없는 관계."
+   }
+  },
+  {
+   "id": "lab:concept/nash-equilibrium-game",
+   "type": "Concept",
+   "label": {
+    "ko": "내시 균형",
+    "en": "Nash equilibrium"
+   },
+   "page": "game_econ_ch07",
+   "anchor": "#c1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "누구도 혼자 바꿔 더 나아질 수 없는 상태."
+   }
+  },
+  {
+   "id": "lab:concept/mixed-strategy",
+   "type": "Concept",
+   "label": {
+    "ko": "혼합전략",
+    "en": "Mixed strategy"
+   },
+   "page": "game_econ_ch07",
+   "anchor": "#c1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "여러 방법을 정한 비율로 섞어 쓰는 것."
+   }
+  },
+  {
+   "id": "lab:concept/balance-patch",
+   "type": "Concept",
+   "label": {
+    "ko": "균형 조정",
+    "en": "Balance patch"
+   },
+   "page": "game_econ_ch07",
+   "anchor": "#c2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "기술의 힘을 고쳐 고르는 비율을 바꾸는 일."
+   }
+  },
+  {
+   "id": "lab:concept/predictability",
+   "type": "Concept",
+   "label": {
+    "ko": "읽히는 버릇",
+    "en": "Predictability"
+   },
+   "page": "game_econ_ch07",
+   "anchor": "#c3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "상대가 다음 수를 맞힐 수 있게 하는 되풀이."
+   }
+  },
+  {
+   "id": "lab:question/game-econ-07",
+   "type": "Question",
+   "label": {
+    "ko": "가장 강한 기술을 더 강하게 만들었더니, 왜 다른 기술을 쓰는 사람이 늘어날까요?",
+    "en": "Chapter question"
+   },
+   "page": "game_econ_ch07",
+   "anchor": "#top",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:quiz/game-econ-07-c1-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "c1 문제 1",
+    "en": "Quiz c1-1"
+   },
+   "page": "game_econ_ch07",
+   "anchor": "#c1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:quiz/game-econ-07-c2-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "c2 문제 1",
+    "en": "Quiz c2-1"
+   },
+   "page": "game_econ_ch07",
+   "anchor": "#c2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:quiz/game-econ-07-c3-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "c3 문제 1",
+    "en": "Quiz c3-1"
+   },
+   "page": "game_econ_ch07",
+   "anchor": "#c3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": []
+  }
+ ],
+ "edges": [
+  {
+   "s": "lab:concept/counter-triangle",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/nash-equilibrium-game",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/nash-equilibrium-game",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/mixed-strategy",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/mixed-strategy",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/balance-patch",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/balance-patch",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/predictability",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/counter-triangle",
+   "p": "lab:raises",
+   "o": "lab:question/game-econ-07",
+   "anchor": "#top",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/game-econ-07-c1-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/counter-triangle",
+   "anchor": "#c1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/game-econ-07-c2-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/nash-equilibrium-game",
+   "anchor": "#c2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/game-econ-07-c3-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/mixed-strategy",
+   "anchor": "#c3",
+   "confidence": "high"
+  }
+ ]
+}

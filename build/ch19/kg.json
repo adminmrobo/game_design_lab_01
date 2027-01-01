@@ -1,0 +1,250 @@
+{
+ "version": "1.3",
+ "page": "game_econ_ch19",
+ "nodes": [
+  {
+   "id": "lab:concept/faucet",
+   "type": "Concept",
+   "label": {
+    "ko": "재화의 수도꼭지",
+    "en": "Faucet"
+   },
+   "page": "game_econ_ch19",
+   "anchor": "#c1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "게임 안에서 재화가 새로 생기는 곳."
+   }
+  },
+  {
+   "id": "lab:concept/game-inflation",
+   "type": "Concept",
+   "label": {
+    "ko": "게임 속 인플레이션",
+    "en": "Inflation"
+   },
+   "page": "game_econ_ch19",
+   "anchor": "#c1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "재화가 물건보다 빨리 늘어 물가가 오르는 것."
+   }
+  },
+  {
+   "id": "lab:concept/sink",
+   "type": "Concept",
+   "label": {
+    "ko": "재화의 배수구",
+    "en": "Sink"
+   },
+   "page": "game_econ_ch19",
+   "anchor": "#c2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "재화가 사라지는 곳. 수리비, 수수료, 꾸미기 등."
+   }
+  },
+  {
+   "id": "lab:concept/steady-state",
+   "type": "Concept",
+   "label": {
+    "ko": "정상 상태",
+    "en": "Steady state"
+   },
+   "page": "game_econ_ch19",
+   "anchor": "#c2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "들어오는 양과 나가는 양이 같아 머무는 상태."
+   }
+  },
+  {
+   "id": "lab:concept/real-value",
+   "type": "Concept",
+   "label": {
+    "ko": "실질 가치",
+    "en": "Real value"
+   },
+   "page": "game_econ_ch19",
+   "anchor": "#c3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "물건으로 바꿔 잰 값."
+   }
+  },
+  {
+   "id": "lab:question/game-econ-19",
+   "type": "Question",
+   "label": {
+    "ko": "모두에게 쿠키를 넉넉히 주었더니, 왜 아무도 부자가 되지 않았을까요?",
+    "en": "Chapter question"
+   },
+   "page": "game_econ_ch19",
+   "anchor": "#top",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:quiz/game-econ-19-c1-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "c1 문제 1",
+    "en": "Quiz c1-1"
+   },
+   "page": "game_econ_ch19",
+   "anchor": "#c1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:quiz/game-econ-19-c2-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "c2 문제 1",
+    "en": "Quiz c2-1"
+   },
+   "page": "game_econ_ch19",
+   "anchor": "#c2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:quiz/game-econ-19-c3-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "c3 문제 1",
+    "en": "Quiz c3-1"
+   },
+   "page": "game_econ_ch19",
+   "anchor": "#c3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": []
+  }
+ ],
+ "edges": [
+  {
+   "s": "lab:concept/faucet",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/game-inflation",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/game-inflation",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/sink",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sink",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/steady-state",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/steady-state",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/real-value",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/faucet",
+   "p": "lab:raises",
+   "o": "lab:question/game-econ-19",
+   "anchor": "#top",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/game-econ-19-c1-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/faucet",
+   "anchor": "#c1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/game-econ-19-c2-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/game-inflation",
+   "anchor": "#c2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/game-econ-19-c3-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/sink",
+   "anchor": "#c3",
+   "confidence": "high"
+  }
+ ]
+}

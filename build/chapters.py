@@ -9,7 +9,7 @@ def cv(i, a): return f'<canvas class="cv" id="{i}" aria-label="{a}"></canvas>'
 def ins(i): return f'<div class="insight" id="{i}" aria-live="polite"></div>'
 def tbl(h, rows): return '<div class="tblwrap"><table class="est"><tr>' + "".join(f"<th>{x}</th>" for x in h) + "</tr>" + "".join("<tr>" + "".join(f'<td{" class=nm" if j==0 else ""}>{x}</td>' for j, x in enumerate(r)) + "</tr>" for r in rows) + "</table></div>"
 def Q(q, o, why, hint): return {"q": q, "o": o, "a": 0, "why": why, "hint": hint}
-def book(i, t, au, y, ex): return lambda ids, A: ref(i, ex.pop("type", "book"), t, au, y, ex, "background", [ids[0]], {"title": True}, "서지 기억값, 원문 대조 필요", A)
+def book(i, t, au, y, ex): return lambda ids, A: ref(i, ex.pop("type", "book"), t, au, y, ex, "background", [ids[0]], {"title": True}, "웹 서지 대조 2027-01-02", A)
 CH = {}
 CH[1] = dict(t="손님은 왜 오나", q="같은 경주장인데 어떤 날은 붐비고 어떤 날은 텅 빕니다. 손님을 오게 하는 것은 무엇일까요?",
  desc="안전한 길과 위험한 길, 두 갈래 길을 설계하며 유인과 기대효용을 배웁니다.",

@@ -1,0 +1,80 @@
+[
+ {
+  "id": "ahn2026stat11",
+  "type": "webpage",
+  "title": "기초통계 연구실",
+  "author": [
+   {
+    "literal": "안상선"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "URL": "https://adminmrobo.github.io/basic_statistics_lab/",
+  "accessed": {
+   "date-parts": [
+    [
+     2027,
+     1,
+     2
+    ]
+   ]
+  },
+  "lab": {
+   "work": "lab:work/ahn2026stat11",
+   "role": "background",
+   "supports": [
+    "lab:concept/telegraph"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true
+   },
+   "checkedBy": "저장소"
+  }
+ },
+ {
+  "id": "gognaa2026",
+  "type": "webpage",
+  "title": "Game Mechanics That Make Games Fun",
+  "author": [
+   {
+    "literal": "Gogna (@gognaa)"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "URL": "https://x.com/gognaa/status/2137959034422776174",
+  "accessed": {
+   "date-parts": [
+    [
+     2027,
+     1,
+     2
+    ]
+   ]
+  },
+  "lab": {
+   "work": "lab:work/gognaa2026",
+   "role": "background",
+   "supports": [
+    "lab:concept/telegraph"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true
+   },
+   "checkedBy": "저자 제공 이미지"
+  }
+ }
+]

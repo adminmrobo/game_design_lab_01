@@ -1,5 +1,5 @@
 /* 게임의 경제학 공용: 이름, 배역 카드, 경주 화면, 막대 */
-U.NAMES.asst='하루 · 기획';U.NAMES.sia='시아 · 데이터';U.NAMES.moa='모아 · 고객 담당';U.NAMES.robo='주판봇 · 수익 담당';U.NAMES.fly='초파리 · 이용자 보호';U.NAMES.art='작화선생 · 디자이너';
+U.NAMES.doc='박사 · 대표';U.NAMES.asst='하루 · 기획';U.NAMES.sia='시아 · 데이터';U.NAMES.moa='모아 · 고객 담당';U.NAMES.robo='주판봇 · 수익 담당';U.NAMES.fly='초파리 · 이용자 보호';U.NAMES.art='작화선생 · 디자이너';
 U.NAMES.x1='X1 · 꾸준파 손님';U.NAMES.x2='X2 · 한방파 손님';U.NAMES.x3='X3 · 계산파 손님';
 var LAB=(function(){'use strict';var $=U.$;
 function cards(el,list){el.innerHTML=list.map(function(c){return '<div class="castc" style="--cc:var(--c-'+c[0]+')"><img src="'+U.spr(c[0]+'_'+c[1])+'" alt=""><div><b>'+c[2]+'</b><p>'+c[3]+'</p></div></div>';}).join('');}

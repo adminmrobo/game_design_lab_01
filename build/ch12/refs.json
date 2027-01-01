@@ -1,0 +1,94 @@
+[
+ {
+  "id": "heath1999",
+  "type": "article-journal",
+  "title": "Goals as Reference Points",
+  "author": [
+   {
+    "family": "Heath",
+    "given": "Chip"
+   },
+   {
+    "family": "Larrick",
+    "given": "Richard P."
+   },
+   {
+    "family": "Wu",
+    "given": "George"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1999
+    ]
+   ]
+  },
+  "container-title": "Cognitive Psychology",
+  "volume": "38",
+  "page": "79-109",
+  "DOI": "10.1006/cogp.1998.0708",
+  "accessed": {
+   "date-parts": [
+    [
+     2027,
+     1,
+     2
+    ]
+   ]
+  },
+  "lab": {
+   "work": "lab:work/heath1999",
+   "role": "background",
+   "supports": [
+    "lab:concept/ghost-race"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "year": true,
+    "pages": true
+   },
+   "checkedBy": "웹 서지 대조 2027-01-02"
+  }
+ },
+ {
+  "id": "gognaa2026",
+  "type": "webpage",
+  "title": "Game Mechanics That Make Games Fun",
+  "author": [
+   {
+    "literal": "Gogna (@gognaa)"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "URL": "https://x.com/gognaa/status/2137959034422776174",
+  "accessed": {
+   "date-parts": [
+    [
+     2027,
+     1,
+     2
+    ]
+   ]
+  },
+  "lab": {
+   "work": "lab:work/gognaa2026",
+   "role": "background",
+   "supports": [
+    "lab:concept/ghost-race"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true
+   },
+   "checkedBy": "저자 제공 이미지"
+  }
+ }
+]

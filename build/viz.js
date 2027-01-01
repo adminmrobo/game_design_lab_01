@@ -27,8 +27,12 @@ var PG={sg:function(x,d){return (x<0?'−':'+')+Math.abs(x).toFixed(d||0);},pc:f
  rng:function(id,f){var e=U.$('#'+id),v=U.$('#'+id+'-v');function r(){v.textContent=f.label?f.label(+e.value):e.value;f.on&&f.on(+e.value);}e.oninput=r;r();return function(){return +e.value;};},
  minis:function(el,L){el.innerHTML='<div class="minis">'+L.map(function(x,i){return '<div class="mini '+'gamr'[i%4]+'"><span>'+x[0]+'</span><b>'+x[1]+'</b></div>';}).join('')+'</div>';},
  cast:function(){LAB.cards(U.$('#cast-u'),[['x1','e13','X1 · 꾸준파','확실한 것을 좋아해요.'],['x2','e13','X2 · 한방파','드물어도 큰 것을 좋아해요.'],['x3','e13','X3 · 계산파','평균을 따져 골라요.']]);
-  LAB.cards(U.$('#cast-d'),[['asst','e12','하루 · 기획','모르면 바로 묻는 기획자.'],['art','e13','작화선생 · 디자이너','장면과 손맛을 만들어요.'],['sia','e13','시아 · 데이터','가상 손님으로 실험해요.'],['moa','e13','모아 · 고객 담당','떠난 손님까지 챙겨요.'],['robo','e13','주판봇 · 수익 담당','매출을 사랑해요.'],['fly','e13','초파리 · 이용자 보호','"세어 봤어?"가 입버릇이에요.']]);}};
+  LAB.cards(U.$('#cast-d'),[['doc','e13','박사 · 대표','왜 그런지 먼저 묻는 길잡이.'],['asst','e12','하루 · 기획','모르면 바로 묻는 기획자.'],['art','e13','작화선생 · 디자이너','장면과 손맛을 만들어요.'],['sia','e13','시아 · 데이터','가상 손님으로 실험해요.'],['moa','e13','모아 · 고객 담당','떠난 손님까지 챙겨요.'],['robo','e13','주판봇 · 수익 담당','매출을 사랑해요.'],['fly','e13','초파리 · 이용자 보호','"세어 봤어?"가 입버릇이에요.']]);}};
 /* 4부 공용: 천 단위 쉼표, 대결 표 */
 PG.won=function(x){return Math.round(x).toLocaleString('ko-KR');};
 PG.duel=function(T,ans,rows,who,msg,hit){var gp=null;GK.tabs(U.$('#g-p'),T,null,function(v){gp=v;});U.$('#g-go').onclick=function(){var r=rows();U.$('#g-r').innerHTML='<div class="tblwrap"><table class="est" style="margin-top:10px">'+r.map(function(x,i){return '<tr>'+x.map(function(c,j){return i?'<td class="'+(j?'':'nm')+(String(c).charAt(0)==='*'?' ok':'')+'">'+String(c).replace(/^\*/,'')+'</td>':'<th>'+c+'</th>';}).join('')+'</tr>';}).join('')+'</table></div>'+(gp?'<p class="score"><span>'+(gp===ans?'예상이 맞았습니다!':hit)+'</span></p>':'')+U.say(who[0],who[1],msg);};};
 PG.re=function(f){f();var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(f,150);});};
+/* 2·3·5부 공용: 여러 손잡이를 한 번에 읽는다. L={id:표시함수} */
+PG.on=function(L,fn){var K=Object.keys(L),G={};function go(){var v={};for(var i=0;i<K.length;i++){if(!G[K[i]])return;v[K[i].replace(/^.*-/,'')]=G[K[i]]();}fn(v);}K.forEach(function(k){G[k]=PG.rng(k,{label:L[k],on:go});});go();return go;};
+PG.tabs=function(id,L,cur,fn){GK.tabs(U.$(id),L,cur,fn);fn(cur);};
+PG.n=function(s){return function(v){return v+s;};};

@@ -1,0 +1,250 @@
+{
+ "version": "1.3",
+ "page": "game_econ_ch12",
+ "nodes": [
+  {
+   "id": "lab:concept/ghost-race",
+   "type": "Concept",
+   "label": {
+    "ko": "유령 경주",
+    "en": "Ghost race"
+   },
+   "page": "game_econ_ch12",
+   "anchor": "#c1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "지난 기록을 상대로 세워 함께 달리는 장치."
+   }
+  },
+  {
+   "id": "lab:concept/goal-distance",
+   "type": "Concept",
+   "label": {
+    "ko": "목표와의 거리",
+    "en": "Goal distance"
+   },
+   "page": "game_econ_ch12",
+   "anchor": "#c1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "지금과 목표 사이의 차이. 의욕의 크기를 좌우한다."
+   }
+  },
+  {
+   "id": "lab:concept/record-breaking",
+   "type": "Concept",
+   "label": {
+    "ko": "최고 기록을 깰 확률",
+    "en": "Record-breaking probability"
+   },
+   "page": "game_econ_ch12",
+   "anchor": "#c2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "실력이 같을 때 n번째에 기록을 깰 확률은 1/n."
+   }
+  },
+  {
+   "id": "lab:concept/reference-point-game",
+   "type": "Concept",
+   "label": {
+    "ko": "기준점",
+    "en": "Reference point"
+   },
+   "page": "game_econ_ch12",
+   "anchor": "#c3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "잘했는지 못했는지를 가르는 비교 대상."
+   }
+  },
+  {
+   "id": "lab:concept/milestone",
+   "type": "Concept",
+   "label": {
+    "ko": "중간 목표",
+    "en": "Milestone"
+   },
+   "page": "game_econ_ch12",
+   "anchor": "#c3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "먼 목표로 가는 길에 놓는 작은 목표."
+   }
+  },
+  {
+   "id": "lab:question/game-econ-12",
+   "type": "Question",
+   "label": {
+    "ko": "세계 1등의 기록과 어제 내 기록, 어느 쪽을 보여 줘야 다시 달리고 싶을까요?",
+    "en": "Chapter question"
+   },
+   "page": "game_econ_ch12",
+   "anchor": "#top",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:quiz/game-econ-12-c1-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "c1 문제 1",
+    "en": "Quiz c1-1"
+   },
+   "page": "game_econ_ch12",
+   "anchor": "#c1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:quiz/game-econ-12-c2-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "c2 문제 1",
+    "en": "Quiz c2-1"
+   },
+   "page": "game_econ_ch12",
+   "anchor": "#c2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:quiz/game-econ-12-c3-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "c3 문제 1",
+    "en": "Quiz c3-1"
+   },
+   "page": "game_econ_ch12",
+   "anchor": "#c3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": []
+  }
+ ],
+ "edges": [
+  {
+   "s": "lab:concept/ghost-race",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/goal-distance",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/goal-distance",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/record-breaking",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/record-breaking",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/reference-point-game",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/reference-point-game",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/milestone",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/ghost-race",
+   "p": "lab:raises",
+   "o": "lab:question/game-econ-12",
+   "anchor": "#top",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/game-econ-12-c1-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/ghost-race",
+   "anchor": "#c1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/game-econ-12-c2-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/goal-distance",
+   "anchor": "#c2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/game-econ-12-c3-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/record-breaking",
+   "anchor": "#c3",
+   "confidence": "high"
+  }
+ ]
+}

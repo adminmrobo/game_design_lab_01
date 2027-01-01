@@ -19,13 +19,13 @@ function sprites(base){const S={};fs.readdirSync(path.join(R,'assets/char')).for
   return 'window.SPRITE='+JSON.stringify(S)+';window.SPRITE_ALIAS={asst_smile:"asst_e13",fly_clip:"fly_e13",robo_smile:"robo_e13",sia_smile:"sia_e13",moa_smile:"moa_e13",x1_hint:"x1_e13",x2_hint:"x2_e13",x3_hint:"x3_e13"};';}
 const parts=base=>({CSS:'<style>\n'+rd('common.css')+rd('page.css')+rd('lab.css')+'\n</style>',SPRITES:sprites(base),COMMON:rd('common.js')+rd('lab.js'),SFX:rd('sfx.js'),GAMEJS:rd('game.js'),VIZ:rd('viz.js')});
 function fill(s,base,extra){const P=Object.assign(parts(base),extra||{});return s.replace(/(?:<!--|\/\*)@@([A-Z]+)@@(?:-->|\*\/)/g,(m,k)=>{if(!(k in P))throw new Error('부품 없음: '+k);return P[k];});}
-function out(f,H){fs.writeFileSync(path.join(R,f),H);console.log(f,(Buffer.byteLength(H)/1024).toFixed(0)+' KB');}
+function out(f,H){fs.mkdirSync(path.dirname(path.join(R,f)),{recursive:true});fs.writeFileSync(path.join(R,f),H);console.log(f,(Buffer.byteLength(H)/1024).toFixed(0)+' KB');}
 // 표지: assets/cover/cover_index.webp, cover_chNN.webp가 있으면 임시 표지와 공유 그림을 저절로 바꾼다. 설명은 assets/cover/alt.json
 const CV='assets/cover/',ALT=fs.existsSync(path.join(R,CV+'alt.json'))?JSON.parse(fs.readFileSync(path.join(R,CV+'alt.json'),'utf8')):{};
 function cover(H,key,base){const f=CV+'cover_'+key+'.webp';if(!fs.existsSync(path.join(R,f)))return H;const img='<img class="cvimg" src="'+base+f+'" alt="'+esc(ALT[key]||'표지 그림')+'">';
   H=H.replace(/(og:image" content="[^"]*?)assets\/slime\/bg_track\.webp/,(m,a)=>a+f);
   return key==='index'?H.replace('<header class="hero">',()=>'<div class="cover"><div class="frame"><div class="tmpc">'+img+'</div></div></div>\n<header class="hero">'):H.replace('<span class="badge2">임시 표지 · 새 그림 준비 중</span>',()=>img);}
 out('index.html',cover(fill(rd('index.src.html'),''),'index',''));
-for(const d of fs.readdirSync(B).filter(x=>/^ch\d\d$/.test(x))){const N=JSON.parse(rd(d+'/nums.json'));
+for(const d of fs.readdirSync(B).filter(x=>/^ch\d\d$/.test(x)&&has(x+'/src.html'))){const N=JSON.parse(rd(d+'/nums.json'));
   let H=rd(d+'/src.html').replace(/@@([A-Z0-9_]+)@@/g,(m,k,i,s)=>{if(/(<!--|\/\*)$/.test(s.slice(0,i)))return m;if(!(k in N))throw new Error('숫자 없음: '+k);return N[k];});
   H=fill(H,'../',{ENGINE:rd(d+'/econ.js'),PAGE:has(d+'/page.js')?rd(d+'/page.js').replace(/@@([A-Z0-9_]+)@@/g,(m,k)=>{if(!(k in N))throw new Error('숫자 없음: '+k);return N[k];}):'',INFO:rd(d+'/info.svg'),DIAG:rd(d+'/diag.svg')});H=cover(H,d,'../');out(d+'/index.html',attach(H,JSON.parse(rd(d+'/kg.json')),JSON.parse(rd(d+'/refs.json')),JSON.parse(rd(d+'/meta.json'))));}

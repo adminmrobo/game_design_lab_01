@@ -1,0 +1,250 @@
+{
+ "version": "1.3",
+ "page": "game_econ_ch09",
+ "nodes": [
+  {
+   "id": "lab:concept/adaptation",
+   "type": "Concept",
+   "label": {
+    "ko": "익숙해짐",
+    "en": "Adaptation"
+   },
+   "page": "game_econ_ch09",
+   "anchor": "#c1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "같은 자극이 되풀이되어 덜 느껴지는 것."
+   }
+  },
+  {
+   "id": "lab:concept/diminishing-marginal-utility",
+   "type": "Concept",
+   "label": {
+    "ko": "한계효용 체감",
+    "en": "Diminishing marginal utility"
+   },
+   "page": "game_econ_ch09",
+   "anchor": "#c1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "하나 더 누릴 때 늘어나는 만족이 점점 작아지는 것."
+   }
+  },
+  {
+   "id": "lab:concept/tension-release",
+   "type": "Concept",
+   "label": {
+    "ko": "긴장과 이완",
+    "en": "Tension and release"
+   },
+   "page": "game_econ_ch09",
+   "anchor": "#c2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "센 장면과 쉬는 장면을 번갈아 두는 장치."
+   }
+  },
+  {
+   "id": "lab:concept/climax-placement",
+   "type": "Concept",
+   "label": {
+    "ko": "정점의 자리",
+    "en": "Climax placement"
+   },
+   "page": "game_econ_ch09",
+   "anchor": "#c3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "가장 센 장면을 두는 자리."
+   }
+  },
+  {
+   "id": "lab:concept/peak-end-rule",
+   "type": "Concept",
+   "label": {
+    "ko": "정점-끝 규칙",
+    "en": "Peak-end rule"
+   },
+   "page": "game_econ_ch09",
+   "anchor": "#c3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "가장 강했던 순간과 마지막 순간이 기억을 이끈다는 규칙."
+   }
+  },
+  {
+   "id": "lab:question/game-econ-09",
+   "type": "Question",
+   "label": {
+    "ko": "가장 짜릿한 장면만 여덟 번 이어 붙이면, 여덟 배로 재미있을까요?",
+    "en": "Chapter question"
+   },
+   "page": "game_econ_ch09",
+   "anchor": "#top",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:quiz/game-econ-09-c1-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "c1 문제 1",
+    "en": "Quiz c1-1"
+   },
+   "page": "game_econ_ch09",
+   "anchor": "#c1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:quiz/game-econ-09-c2-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "c2 문제 1",
+    "en": "Quiz c2-1"
+   },
+   "page": "game_econ_ch09",
+   "anchor": "#c2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:quiz/game-econ-09-c3-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "c3 문제 1",
+    "en": "Quiz c3-1"
+   },
+   "page": "game_econ_ch09",
+   "anchor": "#c3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": []
+  }
+ ],
+ "edges": [
+  {
+   "s": "lab:concept/adaptation",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/diminishing-marginal-utility",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/diminishing-marginal-utility",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/tension-release",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/tension-release",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/climax-placement",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/climax-placement",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/peak-end-rule",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/adaptation",
+   "p": "lab:raises",
+   "o": "lab:question/game-econ-09",
+   "anchor": "#top",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/game-econ-09-c1-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/adaptation",
+   "anchor": "#c1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/game-econ-09-c2-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/diminishing-marginal-utility",
+   "anchor": "#c2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/game-econ-09-c3-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/tension-release",
+   "anchor": "#c3",
+   "confidence": "high"
+  }
+ ]
+}

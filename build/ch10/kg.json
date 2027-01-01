@@ -1,0 +1,250 @@
+{
+ "version": "1.3",
+ "page": "game_econ_ch10",
+ "nodes": [
+  {
+   "id": "lab:concept/near-miss",
+   "type": "Concept",
+   "label": {
+    "ko": "아슬아슬한 패배",
+    "en": "Near miss"
+   },
+   "page": "game_econ_ch10",
+   "anchor": "#c1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "이긴 것과 비슷해 보이는 패배."
+   }
+  },
+  {
+   "id": "lab:concept/independent-trials",
+   "type": "Concept",
+   "label": {
+    "ko": "서로 영향을 주지 않는 판",
+    "en": "Independent trials"
+   },
+   "page": "game_econ_ch10",
+   "anchor": "#c1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "앞판의 결과가 다음 판의 확률을 바꾸지 않는 것."
+   }
+  },
+  {
+   "id": "lab:concept/replication",
+   "type": "Concept",
+   "label": {
+    "ko": "재현",
+    "en": "Replication"
+   },
+   "page": "game_econ_ch10",
+   "anchor": "#c2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "같은 방법으로 다시 해 같은 결과가 나오는 것."
+   }
+  },
+  {
+   "id": "lab:concept/instant-retry",
+   "type": "Concept",
+   "label": {
+    "ko": "즉시 재도전",
+    "en": "Instant retry"
+   },
+   "page": "game_econ_ch10",
+   "anchor": "#c3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "진 뒤 바로 다시 시작하게 하는 장치."
+   }
+  },
+  {
+   "id": "lab:concept/skill-feedback",
+   "type": "Concept",
+   "label": {
+    "ko": "모자란 점 알려 주기",
+    "en": "Skill feedback"
+   },
+   "page": "game_econ_ch10",
+   "anchor": "#c3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "무엇이 얼마나 모자랐는지 보여 주어 연습을 돕는 것."
+   }
+  },
+  {
+   "id": "lab:question/game-econ-10",
+   "type": "Question",
+   "label": {
+    "ko": "그림 두 개가 맞고 하나가 빗나갔습니다. 정말 거의 이긴 걸까요?",
+    "en": "Chapter question"
+   },
+   "page": "game_econ_ch10",
+   "anchor": "#top",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:quiz/game-econ-10-c1-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "c1 문제 1",
+    "en": "Quiz c1-1"
+   },
+   "page": "game_econ_ch10",
+   "anchor": "#c1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:quiz/game-econ-10-c2-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "c2 문제 1",
+    "en": "Quiz c2-1"
+   },
+   "page": "game_econ_ch10",
+   "anchor": "#c2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:quiz/game-econ-10-c3-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "c3 문제 1",
+    "en": "Quiz c3-1"
+   },
+   "page": "game_econ_ch10",
+   "anchor": "#c3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": []
+  }
+ ],
+ "edges": [
+  {
+   "s": "lab:concept/near-miss",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/independent-trials",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/independent-trials",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/replication",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/replication",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/instant-retry",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/instant-retry",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/skill-feedback",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/near-miss",
+   "p": "lab:raises",
+   "o": "lab:question/game-econ-10",
+   "anchor": "#top",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/game-econ-10-c1-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/near-miss",
+   "anchor": "#c1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/game-econ-10-c2-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/independent-trials",
+   "anchor": "#c2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/game-econ-10-c3-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/replication",
+   "anchor": "#c3",
+   "confidence": "high"
+  }
+ ]
+}

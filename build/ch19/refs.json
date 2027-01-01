@@ -1,0 +1,41 @@
+[
+ {
+  "id": "ahn2026micro19",
+  "type": "webpage",
+  "title": "미시경제학 연구실",
+  "author": [
+   {
+    "literal": "안상선"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "URL": "https://adminmrobo.github.io/micro_economics/",
+  "accessed": {
+   "date-parts": [
+    [
+     2027,
+     1,
+     2
+    ]
+   ]
+  },
+  "lab": {
+   "work": "lab:work/ahn2026micro19",
+   "role": "background",
+   "supports": [
+    "lab:concept/faucet"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true
+   },
+   "checkedBy": "저장소"
+  }
+ }
+]

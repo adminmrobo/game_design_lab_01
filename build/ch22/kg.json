@@ -1,0 +1,250 @@
+{
+ "version": "1.3",
+ "page": "game_econ_ch22",
+ "nodes": [
+  {
+   "id": "lab:concept/search-cost",
+   "type": "Concept",
+   "label": {
+    "ko": "탐색비용",
+    "en": "Search cost"
+   },
+   "page": "game_econ_ch22",
+   "anchor": "#c1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "찾는 데 드는 시간과 수고."
+   }
+  },
+  {
+   "id": "lab:concept/reservation-value",
+   "type": "Concept",
+   "label": {
+    "ko": "멈춤 기준(유보 가치)",
+    "en": "Reservation value"
+   },
+   "page": "game_econ_ch22",
+   "anchor": "#c1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "이보다 좋으면 찾기를 멈추는 값."
+   }
+  },
+  {
+   "id": "lab:concept/value-of-information-game",
+   "type": "Concept",
+   "label": {
+    "ko": "정보의 값",
+    "en": "Value of information"
+   },
+   "page": "game_econ_ch22",
+   "anchor": "#c2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "미리 알아서 더 좋아지는 만큼."
+   }
+  },
+  {
+   "id": "lab:concept/discovery-joy",
+   "type": "Concept",
+   "label": {
+    "ko": "찾은 기쁨",
+    "en": "Joy of discovery"
+   },
+   "page": "game_econ_ch22",
+   "anchor": "#c2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "스스로 찾아냈을 때 더해지는 만족."
+   }
+  },
+  {
+   "id": "lab:concept/gating-tool",
+   "type": "Concept",
+   "label": {
+    "ko": "세계를 여는 도구",
+    "en": "World-opening tool"
+   },
+   "page": "game_econ_ch22",
+   "anchor": "#c3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "전에 못 가던 곳을 열어 지나온 길을 다시 살리는 도구."
+   }
+  },
+  {
+   "id": "lab:question/game-econ-22",
+   "type": "Question",
+   "label": {
+    "ko": "숨은 길을 찾는 재미는, 얼마나 찾기 어려울 때 가장 클까요?",
+    "en": "Chapter question"
+   },
+   "page": "game_econ_ch22",
+   "anchor": "#top",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:quiz/game-econ-22-c1-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "c1 문제 1",
+    "en": "Quiz c1-1"
+   },
+   "page": "game_econ_ch22",
+   "anchor": "#c1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:quiz/game-econ-22-c2-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "c2 문제 1",
+    "en": "Quiz c2-1"
+   },
+   "page": "game_econ_ch22",
+   "anchor": "#c2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:quiz/game-econ-22-c3-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "c3 문제 1",
+    "en": "Quiz c3-1"
+   },
+   "page": "game_econ_ch22",
+   "anchor": "#c3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": []
+  }
+ ],
+ "edges": [
+  {
+   "s": "lab:concept/search-cost",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/reservation-value",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/reservation-value",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/value-of-information-game",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/value-of-information-game",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/discovery-joy",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/discovery-joy",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/gating-tool",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/search-cost",
+   "p": "lab:raises",
+   "o": "lab:question/game-econ-22",
+   "anchor": "#top",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/game-econ-22-c1-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/search-cost",
+   "anchor": "#c1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/game-econ-22-c2-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/reservation-value",
+   "anchor": "#c2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/game-econ-22-c3-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/value-of-information-game",
+   "anchor": "#c3",
+   "confidence": "high"
+  }
+ ]
+}

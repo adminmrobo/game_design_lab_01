@@ -1,0 +1,250 @@
+{
+ "version": "1.3",
+ "page": "game_econ_ch08",
+ "nodes": [
+  {
+   "id": "lab:concept/synergy",
+   "type": "Concept",
+   "label": {
+    "ko": "시너지",
+    "en": "Synergy"
+   },
+   "page": "game_econ_ch08",
+   "anchor": "#c1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "함께 쓸 때 따로 쓸 때의 합보다 커지는 것."
+   }
+  },
+  {
+   "id": "lab:concept/complement-goods",
+   "type": "Concept",
+   "label": {
+    "ko": "보완재",
+    "en": "Complements"
+   },
+   "page": "game_econ_ch08",
+   "anchor": "#c1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "함께 쓸 때 더 좋은 상품들."
+   }
+  },
+  {
+   "id": "lab:concept/pair-count",
+   "type": "Concept",
+   "label": {
+    "ko": "짝의 수",
+    "en": "Number of pairs"
+   },
+   "page": "game_econ_ch08",
+   "anchor": "#c2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "여럿 가운데 둘을 고르는 방법의 수."
+   }
+  },
+  {
+   "id": "lab:concept/test-coverage",
+   "type": "Concept",
+   "label": {
+    "ko": "검사한 범위",
+    "en": "Test coverage"
+   },
+   "page": "game_econ_ch08",
+   "anchor": "#c2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "전체 가운데 실제로 확인한 부분."
+   }
+  },
+  {
+   "id": "lab:concept/joint-pricing",
+   "type": "Concept",
+   "label": {
+    "ko": "함께 정하는 값",
+    "en": "Joint pricing of complements"
+   },
+   "page": "game_econ_ch08",
+   "anchor": "#c3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "보완재의 값을 합친 이익으로 정하는 것."
+   }
+  },
+  {
+   "id": "lab:question/game-econ-08",
+   "type": "Question",
+   "label": {
+    "ko": "따로는 2점짜리 장식 둘이 만나 8점이 된다면, 그 4점은 어디서 왔을까요?",
+    "en": "Chapter question"
+   },
+   "page": "game_econ_ch08",
+   "anchor": "#top",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:quiz/game-econ-08-c1-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "c1 문제 1",
+    "en": "Quiz c1-1"
+   },
+   "page": "game_econ_ch08",
+   "anchor": "#c1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:quiz/game-econ-08-c2-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "c2 문제 1",
+    "en": "Quiz c2-1"
+   },
+   "page": "game_econ_ch08",
+   "anchor": "#c2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:quiz/game-econ-08-c3-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "c3 문제 1",
+    "en": "Quiz c3-1"
+   },
+   "page": "game_econ_ch08",
+   "anchor": "#c3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": []
+  }
+ ],
+ "edges": [
+  {
+   "s": "lab:concept/synergy",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/complement-goods",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/complement-goods",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/pair-count",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/pair-count",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/test-coverage",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/test-coverage",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/joint-pricing",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/synergy",
+   "p": "lab:raises",
+   "o": "lab:question/game-econ-08",
+   "anchor": "#top",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/game-econ-08-c1-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/synergy",
+   "anchor": "#c1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/game-econ-08-c2-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/complement-goods",
+   "anchor": "#c2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/game-econ-08-c3-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/pair-count",
+   "anchor": "#c3",
+   "confidence": "high"
+  }
+ ]
+}

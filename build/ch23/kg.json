@@ -1,0 +1,250 @@
+{
+ "version": "1.3",
+ "page": "game_econ_ch23",
+ "nodes": [
+  {
+   "id": "lab:concept/multitask-incentive",
+   "type": "Concept",
+   "label": {
+    "ko": "재는 일로 쏠림",
+    "en": "Multitask incentive problem"
+   },
+   "page": "game_econ_ch23",
+   "anchor": "#c1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "여러 일 가운데 재는 일에만 힘이 몰리는 현상."
+   }
+  },
+  {
+   "id": "lab:concept/principal-agent-game",
+   "type": "Concept",
+   "label": {
+    "ko": "주인-대리인 문제",
+    "en": "Principal-agent problem"
+   },
+   "page": "game_econ_ch23",
+   "anchor": "#c1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "일을 맡긴 쪽과 맡은 쪽의 바람이 다른 상황."
+   }
+  },
+  {
+   "id": "lab:concept/objective-function",
+   "type": "Concept",
+   "label": {
+    "ko": "목표 함수",
+    "en": "Objective function"
+   },
+   "page": "game_econ_ch23",
+   "anchor": "#c2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "AI가 크게 하려는 숫자."
+   }
+  },
+  {
+   "id": "lab:concept/constraint",
+   "type": "Concept",
+   "label": {
+    "ko": "제한(넘지 않을 선)",
+    "en": "Constraint"
+   },
+   "page": "game_econ_ch23",
+   "anchor": "#c2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "목표가 아무리 커져도 지켜야 하는 조건."
+   }
+  },
+  {
+   "id": "lab:concept/arbitrage-loop",
+   "type": "Concept",
+   "label": {
+    "ko": "차익거래 고리",
+    "en": "Arbitrage loop"
+   },
+   "page": "game_econ_ch23",
+   "anchor": "#c3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "한 바퀴 돌면 저절로 불어나는 교환의 고리."
+   }
+  },
+  {
+   "id": "lab:question/game-econ-23",
+   "type": "Question",
+   "label": {
+    "ko": "AI에게 '매출을 가장 크게 해 줘'라고 했습니다. 무엇이 잘못될 수 있을까요?",
+    "en": "Chapter question"
+   },
+   "page": "game_econ_ch23",
+   "anchor": "#top",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:quiz/game-econ-23-c1-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "c1 문제 1",
+    "en": "Quiz c1-1"
+   },
+   "page": "game_econ_ch23",
+   "anchor": "#c1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:quiz/game-econ-23-c2-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "c2 문제 1",
+    "en": "Quiz c2-1"
+   },
+   "page": "game_econ_ch23",
+   "anchor": "#c2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:quiz/game-econ-23-c3-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "c3 문제 1",
+    "en": "Quiz c3-1"
+   },
+   "page": "game_econ_ch23",
+   "anchor": "#c3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": []
+  }
+ ],
+ "edges": [
+  {
+   "s": "lab:concept/multitask-incentive",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/principal-agent-game",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/principal-agent-game",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/objective-function",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/objective-function",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/constraint",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/constraint",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/arbitrage-loop",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/multitask-incentive",
+   "p": "lab:raises",
+   "o": "lab:question/game-econ-23",
+   "anchor": "#top",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/game-econ-23-c1-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/multitask-incentive",
+   "anchor": "#c1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/game-econ-23-c2-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/principal-agent-game",
+   "anchor": "#c2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/game-econ-23-c3-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/objective-function",
+   "anchor": "#c3",
+   "confidence": "high"
+  }
+ ]
+}

@@ -1,0 +1,250 @@
+{
+ "version": "1.3",
+ "page": "game_econ_ch20",
+ "nodes": [
+  {
+   "id": "lab:concept/market-clearing-game",
+   "type": "Concept",
+   "label": {
+    "ko": "시장청산",
+    "en": "Market clearing"
+   },
+   "page": "game_econ_ch20",
+   "anchor": "#c1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "사려는 양과 팔려는 양이 같아지는 것."
+   }
+  },
+  {
+   "id": "lab:concept/gains-from-trade",
+   "type": "Concept",
+   "label": {
+    "ko": "거래의 이득",
+    "en": "Gains from trade"
+   },
+   "page": "game_econ_ch20",
+   "anchor": "#c1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "산 사람의 낼 마음과 판 사람의 받을 마음의 차이."
+   }
+  },
+  {
+   "id": "lab:concept/second-price-auction",
+   "type": "Concept",
+   "label": {
+    "ko": "두 번째 값 경매",
+    "en": "Second-price auction"
+   },
+   "page": "game_econ_ch20",
+   "anchor": "#c2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "가장 높게 쓴 사람이 두 번째로 높은 값을 내는 경매."
+   }
+  },
+  {
+   "id": "lab:concept/revenue-equivalence",
+   "type": "Concept",
+   "label": {
+    "ko": "수입 같음",
+    "en": "Revenue equivalence"
+   },
+   "page": "game_econ_ch20",
+   "anchor": "#c2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "조건이 맞으면 여러 경매의 평균 수입이 같다는 결과."
+   }
+  },
+  {
+   "id": "lab:concept/transaction-fee",
+   "type": "Concept",
+   "label": {
+    "ko": "거래 수수료",
+    "en": "Transaction fee"
+   },
+   "page": "game_econ_ch20",
+   "anchor": "#c3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "거래마다 거두는 몫. 이득이 작은 거래를 없앤다."
+   }
+  },
+  {
+   "id": "lab:question/game-econ-20",
+   "type": "Question",
+   "label": {
+    "ko": "아무도 값을 정해 주지 않았는데, 왜 깃발값은 10개 근처로 모일까요?",
+    "en": "Chapter question"
+   },
+   "page": "game_econ_ch20",
+   "anchor": "#top",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:quiz/game-econ-20-c1-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "c1 문제 1",
+    "en": "Quiz c1-1"
+   },
+   "page": "game_econ_ch20",
+   "anchor": "#c1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:quiz/game-econ-20-c2-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "c2 문제 1",
+    "en": "Quiz c2-1"
+   },
+   "page": "game_econ_ch20",
+   "anchor": "#c2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:quiz/game-econ-20-c3-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "c3 문제 1",
+    "en": "Quiz c3-1"
+   },
+   "page": "game_econ_ch20",
+   "anchor": "#c3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": []
+  }
+ ],
+ "edges": [
+  {
+   "s": "lab:concept/market-clearing-game",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/gains-from-trade",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/gains-from-trade",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/second-price-auction",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/second-price-auction",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/revenue-equivalence",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/revenue-equivalence",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/transaction-fee",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/market-clearing-game",
+   "p": "lab:raises",
+   "o": "lab:question/game-econ-20",
+   "anchor": "#top",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/game-econ-20-c1-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/market-clearing-game",
+   "anchor": "#c1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/game-econ-20-c2-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/gains-from-trade",
+   "anchor": "#c2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/game-econ-20-c3-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/second-price-auction",
+   "anchor": "#c3",
+   "confidence": "high"
+  }
+ ]
+}

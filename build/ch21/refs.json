@@ -1,0 +1,130 @@
+[
+ {
+  "id": "hardin1968",
+  "type": "article-journal",
+  "title": "The Tragedy of the Commons",
+  "author": [
+   {
+    "family": "Hardin",
+    "given": "Garrett"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1968
+    ]
+   ]
+  },
+  "container-title": "Science",
+  "volume": "162",
+  "page": "1243-1248",
+  "DOI": "10.1126/science.162.3859.1243",
+  "accessed": {
+   "date-parts": [
+    [
+     2027,
+     1,
+     2
+    ]
+   ]
+  },
+  "lab": {
+   "work": "lab:work/hardin1968",
+   "role": "background",
+   "supports": [
+    "lab:concept/congestion"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "year": true,
+    "pages": true
+   },
+   "checkedBy": "웹 서지 대조 2027-01-02"
+  }
+ },
+ {
+  "id": "gordon1954",
+  "type": "article-journal",
+  "title": "The Economic Theory of a Common-Property Resource: The Fishery",
+  "author": [
+   {
+    "family": "Gordon",
+    "given": "H. Scott"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1954
+    ]
+   ]
+  },
+  "container-title": "Journal of Political Economy",
+  "volume": "62",
+  "page": "124-142",
+  "accessed": {
+   "date-parts": [
+    [
+     2027,
+     1,
+     2
+    ]
+   ]
+  },
+  "lab": {
+   "work": "lab:work/gordon1954",
+   "role": "background",
+   "supports": [
+    "lab:concept/congestion"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "year": true,
+    "pages": true
+   },
+   "checkedBy": "웹 서지 대조 2027-01-02"
+  }
+ },
+ {
+  "id": "gognaa2026",
+  "type": "webpage",
+  "title": "Game Mechanics That Make Games Fun",
+  "author": [
+   {
+    "literal": "Gogna (@gognaa)"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "URL": "https://x.com/gognaa/status/2137959034422776174",
+  "accessed": {
+   "date-parts": [
+    [
+     2027,
+     1,
+     2
+    ]
+   ]
+  },
+  "lab": {
+   "work": "lab:work/gognaa2026",
+   "role": "background",
+   "supports": [
+    "lab:concept/congestion"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true
+   },
+   "checkedBy": "저자 제공 이미지"
+  }
+ }
+]

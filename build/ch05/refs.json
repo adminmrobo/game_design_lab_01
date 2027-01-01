@@ -1,0 +1,142 @@
+[
+ {
+  "id": "iyengar2000",
+  "type": "article-journal",
+  "title": "When Choice is Demotivating: Can One Desire Too Much of a Good Thing?",
+  "author": [
+   {
+    "family": "Iyengar",
+    "given": "Sheena S."
+   },
+   {
+    "family": "Lepper",
+    "given": "Mark R."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2000
+    ]
+   ]
+  },
+  "container-title": "Journal of Personality and Social Psychology",
+  "volume": "79",
+  "page": "995-1006",
+  "accessed": {
+   "date-parts": [
+    [
+     2027,
+     1,
+     2
+    ]
+   ]
+  },
+  "lab": {
+   "work": "lab:work/iyengar2000",
+   "role": "background",
+   "supports": [
+    "lab:concept/marginal-gain"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "year": true,
+    "pages": true
+   },
+   "checkedBy": "웹 서지 대조 2027-01-02"
+  }
+ },
+ {
+  "id": "scheibehenne2010",
+  "type": "article-journal",
+  "title": "Can There Ever Be Too Many Options? A Meta-Analytic Review of Choice Overload",
+  "author": [
+   {
+    "family": "Scheibehenne",
+    "given": "Benjamin"
+   },
+   {
+    "family": "Greifeneder",
+    "given": "Rainer"
+   },
+   {
+    "family": "Todd",
+    "given": "Peter M."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2010
+    ]
+   ]
+  },
+  "container-title": "Journal of Consumer Research",
+  "volume": "37",
+  "page": "409-425",
+  "DOI": "10.1086/651235",
+  "accessed": {
+   "date-parts": [
+    [
+     2027,
+     1,
+     2
+    ]
+   ]
+  },
+  "lab": {
+   "work": "lab:work/scheibehenne2010",
+   "role": "background",
+   "supports": [
+    "lab:concept/marginal-gain"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "year": true,
+    "pages": true
+   },
+   "checkedBy": "웹 서지 대조 2027-01-02"
+  }
+ },
+ {
+  "id": "gognaa2026",
+  "type": "webpage",
+  "title": "Game Mechanics That Make Games Fun",
+  "author": [
+   {
+    "literal": "Gogna (@gognaa)"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "URL": "https://x.com/gognaa/status/2137959034422776174",
+  "accessed": {
+   "date-parts": [
+    [
+     2027,
+     1,
+     2
+    ]
+   ]
+  },
+  "lab": {
+   "work": "lab:work/gognaa2026",
+   "role": "background",
+   "supports": [
+    "lab:concept/marginal-gain"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true
+   },
+   "checkedBy": "저자 제공 이미지"
+  }
+ }
+]

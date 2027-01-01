@@ -1,0 +1,151 @@
+[
+ {
+  "id": "clark2009",
+  "type": "article-journal",
+  "title": "Gambling Near-Misses Enhance Motivation to Gamble and Recruit Win-Related Brain Circuitry",
+  "author": [
+   {
+    "family": "Clark",
+    "given": "Luke"
+   },
+   {
+    "family": "Lawrence",
+    "given": "Andrew J."
+   },
+   {
+    "family": "Astley-Jones",
+    "given": "Frances"
+   },
+   {
+    "family": "Gray",
+    "given": "Nicola"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2009
+    ]
+   ]
+  },
+  "container-title": "Neuron",
+  "volume": "61",
+  "page": "481-490",
+  "DOI": "10.1016/j.neuron.2008.12.031",
+  "accessed": {
+   "date-parts": [
+    [
+     2027,
+     1,
+     2
+    ]
+   ]
+  },
+  "lab": {
+   "work": "lab:work/clark2009",
+   "role": "background",
+   "supports": [
+    "lab:concept/near-miss"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "year": true,
+    "pages": true
+   },
+   "checkedBy": "웹 서지 대조 2027-01-02"
+  }
+ },
+ {
+  "id": "pisklak2020",
+  "type": "article-journal",
+  "title": "The Near-Miss Effect in Slot Machines: A Review and Experimental Analysis Over Half a Century Later",
+  "author": [
+   {
+    "family": "Pisklak",
+    "given": "Jeffrey M."
+   },
+   {
+    "family": "Yong",
+    "given": "Joshua J. H."
+   },
+   {
+    "family": "Spetch",
+    "given": "Marcia L."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "container-title": "Journal of Gambling Studies",
+  "volume": "36",
+  "page": "611-632",
+  "DOI": "10.1007/s10899-019-09891-8",
+  "accessed": {
+   "date-parts": [
+    [
+     2027,
+     1,
+     2
+    ]
+   ]
+  },
+  "lab": {
+   "work": "lab:work/pisklak2020",
+   "role": "background",
+   "supports": [
+    "lab:concept/near-miss"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "year": true,
+    "pages": true
+   },
+   "checkedBy": "웹 서지 대조 2027-01-02"
+  }
+ },
+ {
+  "id": "gognaa2026",
+  "type": "webpage",
+  "title": "Game Mechanics That Make Games Fun",
+  "author": [
+   {
+    "literal": "Gogna (@gognaa)"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "URL": "https://x.com/gognaa/status/2137959034422776174",
+  "accessed": {
+   "date-parts": [
+    [
+     2027,
+     1,
+     2
+    ]
+   ]
+  },
+  "lab": {
+   "work": "lab:work/gognaa2026",
+   "role": "background",
+   "supports": [
+    "lab:concept/near-miss"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true
+   },
+   "checkedBy": "저자 제공 이미지"
+  }
+ }
+]

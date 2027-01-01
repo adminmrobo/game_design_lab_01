@@ -1,0 +1,250 @@
+{
+ "version": "1.3",
+ "page": "game_econ_ch05",
+ "nodes": [
+  {
+   "id": "lab:concept/marginal-gain",
+   "type": "Concept",
+   "label": {
+    "ko": "한계 이득",
+    "en": "Marginal gain"
+   },
+   "page": "game_econ_ch05",
+   "anchor": "#c1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "하나 더 늘릴 때 더 얻는 양."
+   }
+  },
+  {
+   "id": "lab:concept/choice-overload",
+   "type": "Concept",
+   "label": {
+    "ko": "선택지가 너무 많은 부담",
+    "en": "Choice overload"
+   },
+   "page": "game_econ_ch05",
+   "anchor": "#c1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "고를 것이 많아 오히려 고르기 어려워지는 현상. 연구 결과는 엇갈린다."
+   }
+  },
+  {
+   "id": "lab:concept/opportunity-cost-game",
+   "type": "Concept",
+   "label": {
+    "ko": "기회비용",
+    "en": "Opportunity cost"
+   },
+   "page": "game_econ_ch05",
+   "anchor": "#c2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "고르느라 놓친 것 가운데 가장 좋은 것의 값."
+   }
+  },
+  {
+   "id": "lab:concept/build-diversity",
+   "type": "Concept",
+   "label": {
+    "ko": "고르는 카드의 다양함",
+    "en": "Choice diversity"
+   },
+   "page": "game_econ_ch05",
+   "anchor": "#c2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "손님마다 다른 것을 고르는 정도."
+   }
+  },
+  {
+   "id": "lab:concept/option-value",
+   "type": "Concept",
+   "label": {
+    "ko": "옵션 가치",
+    "en": "Option value"
+   },
+   "page": "game_econ_ch05",
+   "anchor": "#c3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "나중에 바꿀 수 있는 권리의 값."
+   }
+  },
+  {
+   "id": "lab:question/game-econ-05",
+   "type": "Question",
+   "label": {
+    "ko": "카드 세 장을 보여 주고 하나만 고르게 하면 왜 더 재미있을까요?",
+    "en": "Chapter question"
+   },
+   "page": "game_econ_ch05",
+   "anchor": "#top",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:quiz/game-econ-05-c1-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "c1 문제 1",
+    "en": "Quiz c1-1"
+   },
+   "page": "game_econ_ch05",
+   "anchor": "#c1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:quiz/game-econ-05-c2-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "c2 문제 1",
+    "en": "Quiz c2-1"
+   },
+   "page": "game_econ_ch05",
+   "anchor": "#c2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:quiz/game-econ-05-c3-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "c3 문제 1",
+    "en": "Quiz c3-1"
+   },
+   "page": "game_econ_ch05",
+   "anchor": "#c3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "econ",
+   "domain": [
+    "econ"
+   ],
+   "match": []
+  }
+ ],
+ "edges": [
+  {
+   "s": "lab:concept/marginal-gain",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/choice-overload",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/choice-overload",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/opportunity-cost-game",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/opportunity-cost-game",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/build-diversity",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/build-diversity",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/option-value",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/marginal-gain",
+   "p": "lab:raises",
+   "o": "lab:question/game-econ-05",
+   "anchor": "#top",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/game-econ-05-c1-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/marginal-gain",
+   "anchor": "#c1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/game-econ-05-c2-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/choice-overload",
+   "anchor": "#c2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/game-econ-05-c3-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/opportunity-cost-game",
+   "anchor": "#c3",
+   "confidence": "high"
+  }
+ ]
+}

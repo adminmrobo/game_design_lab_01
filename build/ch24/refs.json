@@ -1,0 +1,41 @@
+[
+ {
+  "id": "ahn2026gamelab",
+  "type": "webpage",
+  "title": "AI로 풀어보는 게임",
+  "author": [
+   {
+    "literal": "안상선"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "URL": "https://adminmrobo.github.io/ai_game_lab/",
+  "accessed": {
+   "date-parts": [
+    [
+     2027,
+     1,
+     2
+    ]
+   ]
+  },
+  "lab": {
+   "work": "lab:work/ahn2026gamelab",
+   "role": "background",
+   "supports": [
+    "lab:concept/business-loop"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true
+   },
+   "checkedBy": "저장소"
+  }
+ }
+]

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "vickrey1961",
+  "type": "article-journal",
+  "title": "Counterspeculation, Auctions, and Competitive Sealed Tenders",
+  "author": [
+   {
+    "family": "Vickrey",
+    "given": "William"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1961
+    ]
+   ]
+  },
+  "container-title": "The Journal of Finance",
+  "volume": "16",
+  "page": "8-37",
+  "accessed": {
+   "date-parts": [
+    [
+     2027,
+     1,
+     2
+    ]
+   ]
+  },
+  "lab": {
+   "work": "lab:work/vickrey1961",
+   "role": "background",
+   "supports": [
+    "lab:concept/market-clearing-game"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "year": true,
+    "pages": true
+   },
+   "checkedBy": "웹 서지 대조 2027-01-02"
+  }
+ }
+]

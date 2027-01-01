@@ -1,0 +1,98 @@
+[
+ {
+  "id": "kahneman1993",
+  "type": "article-journal",
+  "title": "When More Pain Is Preferred to Less: Adding a Better End",
+  "author": [
+   {
+    "family": "Kahneman",
+    "given": "Daniel"
+   },
+   {
+    "family": "Fredrickson",
+    "given": "Barbara L."
+   },
+   {
+    "family": "Schreiber",
+    "given": "Charles A."
+   },
+   {
+    "family": "Redelmeier",
+    "given": "Donald A."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1993
+    ]
+   ]
+  },
+  "container-title": "Psychological Science",
+  "volume": "4",
+  "page": "401-405",
+  "DOI": "10.1111/j.1467-9280.1993.tb00589.x",
+  "accessed": {
+   "date-parts": [
+    [
+     2027,
+     1,
+     2
+    ]
+   ]
+  },
+  "lab": {
+   "work": "lab:work/kahneman1993",
+   "role": "background",
+   "supports": [
+    "lab:concept/adaptation"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "year": true,
+    "pages": true
+   },
+   "checkedBy": "웹 서지 대조 2027-01-02"
+  }
+ },
+ {
+  "id": "gognaa2026",
+  "type": "webpage",
+  "title": "Game Mechanics That Make Games Fun",
+  "author": [
+   {
+    "literal": "Gogna (@gognaa)"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "URL": "https://x.com/gognaa/status/2137959034422776174",
+  "accessed": {
+   "date-parts": [
+    [
+     2027,
+     1,
+     2
+    ]
+   ]
+  },
+  "lab": {
+   "work": "lab:work/gognaa2026",
+   "role": "background",
+   "supports": [
+    "lab:concept/adaptation"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true
+   },
+   "checkedBy": "저자 제공 이미지"
+  }
+ }
+]
