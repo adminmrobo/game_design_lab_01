@@ -54,3 +54,26 @@ p,li{line-height:1.8}
 .tabs .bt[aria-pressed="true"]{background:var(--terrain);color:#fff;border-color:var(--terrain)}
 .legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--muted);margin-top:6px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:4px}
+
+/* ── 묶음 구분(2027-01-02): 인물 소개 / 대화 / 본문 / 상자 ── */
+.talk{border:1px dashed #b9c4cd;border-radius:14px;padding:12px 18px 8px;margin:20px 0 28px;background:#fff}
+.talk-t{font-size:13px;font-weight:700;color:var(--muted);margin:0 0 4px}
+.talk .say{margin-top:10px;margin-bottom:10px}
+.talk .say>div{background:#fff}
+.talk.first{border:0;border-top:1px solid var(--rule);border-radius:0;padding:40px 0 0;margin:56px 0 0}
+.talk-h{margin:0 0 14px}
+.aicheck .talk{border:0;border-bottom:1px dashed #b9c4cd;border-radius:0;background:none;padding:0 0 8px;margin:10px 0 14px}
+.sec .wrap>.why2,.sec .wrap>.panel,.sec .wrap>.pair,.sec .wrap>.explain,.sec .wrap>.quiz,.sec .wrap>.tblwrap,.sec .wrap>.fig,.sec .wrap>.review,.sec .wrap>.rules,.sec .wrap>.aicheck{margin-top:28px;margin-bottom:0}
+.sec .wrap>.lim{margin-top:12px}
+.sec .wrap>.next{margin-top:28px}
+.sec .wrap>h2+*,.sec .wrap>h3+*{margin-top:16px}
+.sec .wrap>h3{margin-top:44px}
+.sec .wrap>.talk+.panel,.sec .wrap>.talk+.review{margin-top:0}
+.sec .wrap>.fig+.talk,.sec .wrap>.tblwrap+.talk,.sec .wrap>.pair+.talk{margin-top:32px}
+.sec .wrap>.talk+.grp{margin-top:36px}
+.mathb .q b,.why2 .easy>b:first-child{display:block;font-size:13px}
+.mathb .q b{color:var(--c-asst)}
+.mathb .q p{margin:0}
+.lim>b:first-child{margin-right:8px;color:var(--eye)}
+@media(min-width:1000px){#cast-d,#d{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:520px){.talk{padding:10px 12px 6px}.talk.first{padding:32px 0 0;margin-top:44px}}

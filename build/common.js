@@ -14,7 +14,11 @@ var BASE={doc:'doc_front',asst:'asst_smile',fly:'fly_clip',robo:'robo_smile',sia
 function spr(k){var A=window.SPRITE_ALIAS||{},S=window.SPRITE||{};var a=A[k]||k;if(S[a])return S[a];var who=k.split('_')[0];var b=A[BASE[who]]||BASE[who];return S[b]||'';}
 var NAMES={doc:'박사',asst:'조수 하루',fly:'초파리 연구원',robo:'주판봇',sia:'인턴 시아',moa:'인턴 모아',x1:'미공개',x2:'미공개',x3:'미공개'};
 function say(who,key,text,right){return '<div class="say'+(right?' right':'')+'" data-who="'+who+'"><img class="who" data-who="'+who+'" data-mood="'+key+'" src="'+spr(key)+'" alt="" aria-hidden="true"><div><b class="name">'+NAMES[who]+'</b><p>'+text+'</p></div></div>';}
-function dialogues(DLG){$$('[data-dlg]').forEach(function(el){var d=DLG[el.dataset.dlg];if(!d)return;el.innerHTML=d.map(function(x,i){return say(x[0],x[1],x[2],i%2===1);}).join('');});}
+/* 대화 묶음: 소개 카드·본문과 섞이지 않게 이름표가 달린 틀에 담는다. 첫 대화(hero)는 제목과 구분선을 둔다 */
+var TALK={hero:'첫 회의',duel:'대결 전 한마디',aic:'식구들의 대화',outro:'마무리 한마디'};
+function dialogues(DLG){$$('[data-dlg]').forEach(function(el){var k=el.dataset.dlg,d=DLG[k];if(!d)return;var t=TALK[k]||'이 단계의 대화';el.classList.add('talk');if(k==='hero')el.classList.add('first');
+  if(k!=='hero'){el.setAttribute('role','group');el.setAttribute('aria-label',t);}
+  el.innerHTML=(k==='hero'?'<h2 class="talk-h">'+t+'</h2>':'<div class="talk-t">'+t+'</div>')+'<div class="talk-b">'+d.map(function(x,i){return say(x[0],x[1],x[2],i%2===1);}).join('')+'</div>';});}
 function fillImgs(){$$('img[data-mood]').forEach(function(im){if(!im.getAttribute('src'))im.src=spr(im.dataset.mood);});}
 function setMood(img,key){if(!img)return;if(reduce){img.src=spr(key);img.dataset.mood=key;return;}img.style.transition='opacity .2s';img.style.opacity=0;setTimeout(function(){img.src=spr(key);img.dataset.mood=key;img.style.opacity=1;},200);}
 
